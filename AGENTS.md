@@ -1247,3 +1247,19 @@ warnings from concentration point forecasts with chronological development
 calibration/evaluation separation; no probability fit or new training done here.
 
 
+## 29. Local Git initialization and ordered milestone capture —2026-10-16
+
+User requested Git initialization and commits in research order. Initialized
+local branch main; no remote configured or publication/push. GIT_HISTORY.md
+explains the honest reconstruction:milestones follow recorded sections16–28,
+with current surviving source snapshots, cumulative actual AGENTS prefixes and
+actual commit timestamps. Exact prior file revisions were never saved and are
+not invented. Existing trainer already includes later flags in foundation.
+
+All root source/requirements/launchers, tests, run guides and curated small
+reports/figures/metrics/dataset/run metadata captured. RESEARCH_ARTIFACTS.json
+records selected source/evidence paths, sizes and SHA256. Large datasets,
+caches, tensors, checkpoints, per-example outputs, environments and credential
+folders remain on disk and ignored; Git is not their backup. No source/model
+result or frozen protocol rewritten; no training, inference or downloads.
+README.md documents scope, research status and reproduction references.

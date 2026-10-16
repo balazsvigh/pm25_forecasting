@@ -1,0 +1,2867 @@
+{
+  "description": "Source and explicitly selected small evidence snapshots; excludes Git setup docs and this self-inventory. No raw-data/checkpoint backup.",
+  "files": [
+    {
+      "path": ".gitignore",
+      "milestone_section": 15,
+      "bytes": 26568,
+      "sha256": "3ac435a092a315d924cf704ae2627eb23de6ceef21d2248d5e5901c294254a48"
+    },
+    {
+      "path": "add_pm25_context_features.py",
+      "milestone_section": 15,
+      "bytes": 18878,
+      "sha256": "a42d1feeb2586d5964b78d47d2f804e0a3eca013a7d3785313c314d35d42edb4"
+    },
+    {
+      "path": "aq_test_2025/processed/feature_names.json",
+      "milestone_section": 15,
+      "bytes": 752,
+      "sha256": "04ef8256620e8f9bc16150d9bbb1145e8d2986b27a7b57b437da336988fdc140"
+    },
+    {
+      "path": "aq_test_2025/processed/station_ranking.csv",
+      "milestone_section": 15,
+      "bytes": 1333,
+      "sha256": "d3e5ee39b58a251b8246c60b4bbef28296e80df22a427a639ae444a4f7eac588"
+    },
+    {
+      "path": "aq_test_2025/processed/stations_selected.csv",
+      "milestone_section": 15,
+      "bytes": 332,
+      "sha256": "6a530db35b1df003af0746a0319c9ef76218628a2782dbd39c2cdd5c5f0e1264"
+    },
+    {
+      "path": "build_multicountry_dataset.py",
+      "milestone_section": 15,
+      "bytes": 12337,
+      "sha256": "e89ba871ec0450c3c2c7bb5893cac1dfab00c97de9a5f288305fec060542ae61"
+    },
+    {
+      "path": "build_pm25_daily_24h.py",
+      "milestone_section": 15,
+      "bytes": 35115,
+      "sha256": "6f6cea278adaab26e8758fa6f84ed6c7cedd4c798ede1abda72c5838b68186ee"
+    },
+    {
+      "path": "datasets/AT_previous_runs/processed/aq_manifest.json",
+      "milestone_section": 15,
+      "bytes": 1195,
+      "sha256": "9048bb1699430fe0537eb076d5d6e5c33081e71a7db11d64421bfbcbb25d2aad"
+    },
+    {
+      "path": "datasets/AT_previous_runs/processed/era5_manifest.json",
+      "milestone_section": 15,
+      "bytes": 2852,
+      "sha256": "681d55ce172bedfd5af6c43903d4f68c7f6ed71819243465d5052910eed06f1a"
+    },
+    {
+      "path": "datasets/AT_previous_runs/processed/feature_names.json",
+      "milestone_section": 15,
+      "bytes": 1699,
+      "sha256": "9fc239cedf634d7c1a79ce71db720bc9e06d188495f75269bd374b92c52891e1"
+    },
+    {
+      "path": "datasets/AT_previous_runs/processed/previous_runs_manifest.json",
+      "milestone_section": 15,
+      "bytes": 3692,
+      "sha256": "4acd28610db6cf5632c82aade84f567a142ca97af0aa58464814bf0e080eae77"
+    },
+    {
+      "path": "datasets/AT_previous_runs/processed/previous_runs_metadata.json",
+      "milestone_section": 15,
+      "bytes": 148,
+      "sha256": "ce138b15217012342e7cc91d67dc653da8d5e6355020a72c8f15180bcc6618b2"
+    },
+    {
+      "path": "datasets/AT_previous_runs/processed/stations_selected.csv",
+      "milestone_section": 15,
+      "bytes": 3608,
+      "sha256": "15e9c328361b05e179c45b9960cc2bde0b59c93df2d4af8ab25ea5ada61a3347"
+    },
+    {
+      "path": "datasets/CZ_previous_runs/processed/aq_manifest.json",
+      "milestone_section": 15,
+      "bytes": 798,
+      "sha256": "3bedef3947d576261377cac74c888109acc27bb33d8801b094c34d007a88ab30"
+    },
+    {
+      "path": "datasets/CZ_previous_runs/processed/era5_manifest.json",
+      "milestone_section": 15,
+      "bytes": 2852,
+      "sha256": "dab12623bcb8104d3280e383dac8f3d20aeff7a93af03388b08fb4ed65966f00"
+    },
+    {
+      "path": "datasets/CZ_previous_runs/processed/feature_names.json",
+      "milestone_section": 15,
+      "bytes": 1666,
+      "sha256": "4c9abd502fcfed80c500d5709856fa98c400ac006ef1f0486645d981e962c92d"
+    },
+    {
+      "path": "datasets/CZ_previous_runs/processed/previous_runs_manifest.json",
+      "milestone_section": 15,
+      "bytes": 3692,
+      "sha256": "dd63a2ce24251fc2e42dcafa6e59171f39670f4456532a54bfea85dd8d527523"
+    },
+    {
+      "path": "datasets/CZ_previous_runs/processed/previous_runs_metadata.json",
+      "milestone_section": 15,
+      "bytes": 148,
+      "sha256": "ce138b15217012342e7cc91d67dc653da8d5e6355020a72c8f15180bcc6618b2"
+    },
+    {
+      "path": "datasets/CZ_previous_runs/processed/stations_selected.csv",
+      "milestone_section": 15,
+      "bytes": 3453,
+      "sha256": "7966452b734b4b424aaf4d6a484b5203b73fc7c44e93c995b616e2cd910ffd0a"
+    },
+    {
+      "path": "datasets/DE_previous_runs/processed/aq_manifest.json",
+      "milestone_section": 15,
+      "bytes": 1200,
+      "sha256": "1fae4de29f24c462f9abda892280ada168f947b059f8ef3b8ed9fdd179895f94"
+    },
+    {
+      "path": "datasets/DE_previous_runs/processed/era5_manifest.json",
+      "milestone_section": 15,
+      "bytes": 9502,
+      "sha256": "96d6737869b45ca93a7de9ed830507b5adc583fb1bda876d9902c85a855bf206"
+    },
+    {
+      "path": "datasets/DE_previous_runs/processed/feature_names.json",
+      "milestone_section": 15,
+      "bytes": 1699,
+      "sha256": "9fc239cedf634d7c1a79ce71db720bc9e06d188495f75269bd374b92c52891e1"
+    },
+    {
+      "path": "datasets/DE_previous_runs/processed/previous_runs_manifest.json",
+      "milestone_section": 15,
+      "bytes": 12302,
+      "sha256": "8701e8e59307205af5a9037a67ecafe5d0155d59add4a2d2190aedb31c0d8745"
+    },
+    {
+      "path": "datasets/DE_previous_runs/processed/previous_runs_metadata.json",
+      "milestone_section": 15,
+      "bytes": 148,
+      "sha256": "ce138b15217012342e7cc91d67dc653da8d5e6355020a72c8f15180bcc6618b2"
+    },
+    {
+      "path": "datasets/DE_previous_runs/processed/stations_selected.csv",
+      "milestone_section": 15,
+      "bytes": 11225,
+      "sha256": "ddc597a3aca09bac997a55d05d430f5056adffd9709da98205c6b883a87f5a15"
+    },
+    {
+      "path": "datasets/HR_previous_runs/processed/aq_manifest.json",
+      "milestone_section": 15,
+      "bytes": 1193,
+      "sha256": "ea82153a9d9bca19d5ee3c5540e07ad168fccfde7678602150926a5ad3a00363"
+    },
+    {
+      "path": "datasets/HR_previous_runs/processed/era5_manifest.json",
+      "milestone_section": 15,
+      "bytes": 952,
+      "sha256": "f07e17d6d72951d628cebb0084d43bd424830d380077e339d7559cb87ff59eeb"
+    },
+    {
+      "path": "datasets/HR_previous_runs/processed/feature_names.json",
+      "milestone_section": 15,
+      "bytes": 1699,
+      "sha256": "9fc239cedf634d7c1a79ce71db720bc9e06d188495f75269bd374b92c52891e1"
+    },
+    {
+      "path": "datasets/HR_previous_runs/processed/previous_runs_manifest.json",
+      "milestone_section": 15,
+      "bytes": 1232,
+      "sha256": "8ebeb48607d4f68308268c8baf000a1423f1530af750a918c72b57d286e76fdf"
+    },
+    {
+      "path": "datasets/HR_previous_runs/processed/previous_runs_metadata.json",
+      "milestone_section": 15,
+      "bytes": 148,
+      "sha256": "ce138b15217012342e7cc91d67dc653da8d5e6355020a72c8f15180bcc6618b2"
+    },
+    {
+      "path": "datasets/HR_previous_runs/processed/stations_selected.csv",
+      "milestone_section": 15,
+      "bytes": 1171,
+      "sha256": "42f0e12e3b0f1c406ca857779525fff685bcc62457a659c1026b92d04d065b80"
+    },
+    {
+      "path": "datasets/HU_previous_runs/processed/aq_manifest.json",
+      "milestone_section": 15,
+      "bytes": 798,
+      "sha256": "69ded08efe51db3693d26bf70116f032f8644d661ca29e7c55534b513a92e354"
+    },
+    {
+      "path": "datasets/HU_previous_runs/processed/era5_manifest.json",
+      "milestone_section": 15,
+      "bytes": 1237,
+      "sha256": "fe336b3694af9da52afd33e2b89233246f01e6ae231f3c7d52e5124fa8b7659d"
+    },
+    {
+      "path": "datasets/HU_previous_runs/processed/feature_names.json",
+      "milestone_section": 15,
+      "bytes": 1666,
+      "sha256": "4c9abd502fcfed80c500d5709856fa98c400ac006ef1f0486645d981e962c92d"
+    },
+    {
+      "path": "datasets/HU_previous_runs/processed/previous_runs_manifest.json",
+      "milestone_section": 15,
+      "bytes": 1601,
+      "sha256": "dca55ce71a8e2bfcc141186f2026ff8c2f25c762b10b8dfa7cd50697e6a017a3"
+    },
+    {
+      "path": "datasets/HU_previous_runs/processed/previous_runs_metadata.json",
+      "milestone_section": 15,
+      "bytes": 147,
+      "sha256": "2de2f83371ecdb48eb3fdebbfdf220c15bb2b04e4bd8d0eba1b3a10062c2c27f"
+    },
+    {
+      "path": "datasets/HU_previous_runs/processed/stations_selected.csv",
+      "milestone_section": 15,
+      "bytes": 1570,
+      "sha256": "a0af4a446b12c7c0cf78861ae701595e8cc2ad82bc5a28b824e3e164402466a0"
+    },
+    {
+      "path": "datasets/PL_previous_runs/processed/aq_manifest.json",
+      "milestone_section": 15,
+      "bytes": 798,
+      "sha256": "66625478f1e998ca6fa3d2e39344737fae5e6ae1271b5a1cb1f934a4622a38d7"
+    },
+    {
+      "path": "datasets/PL_previous_runs/processed/era5_manifest.json",
+      "milestone_section": 15,
+      "bytes": 4752,
+      "sha256": "f21da56c542e3b80346ddd5255da9f561bc3d8ba8ea5546ae46707b3ed69fa7c"
+    },
+    {
+      "path": "datasets/PL_previous_runs/processed/feature_names.json",
+      "milestone_section": 15,
+      "bytes": 1666,
+      "sha256": "4c9abd502fcfed80c500d5709856fa98c400ac006ef1f0486645d981e962c92d"
+    },
+    {
+      "path": "datasets/PL_previous_runs/processed/previous_runs_manifest.json",
+      "milestone_section": 15,
+      "bytes": 6152,
+      "sha256": "a58e811f52353b20f0dd266290dec838c13431cfb84d1a0cfeb2b2c7a37927ea"
+    },
+    {
+      "path": "datasets/PL_previous_runs/processed/previous_runs_metadata.json",
+      "milestone_section": 15,
+      "bytes": 148,
+      "sha256": "ce138b15217012342e7cc91d67dc653da8d5e6355020a72c8f15180bcc6618b2"
+    },
+    {
+      "path": "datasets/PL_previous_runs/processed/stations_selected.csv",
+      "milestone_section": 15,
+      "bytes": 5917,
+      "sha256": "0c917482eef1e9b5054354042e3b7492211f9813f40419afee1edb2a62c80db4"
+    },
+    {
+      "path": "datasets/RO_previous_runs/processed/aq_manifest.json",
+      "milestone_section": 15,
+      "bytes": 798,
+      "sha256": "c7c07a8f11ae195032d60ebd6e8bbb32839b6f296ab2b797a5ccabfad19165b6"
+    },
+    {
+      "path": "datasets/RO_previous_runs/processed/era5_manifest.json",
+      "milestone_section": 15,
+      "bytes": 2852,
+      "sha256": "95e2b50b0e9560c66979ec46ff8c5e4fee899ed4f0be8265476c154abff6212c"
+    },
+    {
+      "path": "datasets/RO_previous_runs/processed/feature_names.json",
+      "milestone_section": 15,
+      "bytes": 1666,
+      "sha256": "4c9abd502fcfed80c500d5709856fa98c400ac006ef1f0486645d981e962c92d"
+    },
+    {
+      "path": "datasets/RO_previous_runs/processed/previous_runs_manifest.json",
+      "milestone_section": 15,
+      "bytes": 3692,
+      "sha256": "82b1cbf9919ea6ea958313782ebd89eb14085dcc96fbf37ae623bf05d87b6613"
+    },
+    {
+      "path": "datasets/RO_previous_runs/processed/previous_runs_metadata.json",
+      "milestone_section": 15,
+      "bytes": 148,
+      "sha256": "ce138b15217012342e7cc91d67dc653da8d5e6355020a72c8f15180bcc6618b2"
+    },
+    {
+      "path": "datasets/RO_previous_runs/processed/stations_selected.csv",
+      "milestone_section": 15,
+      "bytes": 2926,
+      "sha256": "553c5c8990c074563a660e3c4e0f9b4f48f755996aca0c7a51d617f054442ed8"
+    },
+    {
+      "path": "datasets/SI_previous_runs/processed/aq_manifest.json",
+      "milestone_section": 15,
+      "bytes": 798,
+      "sha256": "b41df8168c45cff28816d60b18db24305eafcc4710927bb8a7fc3043cdd75109"
+    },
+    {
+      "path": "datasets/SI_previous_runs/processed/era5_manifest.json",
+      "milestone_section": 15,
+      "bytes": 1712,
+      "sha256": "8ff937c04d1c21b00ba88d1b80283cefe34c1e5ebf27494bdc40b88525b9194f"
+    },
+    {
+      "path": "datasets/SI_previous_runs/processed/feature_names.json",
+      "milestone_section": 15,
+      "bytes": 1666,
+      "sha256": "4c9abd502fcfed80c500d5709856fa98c400ac006ef1f0486645d981e962c92d"
+    },
+    {
+      "path": "datasets/SI_previous_runs/processed/previous_runs_manifest.json",
+      "milestone_section": 15,
+      "bytes": 2216,
+      "sha256": "432570f78c7b21dab613e0d0fc2cf08c22d73e8c5a10d97a0a19d1ff199db64b"
+    },
+    {
+      "path": "datasets/SI_previous_runs/processed/previous_runs_metadata.json",
+      "milestone_section": 15,
+      "bytes": 148,
+      "sha256": "ce138b15217012342e7cc91d67dc653da8d5e6355020a72c8f15180bcc6618b2"
+    },
+    {
+      "path": "datasets/SI_previous_runs/processed/stations_selected.csv",
+      "milestone_section": 15,
+      "bytes": 1955,
+      "sha256": "494d0aec1ec9b3a91abf2c2cae3c4e453123cc9f36f127259efa6a239c7b34d5"
+    },
+    {
+      "path": "datasets/SK_previous_runs/processed/aq_manifest.json",
+      "milestone_section": 15,
+      "bytes": 1195,
+      "sha256": "a24edf1294d16bc82222a12754830599601d32bb9bd08de5a0e6e702f1da50c9"
+    },
+    {
+      "path": "datasets/SK_previous_runs/processed/era5_manifest.json",
+      "milestone_section": 15,
+      "bytes": 2852,
+      "sha256": "9a175dcaf6afcc8405b507978e5e3e1758dcb88f129d524554e3c1a6632dfdb1"
+    },
+    {
+      "path": "datasets/SK_previous_runs/processed/feature_names.json",
+      "milestone_section": 15,
+      "bytes": 1699,
+      "sha256": "9fc239cedf634d7c1a79ce71db720bc9e06d188495f75269bd374b92c52891e1"
+    },
+    {
+      "path": "datasets/SK_previous_runs/processed/previous_runs_manifest.json",
+      "milestone_section": 15,
+      "bytes": 3692,
+      "sha256": "0ecb381135120e54c38d280d0cbdd3d74dfbfd02d807cf6d437b2bf6458176f4"
+    },
+    {
+      "path": "datasets/SK_previous_runs/processed/previous_runs_metadata.json",
+      "milestone_section": 15,
+      "bytes": 148,
+      "sha256": "ce138b15217012342e7cc91d67dc653da8d5e6355020a72c8f15180bcc6618b2"
+    },
+    {
+      "path": "datasets/SK_previous_runs/processed/stations_selected.csv",
+      "milestone_section": 15,
+      "bytes": 3648,
+      "sha256": "a9002849a7f2d56f3e176e2fc48bc7b4ceb0cd0ee2b97fc2560c6b0388158496"
+    },
+    {
+      "path": "datasets/europe_previous_runs/processed/feature_names.json",
+      "milestone_section": 15,
+      "bytes": 1842,
+      "sha256": "78c02a6b111891d81e7289f355ad96d0d10d514641f18402655cf49a87878d0a"
+    },
+    {
+      "path": "datasets/europe_previous_runs/processed/multicountry_metadata.json",
+      "milestone_section": 15,
+      "bytes": 2624,
+      "sha256": "7e0f9b91535a5875c64962619d539a162b3f15c04e9e478f2d2d247ffb109d6a"
+    },
+    {
+      "path": "datasets/europe_previous_runs/processed/stations.csv",
+      "milestone_section": 15,
+      "bytes": 37894,
+      "sha256": "e0e15e077ebbc048be19e21836579799cef91bbf0c9049fc4e5e5d6a34fdd0b9"
+    },
+    {
+      "path": "datasets/europe_previous_runs_context/processed/context_feature_names.json",
+      "milestone_section": 15,
+      "bytes": 1121,
+      "sha256": "81d0b1bdac9f77d499f9f53bc562a72fd81f3b7d694156bed83c077bd775a776"
+    },
+    {
+      "path": "datasets/europe_previous_runs_context/processed/context_metadata.json",
+      "milestone_section": 15,
+      "bytes": 1318,
+      "sha256": "267869c602b16c9c7601000c52fcd47c43dc611c6c89da18066416c256748ddb"
+    },
+    {
+      "path": "datasets/europe_previous_runs_context/processed/feature_names.json",
+      "milestone_section": 15,
+      "bytes": 2981,
+      "sha256": "9293a79c7c6cdb1e82e49c8e551c6dcfb6bde9fabc2a72da74f74e64c45afd4c"
+    },
+    {
+      "path": "datasets/europe_previous_runs_context/processed/multicountry_metadata.json",
+      "milestone_section": 15,
+      "bytes": 2624,
+      "sha256": "7e0f9b91535a5875c64962619d539a162b3f15c04e9e478f2d2d247ffb109d6a"
+    },
+    {
+      "path": "datasets/europe_previous_runs_context/processed/stations.csv",
+      "milestone_section": 15,
+      "bytes": 37894,
+      "sha256": "e0e15e077ebbc048be19e21836579799cef91bbf0c9049fc4e5e5d6a34fdd0b9"
+    },
+    {
+      "path": "datasets/europe_previous_runs_context_filtered/processed/context_feature_names.json",
+      "milestone_section": 15,
+      "bytes": 1121,
+      "sha256": "81d0b1bdac9f77d499f9f53bc562a72fd81f3b7d694156bed83c077bd775a776"
+    },
+    {
+      "path": "datasets/europe_previous_runs_context_filtered/processed/context_metadata.json",
+      "milestone_section": 15,
+      "bytes": 1318,
+      "sha256": "267869c602b16c9c7601000c52fcd47c43dc611c6c89da18066416c256748ddb"
+    },
+    {
+      "path": "datasets/europe_previous_runs_context_filtered/processed/feature_names.json",
+      "milestone_section": 15,
+      "bytes": 2981,
+      "sha256": "9293a79c7c6cdb1e82e49c8e551c6dcfb6bde9fabc2a72da74f74e64c45afd4c"
+    },
+    {
+      "path": "datasets/europe_previous_runs_context_filtered/processed/multicountry_metadata.json",
+      "milestone_section": 15,
+      "bytes": 2624,
+      "sha256": "7e0f9b91535a5875c64962619d539a162b3f15c04e9e478f2d2d247ffb109d6a"
+    },
+    {
+      "path": "datasets/europe_previous_runs_context_filtered/processed/station_filter_metadata.json",
+      "milestone_section": 15,
+      "bytes": 867,
+      "sha256": "33b9164baa2e1503b3315b6530befd536e1928da911172432aec4e2811845da1"
+    },
+    {
+      "path": "datasets/europe_previous_runs_context_filtered/processed/stations.csv",
+      "milestone_section": 15,
+      "bytes": 33815,
+      "sha256": "d8959b16b45bb7f227e6b0fcc470df2e5a558e2fc566978434fbad4081a97f57"
+    },
+    {
+      "path": "datasets/hu_4/processed/aq_manifest.json",
+      "milestone_section": 15,
+      "bytes": 267,
+      "sha256": "9bb35a4869f57bb95e1d6db3675629579223715bc342c1edc981f897309a9e74"
+    },
+    {
+      "path": "datasets/hu_4/processed/era5_manifest.json",
+      "milestone_section": 15,
+      "bytes": 382,
+      "sha256": "fd725724be2d167a8521706b5e4b410f0231a26e7733c390dfa2144d9bd04baa"
+    },
+    {
+      "path": "datasets/hu_4/processed/stations_selected.csv",
+      "milestone_section": 15,
+      "bytes": 586,
+      "sha256": "d1343c82e4c06bd0e95e5cb75ebafbcd2ace8e278ae23351ae9969d9ac170c57"
+    },
+    {
+      "path": "datasets/hu_full/processed/aq_manifest.json",
+      "milestone_section": 15,
+      "bytes": 268,
+      "sha256": "732296bb763af749a7a5af6b6343ed07ffb842659926d0656bb05c1dcb2e5a8e"
+    },
+    {
+      "path": "datasets/hu_full/processed/era5_manifest.json",
+      "milestone_section": 15,
+      "bytes": 1237,
+      "sha256": "8eff46d4b28b86012b99514f4cedab91c10f6485575ac0f1dd721368aca3ae97"
+    },
+    {
+      "path": "datasets/hu_full/processed/stations_selected.csv",
+      "milestone_section": 15,
+      "bytes": 1570,
+      "sha256": "ef3decfc52109efc55c66d7de01699e904a8f9aab3d731a1d3318cd8f92dc13c"
+    },
+    {
+      "path": "datasets_2022_2026/AT_previous_runs/processed/aq_manifest.json",
+      "milestone_section": 15,
+      "bytes": 1487,
+      "sha256": "5311a88845724ee80686c74644b64b53fcb9968945008ae169c9626126e4410a"
+    },
+    {
+      "path": "datasets_2022_2026/AT_previous_runs/processed/era5_manifest.json",
+      "milestone_section": 15,
+      "bytes": 2852,
+      "sha256": "f7a6bb23653b9f676cd0e3b499b35c9b650a3bf882900a7f6a85c8a17a61d6fd"
+    },
+    {
+      "path": "datasets_2022_2026/AT_previous_runs/processed/feature_names.json",
+      "milestone_section": 15,
+      "bytes": 1699,
+      "sha256": "9fc239cedf634d7c1a79ce71db720bc9e06d188495f75269bd374b92c52891e1"
+    },
+    {
+      "path": "datasets_2022_2026/AT_previous_runs/processed/previous_runs_manifest.json",
+      "milestone_section": 15,
+      "bytes": 3692,
+      "sha256": "bd4fbabeb2dc8a4a5ad50ebfaa9516abdc3ef6b25799429b0192a4f6ff4770f9"
+    },
+    {
+      "path": "datasets_2022_2026/AT_previous_runs/processed/previous_runs_metadata.json",
+      "milestone_section": 15,
+      "bytes": 148,
+      "sha256": "ce138b15217012342e7cc91d67dc653da8d5e6355020a72c8f15180bcc6618b2"
+    },
+    {
+      "path": "datasets_2022_2026/AT_previous_runs/processed/stations_selected.csv",
+      "milestone_section": 15,
+      "bytes": 3627,
+      "sha256": "4446d1d5e3de05596e950dffdce779a35b6d7784baee26aa305f194fe86333f0"
+    },
+    {
+      "path": "datasets_2022_2026/CZ_previous_runs/processed/aq_manifest.json",
+      "milestone_section": 15,
+      "bytes": 1488,
+      "sha256": "e25cd08e12b3e5d72c1777dd88c1b3daa93d8a4cb19c47ab39db32e088ea6fbd"
+    },
+    {
+      "path": "datasets_2022_2026/CZ_previous_runs/processed/era5_manifest.json",
+      "milestone_section": 15,
+      "bytes": 2852,
+      "sha256": "0c167dec60d7452f251238d2c41ad58272a073a2a6e387350e7bbb04d87946f8"
+    },
+    {
+      "path": "datasets_2022_2026/CZ_previous_runs/processed/feature_names.json",
+      "milestone_section": 15,
+      "bytes": 1699,
+      "sha256": "9fc239cedf634d7c1a79ce71db720bc9e06d188495f75269bd374b92c52891e1"
+    },
+    {
+      "path": "datasets_2022_2026/CZ_previous_runs/processed/previous_runs_manifest.json",
+      "milestone_section": 15,
+      "bytes": 3692,
+      "sha256": "e75c8d9707ff887efcbce5777b711cbd6fcb98b798b123f76637b16d375f7206"
+    },
+    {
+      "path": "datasets_2022_2026/CZ_previous_runs/processed/previous_runs_metadata.json",
+      "milestone_section": 15,
+      "bytes": 148,
+      "sha256": "ce138b15217012342e7cc91d67dc653da8d5e6355020a72c8f15180bcc6618b2"
+    },
+    {
+      "path": "datasets_2022_2026/CZ_previous_runs/processed/stations_selected.csv",
+      "milestone_section": 15,
+      "bytes": 3468,
+      "sha256": "e9ecbbef4fd912eee566ce9e6214d33e0199c788f05ad4da90d646589a157408"
+    },
+    {
+      "path": "datasets_2022_2026/DE_previous_runs/processed/aq_manifest.json",
+      "milestone_section": 15,
+      "bytes": 953,
+      "sha256": "fedac01ccbc5b478d1c272f5dc51186cfbdd820abe81e3d7972e53998b21ce10"
+    },
+    {
+      "path": "datasets_2022_2026/DE_previous_runs/processed/era5_manifest.json",
+      "milestone_section": 15,
+      "bytes": 9502,
+      "sha256": "7c382de38379f3678cb81eccec0eafd2e2f213343550ac11a3d679e3e9b24875"
+    },
+    {
+      "path": "datasets_2022_2026/DE_previous_runs/processed/feature_names.json",
+      "milestone_section": 15,
+      "bytes": 1699,
+      "sha256": "9fc239cedf634d7c1a79ce71db720bc9e06d188495f75269bd374b92c52891e1"
+    },
+    {
+      "path": "datasets_2022_2026/DE_previous_runs/processed/previous_runs_manifest.json",
+      "milestone_section": 15,
+      "bytes": 12302,
+      "sha256": "f799e6226de61623637622c05fff7d45f098db5e60f4c78008473a81537e322a"
+    },
+    {
+      "path": "datasets_2022_2026/DE_previous_runs/processed/previous_runs_metadata.json",
+      "milestone_section": 15,
+      "bytes": 148,
+      "sha256": "ce138b15217012342e7cc91d67dc653da8d5e6355020a72c8f15180bcc6618b2"
+    },
+    {
+      "path": "datasets_2022_2026/DE_previous_runs/processed/stations_selected.csv",
+      "milestone_section": 15,
+      "bytes": 11211,
+      "sha256": "e0ed2cde23b741d7a9c39445fd59f13ecc2711377c752d0cacca6f301e6c4df5"
+    },
+    {
+      "path": "datasets_2022_2026/HR_previous_runs/processed/aq_manifest.json",
+      "milestone_section": 15,
+      "bytes": 1484,
+      "sha256": "0f8140d3ce57b77552231689b6eb77104bdf99c2673b8196dcafc2ed02842e1f"
+    },
+    {
+      "path": "datasets_2022_2026/HR_previous_runs/processed/era5_manifest.json",
+      "milestone_section": 15,
+      "bytes": 952,
+      "sha256": "519e337ec0046b49fbca7656f84a8590dae527c4f34c7991cc3e0a5ee32f8354"
+    },
+    {
+      "path": "datasets_2022_2026/HR_previous_runs/processed/feature_names.json",
+      "milestone_section": 15,
+      "bytes": 1699,
+      "sha256": "9fc239cedf634d7c1a79ce71db720bc9e06d188495f75269bd374b92c52891e1"
+    },
+    {
+      "path": "datasets_2022_2026/HR_previous_runs/processed/previous_runs_manifest.json",
+      "milestone_section": 15,
+      "bytes": 1232,
+      "sha256": "b9f4d11def38517fd8e56048feb110175586ffecb87a4ba6661ff8f0d8ad92d7"
+    },
+    {
+      "path": "datasets_2022_2026/HR_previous_runs/processed/previous_runs_metadata.json",
+      "milestone_section": 15,
+      "bytes": 148,
+      "sha256": "ce138b15217012342e7cc91d67dc653da8d5e6355020a72c8f15180bcc6618b2"
+    },
+    {
+      "path": "datasets_2022_2026/HR_previous_runs/processed/stations_selected.csv",
+      "milestone_section": 15,
+      "bytes": 1188,
+      "sha256": "7061d3373d98c47cbeb63131e92564fa4a7d5dc51cb697f41d2e6950bf791b7d"
+    },
+    {
+      "path": "datasets_2022_2026/HU_previous_runs/processed/aq_manifest.json",
+      "milestone_section": 15,
+      "bytes": 1487,
+      "sha256": "48bf8c87266251c77908f6952a0b44c296296b5600e86e0fe4bc0289a448d223"
+    },
+    {
+      "path": "datasets_2022_2026/HU_previous_runs/processed/stations_selected.csv",
+      "milestone_section": 15,
+      "bytes": 1579,
+      "sha256": "10e507f2c55061e2f28c84aeb3b5636b2aba83b6fe5f1ef95b3a41f478135641"
+    },
+    {
+      "path": "datasets_2022_2026/PL_previous_runs/processed/aq_manifest.json",
+      "milestone_section": 15,
+      "bytes": 1491,
+      "sha256": "4d7d8527a3e75b5d8babafbf13bfccecbb0900a14d991a5ddef9823e155167f9"
+    },
+    {
+      "path": "datasets_2022_2026/PL_previous_runs/processed/era5_manifest.json",
+      "milestone_section": 15,
+      "bytes": 4752,
+      "sha256": "a11c7edc8cc67e69b830206213f9f4188773c4fd442f22ecda960b7d458da22e"
+    },
+    {
+      "path": "datasets_2022_2026/PL_previous_runs/processed/feature_names.json",
+      "milestone_section": 15,
+      "bytes": 1699,
+      "sha256": "9fc239cedf634d7c1a79ce71db720bc9e06d188495f75269bd374b92c52891e1"
+    },
+    {
+      "path": "datasets_2022_2026/PL_previous_runs/processed/previous_runs_manifest.json",
+      "milestone_section": 15,
+      "bytes": 6152,
+      "sha256": "6927d07e962c648c7a2f30006ccb339bc6deb3b623e9eadbb29707eea60b501b"
+    },
+    {
+      "path": "datasets_2022_2026/PL_previous_runs/processed/previous_runs_metadata.json",
+      "milestone_section": 15,
+      "bytes": 148,
+      "sha256": "ce138b15217012342e7cc91d67dc653da8d5e6355020a72c8f15180bcc6618b2"
+    },
+    {
+      "path": "datasets_2022_2026/PL_previous_runs/processed/stations_selected.csv",
+      "milestone_section": 15,
+      "bytes": 5957,
+      "sha256": "1998dc860f1f622200884240bd04acc28db3fbc8042cd92954aa2b52df680835"
+    },
+    {
+      "path": "datasets_2022_2026/RO_previous_runs/processed/aq_manifest.json",
+      "milestone_section": 15,
+      "bytes": 1489,
+      "sha256": "705301a2ea280f216221bec18d532d4aae287eef8db3d754d75881cff03f85c1"
+    },
+    {
+      "path": "datasets_2022_2026/RO_previous_runs/processed/era5_manifest.json",
+      "milestone_section": 15,
+      "bytes": 2852,
+      "sha256": "2620eab500c2bfcd4dac8047c73146cd13dca0b8997f18427d2333ef0abbb149"
+    },
+    {
+      "path": "datasets_2022_2026/RO_previous_runs/processed/feature_names.json",
+      "milestone_section": 15,
+      "bytes": 1699,
+      "sha256": "9fc239cedf634d7c1a79ce71db720bc9e06d188495f75269bd374b92c52891e1"
+    },
+    {
+      "path": "datasets_2022_2026/RO_previous_runs/processed/previous_runs_manifest.json",
+      "milestone_section": 15,
+      "bytes": 3692,
+      "sha256": "e03bb76d862245be8f955d99fefa16868abf3511e4e1527a5421ec0c26b53340"
+    },
+    {
+      "path": "datasets_2022_2026/RO_previous_runs/processed/previous_runs_metadata.json",
+      "milestone_section": 15,
+      "bytes": 148,
+      "sha256": "ce138b15217012342e7cc91d67dc653da8d5e6355020a72c8f15180bcc6618b2"
+    },
+    {
+      "path": "datasets_2022_2026/RO_previous_runs/processed/stations_selected.csv",
+      "milestone_section": 15,
+      "bytes": 2932,
+      "sha256": "de6066030ac953e4bc34a0d0b7246d412c917dd8785906abb945241dc94ba089"
+    },
+    {
+      "path": "datasets_2022_2026/SI_previous_runs/processed/aq_manifest.json",
+      "milestone_section": 15,
+      "bytes": 1487,
+      "sha256": "f6f44846ed1638ff3c0ffb48341a1b0416652f2414598edcc80a84c6b7ae3eb2"
+    },
+    {
+      "path": "datasets_2022_2026/SI_previous_runs/processed/era5_manifest.json",
+      "milestone_section": 15,
+      "bytes": 1712,
+      "sha256": "8e59d9f4b53167b5e92da6827b2677d6fdc746c719189d9612823491283a872b"
+    },
+    {
+      "path": "datasets_2022_2026/SI_previous_runs/processed/feature_names.json",
+      "milestone_section": 15,
+      "bytes": 1699,
+      "sha256": "9fc239cedf634d7c1a79ce71db720bc9e06d188495f75269bd374b92c52891e1"
+    },
+    {
+      "path": "datasets_2022_2026/SI_previous_runs/processed/previous_runs_manifest.json",
+      "milestone_section": 15,
+      "bytes": 2216,
+      "sha256": "8fd34e9731049dc6735ff209907602e7f6fcbbec49ddd1387ec6bf261fc0319f"
+    },
+    {
+      "path": "datasets_2022_2026/SI_previous_runs/processed/previous_runs_metadata.json",
+      "milestone_section": 15,
+      "bytes": 148,
+      "sha256": "ce138b15217012342e7cc91d67dc653da8d5e6355020a72c8f15180bcc6618b2"
+    },
+    {
+      "path": "datasets_2022_2026/SI_previous_runs/processed/stations_selected.csv",
+      "milestone_section": 15,
+      "bytes": 1962,
+      "sha256": "63d54eff53a279242e7c19c1769a7035eb15d07456f3084b0c5910276e472bee"
+    },
+    {
+      "path": "datasets_2022_2026/SK_previous_runs/processed/aq_manifest.json",
+      "milestone_section": 15,
+      "bytes": 1489,
+      "sha256": "03584b2630e562e870a60471653a242ea00c2cd09cd00dd9d43a3507525e31bb"
+    },
+    {
+      "path": "datasets_2022_2026/SK_previous_runs/processed/era5_manifest.json",
+      "milestone_section": 15,
+      "bytes": 2852,
+      "sha256": "bac2e20a9747bfa0ecaa77bc8649fadef2669e64d507f877cb300e7d076e1ad8"
+    },
+    {
+      "path": "datasets_2022_2026/SK_previous_runs/processed/feature_names.json",
+      "milestone_section": 15,
+      "bytes": 1699,
+      "sha256": "9fc239cedf634d7c1a79ce71db720bc9e06d188495f75269bd374b92c52891e1"
+    },
+    {
+      "path": "datasets_2022_2026/SK_previous_runs/processed/previous_runs_manifest.json",
+      "milestone_section": 15,
+      "bytes": 3692,
+      "sha256": "fa8c4c741a36f47c02ce9ab8748a9744a19c69e851a8f09f2684687ba5074c32"
+    },
+    {
+      "path": "datasets_2022_2026/SK_previous_runs/processed/previous_runs_metadata.json",
+      "milestone_section": 15,
+      "bytes": 148,
+      "sha256": "ce138b15217012342e7cc91d67dc653da8d5e6355020a72c8f15180bcc6618b2"
+    },
+    {
+      "path": "datasets_2022_2026/SK_previous_runs/processed/stations_selected.csv",
+      "milestone_section": 15,
+      "bytes": 3670,
+      "sha256": "c586ced32ff040b94a027293aae93716611dd11eef276594bf49f154b17fdc5c"
+    },
+    {
+      "path": "datasets_2022_2026/_aq_chunks/DE/2022-01-01_2022-01-31/processed/aq_manifest.json",
+      "milestone_section": 15,
+      "bytes": 1491,
+      "sha256": "0b3b278a36f05b7c39e7fea9453f58888e0af468e7f0222d3a6c736123712040"
+    },
+    {
+      "path": "datasets_2022_2026/_aq_chunks/DE/2022-01-01_2022-01-31/processed/stations_selected.csv",
+      "milestone_section": 15,
+      "bytes": 8644,
+      "sha256": "95a9aecafa99431a4ad4ab8d49936d60a0cd2933b6124bdde2c7f2e3c6771af1"
+    },
+    {
+      "path": "datasets_2022_2026/_aq_chunks/DE/2022-01-01_2022-12-31/processed/aq_manifest.json",
+      "milestone_section": 15,
+      "bytes": 1491,
+      "sha256": "a7f48da9397f9a58d8e0b182e72851a4a6b13e808edb23c79e760f09556f7d7e"
+    },
+    {
+      "path": "datasets_2022_2026/_aq_chunks/DE/2022-01-01_2022-12-31/processed/stations_selected.csv",
+      "milestone_section": 15,
+      "bytes": 9834,
+      "sha256": "00b22812bb9bb12fc1901d74edd3fd7da3b144c92e8a0a94b392951c19dc1e17"
+    },
+    {
+      "path": "datasets_2022_2026/_aq_chunks/DE/2023-01-01_2023-12-31/processed/aq_manifest.json",
+      "milestone_section": 15,
+      "bytes": 1491,
+      "sha256": "7f9282cbbb54201e7ab4ba3190884745bb093c5b5252df3b05586f1d3ecd2089"
+    },
+    {
+      "path": "datasets_2022_2026/_aq_chunks/DE/2023-01-01_2023-12-31/processed/stations_selected.csv",
+      "milestone_section": 15,
+      "bytes": 10816,
+      "sha256": "e0569575728f2719e2f3d40daee4afa06117b2e4fe1cfb712418620895604d7e"
+    },
+    {
+      "path": "datasets_2022_2026/_aq_chunks/DE/2024-01-01_2024-12-31/processed/aq_manifest.json",
+      "milestone_section": 15,
+      "bytes": 1492,
+      "sha256": "a853a3b1a580870b603a4976a62f1d460120253da95110b2440ffb8ffc13a68d"
+    },
+    {
+      "path": "datasets_2022_2026/_aq_chunks/DE/2024-01-01_2024-12-31/processed/stations_selected.csv",
+      "milestone_section": 15,
+      "bytes": 11130,
+      "sha256": "dfcc3641267dfbcce53e40d71c2cb8cfd14b519a3f1cf885f04aacb8877886e2"
+    },
+    {
+      "path": "datasets_2022_2026/_aq_chunks/DE/2025-01-01_2025-12-31/processed/aq_manifest.json",
+      "milestone_section": 15,
+      "bytes": 1492,
+      "sha256": "5535bd1a1bc2fafb97613ce3eb7942b775e0d9cf1a18f37ade18d2cd6a11ed42"
+    },
+    {
+      "path": "datasets_2022_2026/_aq_chunks/DE/2025-01-01_2025-12-31/processed/stations_selected.csv",
+      "milestone_section": 15,
+      "bytes": 10920,
+      "sha256": "78369832c35279229a028e566321f6ad5dd5120b25d847be890993cad109fb4b"
+    },
+    {
+      "path": "datasets_2022_2026/_aq_chunks/DE/2026-01-01_2026-09-01/processed/aq_manifest.json",
+      "milestone_section": 15,
+      "bytes": 1492,
+      "sha256": "d21d4c7dcf46b29a559654ad66ffd5668430d8c24f21275e46ffe924c8c7d993"
+    },
+    {
+      "path": "datasets_2022_2026/_aq_chunks/DE/2026-01-01_2026-09-01/processed/stations_selected.csv",
+      "milestone_section": 15,
+      "bytes": 10917,
+      "sha256": "e963456ffb65e43ef9a018873786071ef1f8ef9c5bfa1e80068a344f6cac4bbb"
+    },
+    {
+      "path": "datasets_2022_2026/europe_previous_runs/processed/feature_names.json",
+      "milestone_section": 15,
+      "bytes": 1865,
+      "sha256": "9835ab98ed0a59721316caae2510e2039062f0e94dcbc034ce4b38a9dfeaa4e8"
+    },
+    {
+      "path": "datasets_2022_2026/europe_previous_runs/processed/multicountry_metadata.json",
+      "milestone_section": 15,
+      "bytes": 2666,
+      "sha256": "566af69d1551f4121ac87c1ef8ea37228cefffc766676c1f1affdc586a8a45c7"
+    },
+    {
+      "path": "datasets_2022_2026/europe_previous_runs/processed/stations.csv",
+      "milestone_section": 15,
+      "bytes": 36443,
+      "sha256": "2a842e3a57bc1526b06321be759603547c1c9051b452e7df68e2979a1aeea977"
+    },
+    {
+      "path": "datasets_2022_2026/europe_previous_runs_context/processed/context_feature_names.json",
+      "milestone_section": 15,
+      "bytes": 1102,
+      "sha256": "405db49e7c9d3f8032974f1d2cbed1f6bd353858b1fa6eebc27ad8186c450633"
+    },
+    {
+      "path": "datasets_2022_2026/europe_previous_runs_context/processed/context_metadata.json",
+      "milestone_section": 15,
+      "bytes": 1314,
+      "sha256": "f648f32643a9497c3ae8ca080d02c04c1bb12f9fbe0ef1a34d3d173b91696ee4"
+    },
+    {
+      "path": "datasets_2022_2026/europe_previous_runs_context/processed/feature_names.json",
+      "milestone_section": 15,
+      "bytes": 2985,
+      "sha256": "27137629de9794ee8f54c698939ffedde1a767f4d305aa451bb14675c846941c"
+    },
+    {
+      "path": "datasets_2022_2026/europe_previous_runs_context/processed/multicountry_metadata.json",
+      "milestone_section": 15,
+      "bytes": 2666,
+      "sha256": "566af69d1551f4121ac87c1ef8ea37228cefffc766676c1f1affdc586a8a45c7"
+    },
+    {
+      "path": "datasets_2022_2026/europe_previous_runs_context/processed/stations.csv",
+      "milestone_section": 15,
+      "bytes": 36443,
+      "sha256": "2a842e3a57bc1526b06321be759603547c1c9051b452e7df68e2979a1aeea977"
+    },
+    {
+      "path": "diagnose_hu_eea_validated.py",
+      "milestone_section": 15,
+      "bytes": 11092,
+      "sha256": "5a146c44c43c075b61040680f1af1841982d187c082be8413f9b29b7b80848f5"
+    },
+    {
+      "path": "diagnose_pm25_baselines.py",
+      "milestone_section": 15,
+      "bytes": 11776,
+      "sha256": "9213c1780405b2e4deb5a01ba2ecdd66124a37c2d33f9ee26657c7b44acbe9d3"
+    },
+    {
+      "path": "diagnose_pm25_episodes.py",
+      "milestone_section": 15,
+      "bytes": 23539,
+      "sha256": "e68f3f6a8d42331514479018885847259671c4703b868403a461bf689c31ae41"
+    },
+    {
+      "path": "diagnose_pm25_event_causes.py",
+      "milestone_section": 15,
+      "bytes": 27224,
+      "sha256": "bf0e97175319931ad89de36e783608fc17a8d6e7596e5c2af0043ee96a41e94a"
+    },
+    {
+      "path": "diagnose_pm25_models.py",
+      "milestone_section": 15,
+      "bytes": 17459,
+      "sha256": "15fe74c6a78fa05f3b84162ba6623e9b8e99bfe1fd5e51bc16a632296eec24db"
+    },
+    {
+      "path": "diagnose_pm25_onsets.py",
+      "milestone_section": 15,
+      "bytes": 35257,
+      "sha256": "7384bc45cd385ff5e1dd36660a6c8e5c7ec1965362b585ed914fa13df3e3b290"
+    },
+    {
+      "path": "diagnose_pm25_seasonality.py",
+      "milestone_section": 15,
+      "bytes": 18616,
+      "sha256": "4a9eb0d8bfa8befc840b8bb83b5ece77f30c9b43b186e4199f1138f8692f6c4b"
+    },
+    {
+      "path": "extend_pm25_existing_stations.py",
+      "milestone_section": 15,
+      "bytes": 8515,
+      "sha256": "95dec4a2a948abff0516932635c0560e73a373cdd0a9466702ed198ad7f4cbe9"
+    },
+    {
+      "path": "extend_pm25_existing_stations_lowram.py",
+      "milestone_section": 15,
+      "bytes": 22908,
+      "sha256": "36f915804fbfee34c6888c3c08665503cae5fb074e108bdbb5cb863bc448c18d"
+    },
+    {
+      "path": "filter_pm25_stations.py",
+      "milestone_section": 15,
+      "bytes": 9662,
+      "sha256": "b547133633c8d9465cd68ca12c672177a355b5e3aa7e844e5a06a3ef38debe7d"
+    },
+    {
+      "path": "gfs_pm25_pipeline.py",
+      "milestone_section": 15,
+      "bytes": 27864,
+      "sha256": "8fa96b682eacffe2a9ab253b22591da2a477578e27e7eaa41c039c2b0f2bb5a5"
+    },
+    {
+      "path": "inspect_clean_aq_timeseries.py",
+      "milestone_section": 15,
+      "bytes": 10504,
+      "sha256": "67c8810b6e374d824dd080c7ca4a0675938c8d80b535938d43f2e65bfcf1f3dc"
+    },
+    {
+      "path": "inspect_europe_dataset.py",
+      "milestone_section": 15,
+      "bytes": 18264,
+      "sha256": "e566a935bff4d6f4fea13adecc0a4f498706e80470ce2f655b55e0a05e31461c"
+    },
+    {
+      "path": "inspect_pm25_outliers.py",
+      "milestone_section": 15,
+      "bytes": 15975,
+      "sha256": "add21404ff83b898db621651e2aaf0563c117c2d0308954bcd3373d1f0e78b01"
+    },
+    {
+      "path": "pm25_pipeline.py",
+      "milestone_section": 15,
+      "bytes": 41850,
+      "sha256": "839d6d51b8ff9af90db83d04a5b161f5ac13e17ea012b7d0c36beda78a5eb7cb"
+    },
+    {
+      "path": "pm25_previous_runs_pipeline.py",
+      "milestone_section": 15,
+      "bytes": 40226,
+      "sha256": "925244f4d807319d3ac3ea8d6869e50ef75d3f2fe529e5a37692bddc95a9fd8b"
+    },
+    {
+      "path": "pm25_previous_runs_pipeline_masked.py",
+      "milestone_section": 15,
+      "bytes": 44786,
+      "sha256": "8f95bb4ed1f5eb6b5412301c8d62070a8bb00af73bba0bc5c76811aa32fc5be9"
+    },
+    {
+      "path": "pm25_previous_runs_pipeline_qc_v2.py",
+      "milestone_section": 15,
+      "bytes": 52919,
+      "sha256": "95b171b971f80c0346f683ae38a1136045c6d5fe2c24b9b5e82d9947879351b9"
+    },
+    {
+      "path": "pm25_previous_runs_pipeline_qc_v3.py",
+      "milestone_section": 15,
+      "bytes": 58041,
+      "sha256": "514e8d96570cd33aa91e3381d869cb7f2d0e3734071f4fd1ab113b56e2e8e1d1"
+    },
+    {
+      "path": "pm25_previous_runs_pipeline_qc_v4.py",
+      "milestone_section": 15,
+      "bytes": 63521,
+      "sha256": "6a465cb06718b7cc0d84736c4576c95b9759ed1b7e7144304560979086c7e0fe"
+    },
+    {
+      "path": "pm25_previous_runs_pipeline_qc_v5.py",
+      "milestone_section": 15,
+      "bytes": 69144,
+      "sha256": "ac0698827ecb10e234303b1e69c9862fd14b0ea097d019fe0b5e84a2b7730807"
+    },
+    {
+      "path": "pm25_previous_runs_pipeline_qc_v6.py",
+      "milestone_section": 15,
+      "bytes": 69143,
+      "sha256": "2e94245d8e759b897adbc0f56bf8480eba686366da0de0c9ae2bbfe170106e90"
+    },
+    {
+      "path": "pm25_previous_runs_pipeline_validity_qc.py",
+      "milestone_section": 15,
+      "bytes": 47316,
+      "sha256": "7d975dad4a7ef4548a72a3a9f61558c308fc87f550912fd3f5b977b96a353c21"
+    },
+    {
+      "path": "requirements_gfs_pm25.txt",
+      "milestone_section": 15,
+      "bytes": 111,
+      "sha256": "dc4335ecc557bb98eb2be6f4d2e4224df1c3e22af7c21a120c79cc93d87f60a5"
+    },
+    {
+      "path": "requirements_pm25_daily.txt",
+      "milestone_section": 15,
+      "bytes": 62,
+      "sha256": "9574b62f856ede0b0ba619b2ca98fc19aa99765716e10188b3d35ad77a699d8f"
+    },
+    {
+      "path": "requirements_pm25_models.txt",
+      "milestone_section": 15,
+      "bytes": 78,
+      "sha256": "dab6d478dd5f8636a4933068ed00e128a7c3530360eee8c1188d769d1009f2a2"
+    },
+    {
+      "path": "requirements_train_pm25.txt",
+      "milestone_section": 15,
+      "bytes": 71,
+      "sha256": "67a373b4a1c7b374e3dab3d69fd4ea9ff59918d6016cba3c5fb544a1aca32d32"
+    },
+    {
+      "path": "results/europe_2022_2026_tcn_none/metrics_by_horizon.csv",
+      "milestone_section": 15,
+      "bytes": 1566,
+      "sha256": "c20a92296e02366030c75038f92b7716e15eaa35029c5aa95d776674d750b5cc"
+    },
+    {
+      "path": "results/europe_2022_2026_tcn_none/metrics_by_station.csv",
+      "milestone_section": 15,
+      "bytes": 20324,
+      "sha256": "0e78e791ff932757e84bf683bf620a1f4701dfdb9e9e7bea8d830e77e26174fc"
+    },
+    {
+      "path": "results/europe_2022_2026_tcn_none/scalers.json",
+      "milestone_section": 15,
+      "bytes": 2274,
+      "sha256": "d55c7111a284ff6c3eb9064a7864f72fa1e8ba17c9223ca5f9a31c0013cc7402"
+    },
+    {
+      "path": "results/europe_2022_2026_tcn_none/split.json",
+      "milestone_section": 15,
+      "bytes": 348,
+      "sha256": "9fb6dd9f54486b64266cf1e2d60201ffcb94dc4157f8e9fc512635d3117b8fe1"
+    },
+    {
+      "path": "results/europe_2022_2026_tcn_none/summary.json",
+      "milestone_section": 15,
+      "bytes": 1025,
+      "sha256": "b4478a595d1a07d99c5513b86665246a743f1698ab569c3907f130ca8da008ef"
+    },
+    {
+      "path": "results/europe_2022_2026_tcn_none/training_history.csv",
+      "milestone_section": 15,
+      "bytes": 3026,
+      "sha256": "1c7f3a17796d6c72fe44d6b8efa07c57a583c360786a93cf5e01209423751b1f"
+    },
+    {
+      "path": "results/europe_2022_2026_tcn_static/metrics_by_horizon.csv",
+      "milestone_section": 15,
+      "bytes": 1564,
+      "sha256": "6f4cffcf8164bca99f87f2910e968604bc856a3deac091f3fef500417e0b87d0"
+    },
+    {
+      "path": "results/europe_2022_2026_tcn_static/metrics_by_station.csv",
+      "milestone_section": 15,
+      "bytes": 20302,
+      "sha256": "a46e6b41aac19ad15af3309ebb32d54c84fc45167775d0de4d808bc41188fe5f"
+    },
+    {
+      "path": "results/europe_2022_2026_tcn_static/scalers.json",
+      "milestone_section": 15,
+      "bytes": 3358,
+      "sha256": "6e890dc6af9667d805a05cf524fda05c51fe271f3155e05ac33579b7963a5dcf"
+    },
+    {
+      "path": "results/europe_2022_2026_tcn_static/split.json",
+      "milestone_section": 15,
+      "bytes": 348,
+      "sha256": "9fb6dd9f54486b64266cf1e2d60201ffcb94dc4157f8e9fc512635d3117b8fe1"
+    },
+    {
+      "path": "results/europe_2022_2026_tcn_static/summary.json",
+      "milestone_section": 15,
+      "bytes": 1033,
+      "sha256": "a43dc7fa586e1379e311c5d9f406f4f475d4b0c90bfaaefe8675ae75414049c6"
+    },
+    {
+      "path": "results/europe_2022_2026_tcn_static/training_history.csv",
+      "milestone_section": 15,
+      "bytes": 2368,
+      "sha256": "a566feefe67fabce2883fb6368efe2998dd7abe3327448267c06d73b617a108d"
+    },
+    {
+      "path": "results/europe_gru/metrics_by_horizon.csv",
+      "milestone_section": 15,
+      "bytes": 1589,
+      "sha256": "e926243dccd5857900118eea2e313282a738b991addaf455fed7b01efeea686f"
+    },
+    {
+      "path": "results/europe_gru/metrics_by_station.csv",
+      "milestone_section": 15,
+      "bytes": 21404,
+      "sha256": "88ecf4dc1d48f34278eb98bfe99c9a0ec6b6d8356a683e38959989827a5187bd"
+    },
+    {
+      "path": "results/europe_gru/scalers.json",
+      "milestone_section": 15,
+      "bytes": 2183,
+      "sha256": "14ad355ada5b9b776c05a4da512713f29d848d3c8a4f6beb371c694c837434f0"
+    },
+    {
+      "path": "results/europe_gru/split.json",
+      "milestone_section": 15,
+      "bytes": 348,
+      "sha256": "821c4bcfdfd2e718fb89998991d32ee77eb23814a86837c3a0579158901f38e3"
+    },
+    {
+      "path": "results/europe_gru/summary.json",
+      "milestone_section": 15,
+      "bytes": 715,
+      "sha256": "092d9111ae5daa6c5932d196949a3a7131ccfb3a6aa8ad0f227a212847cbbff9"
+    },
+    {
+      "path": "results/europe_gru/training_history.csv",
+      "milestone_section": 15,
+      "bytes": 1780,
+      "sha256": "e800d21022b1afe07c18c5fbdda1fde927bc8cd013d1281d437d5564d5e73f2f"
+    },
+    {
+      "path": "results/europe_gru_128/metrics_by_horizon.csv",
+      "milestone_section": 15,
+      "bytes": 1588,
+      "sha256": "cf87ac7492640a4a15cff7b52927d0eae0d7409a6fe9979285667dc48db800b7"
+    },
+    {
+      "path": "results/europe_gru_128/metrics_by_station.csv",
+      "milestone_section": 15,
+      "bytes": 21406,
+      "sha256": "447b326828d1611e874ed85382e8b1c0f4537c98e165ff1649607097188d9500"
+    },
+    {
+      "path": "results/europe_gru_128/scalers.json",
+      "milestone_section": 15,
+      "bytes": 2183,
+      "sha256": "14ad355ada5b9b776c05a4da512713f29d848d3c8a4f6beb371c694c837434f0"
+    },
+    {
+      "path": "results/europe_gru_128/split.json",
+      "milestone_section": 15,
+      "bytes": 348,
+      "sha256": "821c4bcfdfd2e718fb89998991d32ee77eb23814a86837c3a0579158901f38e3"
+    },
+    {
+      "path": "results/europe_gru_128/summary.json",
+      "milestone_section": 15,
+      "bytes": 720,
+      "sha256": "4b5d8b42ddd32d238f79f0d69f20a2becfa23c7b1ab7ffc4603d7a6adb6427e0"
+    },
+    {
+      "path": "results/europe_gru_128/training_history.csv",
+      "milestone_section": 15,
+      "bytes": 1253,
+      "sha256": "4a3a6ecce816c1075c359331f4023c9890657dcbd648202758c31ae70227921b"
+    },
+    {
+      "path": "results/europe_gru_context_all/metrics_by_horizon.csv",
+      "milestone_section": 15,
+      "bytes": 1585,
+      "sha256": "5d0b88b49c76dec6004e3b9b1ddf8129f33aa54de9cb8d4b2df8e99353f2acb6"
+    },
+    {
+      "path": "results/europe_gru_context_all/metrics_by_station.csv",
+      "milestone_section": 15,
+      "bytes": 21399,
+      "sha256": "f316eff1d024e7535532ef99359862e40b4a4f758f7e0ae38114e5fd74469aa0"
+    },
+    {
+      "path": "results/europe_gru_context_all/scalers.json",
+      "milestone_section": 15,
+      "bytes": 3408,
+      "sha256": "61c55214b9d5b055f420820991d05a462106b01da5b1a3dbda2cef8c2855eefc"
+    },
+    {
+      "path": "results/europe_gru_context_all/split.json",
+      "milestone_section": 15,
+      "bytes": 348,
+      "sha256": "821c4bcfdfd2e718fb89998991d32ee77eb23814a86837c3a0579158901f38e3"
+    },
+    {
+      "path": "results/europe_gru_context_all/summary.json",
+      "milestone_section": 15,
+      "bytes": 846,
+      "sha256": "138b4651e5981d9d63349149a35323e1d8ce7ce3a19ef666d584f55a36c34cbd"
+    },
+    {
+      "path": "results/europe_gru_context_all/training_history.csv",
+      "milestone_section": 15,
+      "bytes": 1323,
+      "sha256": "f2a0208659c4e845e6090e2f64237a533f5bf3a556e48612fcb511a3b148de9e"
+    },
+    {
+      "path": "results/europe_gru_context_all_filtered/metrics_by_horizon.csv",
+      "milestone_section": 15,
+      "bytes": 1596,
+      "sha256": "36c8a25634377a2124cb6072af5bdd4764c4da1b8100e3aa8d97ba17ea8f1c7d"
+    },
+    {
+      "path": "results/europe_gru_context_all_filtered/metrics_by_station.csv",
+      "milestone_section": 15,
+      "bytes": 19148,
+      "sha256": "b5e7809fd7118c3841fe7128cc645d859a657ec27c1c91d8e1a2e99b5c4d66c1"
+    },
+    {
+      "path": "results/europe_gru_context_all_filtered/scalers.json",
+      "milestone_section": 15,
+      "bytes": 3396,
+      "sha256": "64287e2de92ea501921b58b147cce9334a224d27d5f7b31ed126d5912a97fb41"
+    },
+    {
+      "path": "results/europe_gru_context_all_filtered/split.json",
+      "milestone_section": 15,
+      "bytes": 348,
+      "sha256": "42dda33bfa4c204b2b95632f7de53fbc95b81346f7e322fec353eb56f6a5caac"
+    },
+    {
+      "path": "results/europe_gru_context_all_filtered/summary.json",
+      "milestone_section": 15,
+      "bytes": 862,
+      "sha256": "cb5bf346fe7c29a82e79590608acd9c19114788285fdba2876412e3702a474d4"
+    },
+    {
+      "path": "results/europe_gru_context_all_filtered/training_history.csv",
+      "milestone_section": 15,
+      "bytes": 1256,
+      "sha256": "bf31b2c763641a9b53c2648af03b319bed643dabcc1991f240bc6d8a26dd56cc"
+    },
+    {
+      "path": "results/europe_gru_context_calendar/metrics_by_horizon.csv",
+      "milestone_section": 15,
+      "bytes": 1589,
+      "sha256": "32b925297d6f0d34fb8d774ff3acf8b2345c5ebcee2e17993b4a20d5d0f6bc5f"
+    },
+    {
+      "path": "results/europe_gru_context_calendar/metrics_by_station.csv",
+      "milestone_section": 15,
+      "bytes": 21420,
+      "sha256": "f0281568687e348a16bfed524616667373bd4df00885a8d7bc8b3f5090f99ba4"
+    },
+    {
+      "path": "results/europe_gru_context_calendar/scalers.json",
+      "milestone_section": 15,
+      "bytes": 3408,
+      "sha256": "61c55214b9d5b055f420820991d05a462106b01da5b1a3dbda2cef8c2855eefc"
+    },
+    {
+      "path": "results/europe_gru_context_calendar/split.json",
+      "milestone_section": 15,
+      "bytes": 348,
+      "sha256": "821c4bcfdfd2e718fb89998991d32ee77eb23814a86837c3a0579158901f38e3"
+    },
+    {
+      "path": "results/europe_gru_context_calendar/summary.json",
+      "milestone_section": 15,
+      "bytes": 857,
+      "sha256": "aee20cde70a09fd59118bce8a9a175933afb773fdf4977cceb9ae6e94b286c8f"
+    },
+    {
+      "path": "results/europe_gru_context_calendar/training_history.csv",
+      "milestone_section": 15,
+      "bytes": 1724,
+      "sha256": "311c38765ba014a43b5d0cd50fb759058d4de8e5d4134455af0692ef151cb8f7"
+    },
+    {
+      "path": "results/europe_tcn_context_all/metrics_by_horizon.csv",
+      "milestone_section": 15,
+      "bytes": 1577,
+      "sha256": "d325f67cbe01d0e70c2295dc6218ee369721c00c424e13b9227e601be438c03a"
+    },
+    {
+      "path": "results/europe_tcn_context_all/metrics_by_station.csv",
+      "milestone_section": 15,
+      "bytes": 21409,
+      "sha256": "a14b16e08ac4484aca89b95e1eef4d2443a299e1dcedb4451bad95fcf3a4a8ee"
+    },
+    {
+      "path": "results/europe_tcn_context_all/scalers.json",
+      "milestone_section": 15,
+      "bytes": 3408,
+      "sha256": "61c55214b9d5b055f420820991d05a462106b01da5b1a3dbda2cef8c2855eefc"
+    },
+    {
+      "path": "results/europe_tcn_context_all/split.json",
+      "milestone_section": 15,
+      "bytes": 348,
+      "sha256": "821c4bcfdfd2e718fb89998991d32ee77eb23814a86837c3a0579158901f38e3"
+    },
+    {
+      "path": "results/europe_tcn_context_all/summary.json",
+      "milestone_section": 15,
+      "bytes": 989,
+      "sha256": "35a38a62236177a8173a6f500d5fe056dc743b5afb1296c89245ec70aebad040"
+    },
+    {
+      "path": "results/europe_tcn_context_all/training_history.csv",
+      "milestone_section": 15,
+      "bytes": 1639,
+      "sha256": "c62663bd8484504b59d6b877b074ba2596723eafac22eef09bd437e6dfa5c4be"
+    },
+    {
+      "path": "results/europe_tcn_context_none/metrics_by_horizon.csv",
+      "milestone_section": 15,
+      "bytes": 1573,
+      "sha256": "e3c3f4d403a5029ba920899c6fc3eb6657a6934f5dd522de1bf942b4240e445e"
+    },
+    {
+      "path": "results/europe_tcn_context_none/metrics_by_station.csv",
+      "milestone_section": 15,
+      "bytes": 21420,
+      "sha256": "c98e2d424a3e90f85297670d1954f42407f755e968da6e11584095b46f8c0f32"
+    },
+    {
+      "path": "results/europe_tcn_context_none/scalers.json",
+      "milestone_section": 15,
+      "bytes": 2262,
+      "sha256": "54dd6c63470d5f51195c36de1eecca3c96de55969a032992fa77257c10f994d8"
+    },
+    {
+      "path": "results/europe_tcn_context_none/split.json",
+      "milestone_section": 15,
+      "bytes": 348,
+      "sha256": "821c4bcfdfd2e718fb89998991d32ee77eb23814a86837c3a0579158901f38e3"
+    },
+    {
+      "path": "results/europe_tcn_context_none/summary.json",
+      "milestone_section": 15,
+      "bytes": 1013,
+      "sha256": "7a4adf895254e357afc88afc97a07325d8561c789acb41ae963c8d5f541118ff"
+    },
+    {
+      "path": "results/europe_tcn_context_none/training_history.csv",
+      "milestone_section": 15,
+      "bytes": 2116,
+      "sha256": "cb6816f6b912173f8f13b914d30cc5372e1c6fdc2392cc04a4f6a572238dc404"
+    },
+    {
+      "path": "results/europe_tcn_context_static/metrics_by_horizon.csv",
+      "milestone_section": 15,
+      "bytes": 1587,
+      "sha256": "710480ac67001f26ee22021778fcda318598acf9b2318f04289d3482197c3f07"
+    },
+    {
+      "path": "results/europe_tcn_context_static/metrics_by_station.csv",
+      "milestone_section": 15,
+      "bytes": 21408,
+      "sha256": "1b5ae73c1ba1ef6441243130590c5bc31505bd29ef446c6290a3d4a6c14e137e"
+    },
+    {
+      "path": "results/europe_tcn_context_static/scalers.json",
+      "milestone_section": 15,
+      "bytes": 3408,
+      "sha256": "61c55214b9d5b055f420820991d05a462106b01da5b1a3dbda2cef8c2855eefc"
+    },
+    {
+      "path": "results/europe_tcn_context_static/split.json",
+      "milestone_section": 15,
+      "bytes": 348,
+      "sha256": "821c4bcfdfd2e718fb89998991d32ee77eb23814a86837c3a0579158901f38e3"
+    },
+    {
+      "path": "results/europe_tcn_context_static/summary.json",
+      "milestone_section": 15,
+      "bytes": 993,
+      "sha256": "7d6919bea791e9ad33384f33f6219dbbb564292a72bc286649de5142cd38aadd"
+    },
+    {
+      "path": "results/europe_tcn_context_static/training_history.csv",
+      "milestone_section": 15,
+      "bytes": 1770,
+      "sha256": "829464fbcf1ed7db4442270ffdebcb98204e4a6c2d478d5ab26f99e06ce4edf7"
+    },
+    {
+      "path": "results/gru/metrics_by_horizon.csv",
+      "milestone_section": 15,
+      "bytes": 1561,
+      "sha256": "b971be57c99092957ec336ac0d4b17137a161a46ef68230b7ddab9678c65f0c4"
+    },
+    {
+      "path": "results/gru/metrics_by_station.csv",
+      "milestone_section": 15,
+      "bytes": 936,
+      "sha256": "ff5bb094b460ecb95b3f2a113098c76656f61bc83fd9a1087dae1f05cc4b2a43"
+    },
+    {
+      "path": "results/gru/scalers.json",
+      "milestone_section": 15,
+      "bytes": 2174,
+      "sha256": "3e58ae459c7ac24570276ec6e839a7eac17520e210758779ac0f5bfaaee9690a"
+    },
+    {
+      "path": "results/gru/split.json",
+      "milestone_section": 15,
+      "bytes": 344,
+      "sha256": "50ae98d6e13b0036a31c27c6a6b9a10b80b17178ac4e016f1645989769c505df"
+    },
+    {
+      "path": "results/gru/summary.json",
+      "milestone_section": 15,
+      "bytes": 705,
+      "sha256": "3fa5412cff9eed7ddb76745a4c7d475f66e8e10abef79269092e61a50b8f826e"
+    },
+    {
+      "path": "results/gru/training_history.csv",
+      "milestone_section": 15,
+      "bytes": 2940,
+      "sha256": "b89b7e76b498dcbab4f2f29e260f1ae5320614fb0d768b044c7062a6f03514cc"
+    },
+    {
+      "path": "results/gru_128/metrics_by_horizon.csv",
+      "milestone_section": 15,
+      "bytes": 1548,
+      "sha256": "c8c8c760db4fecd1d96f91f77864d99dbe35a329cd0afc0847441327b5fec305"
+    },
+    {
+      "path": "results/gru_128/metrics_by_station.csv",
+      "milestone_section": 15,
+      "bytes": 934,
+      "sha256": "1ce8e7078bb6c2bb123e73ed6418e85ed7d341896f91cbe200a000f2fb39197c"
+    },
+    {
+      "path": "results/gru_128/scalers.json",
+      "milestone_section": 15,
+      "bytes": 2174,
+      "sha256": "3e58ae459c7ac24570276ec6e839a7eac17520e210758779ac0f5bfaaee9690a"
+    },
+    {
+      "path": "results/gru_128/split.json",
+      "milestone_section": 15,
+      "bytes": 344,
+      "sha256": "50ae98d6e13b0036a31c27c6a6b9a10b80b17178ac4e016f1645989769c505df"
+    },
+    {
+      "path": "results/gru_128/summary.json",
+      "milestone_section": 15,
+      "bytes": 708,
+      "sha256": "61aad116eca6253b32a8bb4327098724fcd06128bc7fb0cab6f973b15b952853"
+    },
+    {
+      "path": "results/gru_128/training_history.csv",
+      "milestone_section": 15,
+      "bytes": 2375,
+      "sha256": "c8b7910bd5b141037ad3a68be6a730eaf1854ec520fd3c58ba23e95e690d4079"
+    },
+    {
+      "path": "results/xgb_optimized/metrics_by_horizon.csv",
+      "milestone_section": 15,
+      "bytes": 1776,
+      "sha256": "3b28f82a8d324cdf4da09c3d1e46d0fa091b1dff56493cd7fdfaa1f625dec34d"
+    },
+    {
+      "path": "results/xgb_optimized/summary.json",
+      "milestone_section": 15,
+      "bytes": 494,
+      "sha256": "9bc819e4353acd3d8ac231ecd11f873313026fbca197d71be64e5a3838360bf0"
+    },
+    {
+      "path": "station_floor_statistics.csv",
+      "milestone_section": 15,
+      "bytes": 27448,
+      "sha256": "5379c0488322d2ce45944a6211fdb09c5597074f2ce13803ea294329991a3a8d"
+    },
+    {
+      "path": "stations_mode_over_1pct.csv",
+      "milestone_section": 15,
+      "bytes": 5214,
+      "sha256": "c8d522c8cddd454d6526745ce636faa790ce467dcea9ceb0c52c333d226c2e88"
+    },
+    {
+      "path": "train_all_tcn_contexts.sh",
+      "milestone_section": 15,
+      "bytes": 1484,
+      "sha256": "b97182dca4986d4acdf0703109023c81a1de7d41c786d5506b375d3e5ad97ae9"
+    },
+    {
+      "path": "train_pm25_baselines.py",
+      "milestone_section": 15,
+      "bytes": 30768,
+      "sha256": "b923fa34468ca1a5869beaf8cf30d2b1a5e559cc144182e239453a3fd99114af"
+    },
+    {
+      "path": "train_pm25_baselines_context_lowram.py",
+      "milestone_section": 15,
+      "bytes": 31764,
+      "sha256": "6a82346b8c12399505b586066b340539411a57bbf7372b7ecaad185141c2fa94"
+    },
+    {
+      "path": "train_pm25_gru.py",
+      "milestone_section": 15,
+      "bytes": 21535,
+      "sha256": "0d6a5dae1e207f7a447c7182283e7251231c5fc33e22c8817be88424cf0a4d81"
+    },
+    {
+      "path": "train_pm25_tcn.py",
+      "milestone_section": 15,
+      "bytes": 34782,
+      "sha256": "20a46d2f9e5a802ac0efa31652c37dc9353c7672ab63e4687612c2fc574646f1"
+    },
+    {
+      "path": "train_pm25_xgb_optimized.py",
+      "milestone_section": 15,
+      "bytes": 11151,
+      "sha256": "9b5dced02745c0e7782ad765e90f5410e71498dd0800873abbf19c067e397cb3"
+    },
+    {
+      "path": "audit_pm25_expanded.py",
+      "milestone_section": 16,
+      "bytes": 19341,
+      "sha256": "cdff2d244d3698c326ea0ed0d28597a6f565a57c10b18b146b625db572b09450"
+    },
+    {
+      "path": "results/europe_2022_2026_audit_20261008_v2/audit.json",
+      "milestone_section": 16,
+      "bytes": 3321,
+      "sha256": "df8aa73809ef166cfc0581cc936d659ad7f9b020999ba2ddd8a005beba916fdc"
+    },
+    {
+      "path": "results/europe_2022_2026_audit_20261008_v2/concentrations.csv",
+      "milestone_section": 16,
+      "bytes": 23311,
+      "sha256": "81d52f0f886aa1e668696b3795a7ab9a1d48fbdab75517a5adda149d37936edb"
+    },
+    {
+      "path": "results/europe_2022_2026_audit_20261008_v2/coverage.csv",
+      "milestone_section": 16,
+      "bytes": 12533,
+      "sha256": "e77e2c41ba77f9429587e8cfc522f8d949535043e59dd88afe0ab02e57c25007"
+    },
+    {
+      "path": "results/europe_2022_2026_audit_20261008_v2/feature_missingness.csv",
+      "milestone_section": 16,
+      "bytes": 93377,
+      "sha256": "d54fae83e6f80d2db4fe713668dbd8369cc9b305148afc5fdab205e5cdeeca4f"
+    },
+    {
+      "path": "results/europe_2022_2026_audit_20261008_v2/model_comparisons.csv",
+      "milestone_section": 16,
+      "bytes": 15233,
+      "sha256": "aedead8490650cdb4fc3f7c8205c6daf7c1ea40ce2e199369be2c56edfe98126"
+    },
+    {
+      "path": "results/europe_2022_2026_audit_20261008_v2/report.md",
+      "milestone_section": 16,
+      "bytes": 4476,
+      "sha256": "8e618b09ec32e698c460a32a241a5206a9acff254a2f0f917fcf70a0943da87d"
+    },
+    {
+      "path": "results/europe_2022_2026_audit_20261008_v2/report.txt",
+      "milestone_section": 16,
+      "bytes": 5583,
+      "sha256": "747e42346009b1fdc214d5f6c9b0262bda4c94dbf3a67a6a40142d1864dc864d"
+    },
+    {
+      "path": "results/europe_2022_2026_audit_20261008_v2/resource_usage.txt",
+      "milestone_section": 16,
+      "bytes": 820,
+      "sha256": "6f551f2da575ec0c2c01fad6c08f0466bb5cebb0248e0898befef7ca1ca542c0"
+    },
+    {
+      "path": "results/europe_2022_2026_audit_20261008_v2/threshold_comparisons.csv",
+      "milestone_section": 16,
+      "bytes": 6240,
+      "sha256": "47ee5ba6bb0a0ab9718d1ba95787f5cb9353bb19a223409c403c3dadfd759f0e"
+    },
+    {
+      "path": "tests/test_audit_pm25_expanded.py",
+      "milestone_section": 16,
+      "bytes": 4149,
+      "sha256": "bf5beeb2aefcba99ddf87a7cd316c8c2f5e443c1127ede2d719ebc5488bb7bd7"
+    },
+    {
+      "path": "results/europe_2022_2026_weather_trace_20261008/first_availability_by_country.csv",
+      "milestone_section": 17,
+      "bytes": 2904,
+      "sha256": "102723a5ac575a088d2f356a44b444903388d7e066ee31602eb088432e6bde6a"
+    },
+    {
+      "path": "results/europe_2022_2026_weather_trace_20261008/npz_alignment_checks.csv",
+      "milestone_section": 17,
+      "bytes": 70347,
+      "sha256": "12158f8c8b47305f1adf6b0c7ba885f0e77e81ace6b05b129fc0991a1d4d60ff"
+    },
+    {
+      "path": "results/europe_2022_2026_weather_trace_20261008/report.md",
+      "milestone_section": 17,
+      "bytes": 5723,
+      "sha256": "28d810908f8c41a9a431b91d57a67941e5a260823c233cf479226bda2cd4fdfd"
+    },
+    {
+      "path": "results/europe_2022_2026_weather_trace_20261008/resource_usage.txt",
+      "milestone_section": 17,
+      "bytes": 839,
+      "sha256": "912c5a10d1aa378589f887921268dece7a63f180a75b79b01c8c1f8cd5a3fd2c"
+    },
+    {
+      "path": "results/europe_2022_2026_weather_trace_20261008/station_feature_availability.csv",
+      "milestone_section": 17,
+      "bytes": 164871,
+      "sha256": "6b80e5bd9a7ee4d48277ca2b5a15b4419d0a1edfdf2c00e3ff0a6f559c9176e6"
+    },
+    {
+      "path": "results/europe_2022_2026_weather_trace_20261008/trace.json",
+      "milestone_section": 17,
+      "bytes": 92685,
+      "sha256": "b30fedc4e29dd1905511e5f5b37fcbd8e5c154b4d57492547fadad7433063da8"
+    },
+    {
+      "path": "tests/test_trace_pm25_weather_missingness.py",
+      "milestone_section": 17,
+      "bytes": 638,
+      "sha256": "ab719e71cc414be6b19c0c6c7e574b23e25df5bb08eee89a01ee823d0fca1713"
+    },
+    {
+      "path": "trace_pm25_weather_missingness.py",
+      "milestone_section": 17,
+      "bytes": 11419,
+      "sha256": "39f3d5abddfb94e6021050bef07f4fd3aefcddc3ab0ad616fb81e3c45fff6dfe"
+    },
+    {
+      "path": "WEATHER_COMPARISON.md",
+      "milestone_section": 18,
+      "bytes": 4609,
+      "sha256": "6acdcc9a6a9e1a9b4826863c22c3d3035698e2164104b6679365de1f6cd3997c"
+    },
+    {
+      "path": "compare_pm25_weather_inputs.py",
+      "milestone_section": 18,
+      "bytes": 7132,
+      "sha256": "227342dd4b0b99a27e955fb8eafd03e8d24fdd24543134aaaa1fefe7379a5c83"
+    },
+    {
+      "path": "datasets_experiments/weather_complete_20261008/processed/cohort_manifest.json",
+      "milestone_section": 18,
+      "bytes": 2363,
+      "sha256": "fa501535bd98859e52dc6f8444f35d12cd3a1def240d7b2efc23cf717f59ef2b"
+    },
+    {
+      "path": "datasets_experiments/weather_complete_20261008/processed/context_feature_names.json",
+      "milestone_section": 18,
+      "bytes": 1102,
+      "sha256": "405db49e7c9d3f8032974f1d2cbed1f6bd353858b1fa6eebc27ad8186c450633"
+    },
+    {
+      "path": "datasets_experiments/weather_complete_20261008/processed/context_metadata.json",
+      "milestone_section": 18,
+      "bytes": 1414,
+      "sha256": "b8280088d7780413b12b2e9d81cb36e025605bfc8b277345a061f0bc56821efb"
+    },
+    {
+      "path": "datasets_experiments/weather_complete_20261008/processed/feature_names.json",
+      "milestone_section": 18,
+      "bytes": 2985,
+      "sha256": "27137629de9794ee8f54c698939ffedde1a767f4d305aa451bb14675c846941c"
+    },
+    {
+      "path": "datasets_experiments/weather_complete_20261008/processed/multicountry_metadata.json",
+      "milestone_section": 18,
+      "bytes": 2795,
+      "sha256": "8f2ebc8eb096f6f1c030dec390930eb64648f365b3bdaab84bb0f1b580f15650"
+    },
+    {
+      "path": "datasets_experiments/weather_complete_20261008/processed/split.json",
+      "milestone_section": 18,
+      "bytes": 306,
+      "sha256": "e384234eabcf8338bb7098888fcd2498f94356b16db3ebbd3660ecf8d50f85db"
+    },
+    {
+      "path": "datasets_experiments/weather_complete_20261008/processed/stations.csv",
+      "milestone_section": 18,
+      "bytes": 36443,
+      "sha256": "2a842e3a57bc1526b06321be759603547c1c9051b452e7df68e2979a1aeea977"
+    },
+    {
+      "path": "datasets_experiments/weather_complete_20261008_smoke/processed/cohort_manifest.json",
+      "milestone_section": 18,
+      "bytes": 2300,
+      "sha256": "391f574b592c452dac1ffb7cc48f8accbcd1c049d1173ad7af0f26ca3363749f"
+    },
+    {
+      "path": "datasets_experiments/weather_complete_20261008_smoke/processed/context_feature_names.json",
+      "milestone_section": 18,
+      "bytes": 1102,
+      "sha256": "405db49e7c9d3f8032974f1d2cbed1f6bd353858b1fa6eebc27ad8186c450633"
+    },
+    {
+      "path": "datasets_experiments/weather_complete_20261008_smoke/processed/context_metadata.json",
+      "milestone_section": 18,
+      "bytes": 1402,
+      "sha256": "74b0fc8d506f7b32a562e7984211fabb5a7ebb3eca0f8ccb70d07ec90f7e7d3f"
+    },
+    {
+      "path": "datasets_experiments/weather_complete_20261008_smoke/processed/feature_names.json",
+      "milestone_section": 18,
+      "bytes": 2985,
+      "sha256": "27137629de9794ee8f54c698939ffedde1a767f4d305aa451bb14675c846941c"
+    },
+    {
+      "path": "datasets_experiments/weather_complete_20261008_smoke/processed/multicountry_metadata.json",
+      "milestone_section": 18,
+      "bytes": 2787,
+      "sha256": "81b80e00da2b2b7cba198da322f262bb4867dcbfa072e5484551964698438c27"
+    },
+    {
+      "path": "datasets_experiments/weather_complete_20261008_smoke/processed/split.json",
+      "milestone_section": 18,
+      "bytes": 296,
+      "sha256": "257e2996a3ceff51a1274b7be347b46d9d0f6c0531f9bd137b71468a1cacdf4d"
+    },
+    {
+      "path": "datasets_experiments/weather_complete_20261008_smoke/processed/stations.csv",
+      "milestone_section": 18,
+      "bytes": 36443,
+      "sha256": "2a842e3a57bc1526b06321be759603547c1c9051b452e7df68e2979a1aeea977"
+    },
+    {
+      "path": "prepare_pm25_weather_comparison.py",
+      "milestone_section": 18,
+      "bytes": 6823,
+      "sha256": "619c8f65a93469bb6b3d6bede472d901fcce140d715c9d356e3d4d5e545974d4"
+    },
+    {
+      "path": "results/weather_comparison_20261008_smoke/comparison/comparison.json",
+      "milestone_section": 18,
+      "bytes": 1562,
+      "sha256": "27b5729e4884ae40279baf27c53505ed73e83dbf4fcc09126fcc94475396013f"
+    },
+    {
+      "path": "results/weather_comparison_20261008_smoke/comparison/metrics.csv",
+      "milestone_section": 18,
+      "bytes": 14916,
+      "sha256": "535062dca147e0bcc66aab377279cb004397434e7d3af8f5ee7cc5a1c1956f41"
+    },
+    {
+      "path": "results/weather_comparison_20261008_smoke/comparison/report.md",
+      "milestone_section": 18,
+      "bytes": 2525,
+      "sha256": "41891cd7e491a551343f83aacc396140d1ebf9763612f02b6caff8a334aa7112"
+    },
+    {
+      "path": "results/weather_comparison_20261008_smoke/comparison/threshold_metrics.csv",
+      "milestone_section": 18,
+      "bytes": 4524,
+      "sha256": "bef1f104d6333107dc0657d67163f5db1243a9ece9454dbdeeabbcce629843a7"
+    },
+    {
+      "path": "results/weather_comparison_20261008_smoke/full/metrics_by_horizon.csv",
+      "milestone_section": 18,
+      "bytes": 1509,
+      "sha256": "55c2553fa7d6e28bf848f7d31907cfc0a205526b5fb0a93c09abca055ba1d0c2"
+    },
+    {
+      "path": "results/weather_comparison_20261008_smoke/full/metrics_by_station.csv",
+      "milestone_section": 18,
+      "bytes": 2096,
+      "sha256": "0d65e8828ff8add5bcc718d1c7823763d924ad23be1c0ea68238b08ff0520532"
+    },
+    {
+      "path": "results/weather_comparison_20261008_smoke/full/scalers.json",
+      "milestone_section": 18,
+      "bytes": 2997,
+      "sha256": "4376d8f4087d12019d9457a3a7aecf2fe082d3ce7e1393826179428820796250"
+    },
+    {
+      "path": "results/weather_comparison_20261008_smoke/full/split.json",
+      "milestone_section": 18,
+      "bytes": 296,
+      "sha256": "257e2996a3ceff51a1274b7be347b46d9d0f6c0531f9bd137b71468a1cacdf4d"
+    },
+    {
+      "path": "results/weather_comparison_20261008_smoke/full/summary.json",
+      "milestone_section": 18,
+      "bytes": 1188,
+      "sha256": "e1e54458e281790aae01b17e1c4a3fdaacb2f6a92776b327bbeffe367b89ede9"
+    },
+    {
+      "path": "results/weather_comparison_20261008_smoke/full/training_history.csv",
+      "milestone_section": 18,
+      "bytes": 101,
+      "sha256": "b764e91db8fd70e635806718f926cf011ac674d567bba0aabd53bc8a2c2def8f"
+    },
+    {
+      "path": "results/weather_comparison_20261008_smoke/temperature_only/metrics_by_horizon.csv",
+      "milestone_section": 18,
+      "bytes": 1519,
+      "sha256": "b6baa42c998df52aa1eff7cba8fb1fd0cea86af9bbe128e70829251ae5945120"
+    },
+    {
+      "path": "results/weather_comparison_20261008_smoke/temperature_only/metrics_by_station.csv",
+      "milestone_section": 18,
+      "bytes": 2095,
+      "sha256": "90f8b28c3513a34f9ba14e39a177d2c140c4b959815771dfabf41ff3f7c63cc4"
+    },
+    {
+      "path": "results/weather_comparison_20261008_smoke/temperature_only/scalers.json",
+      "milestone_section": 18,
+      "bytes": 2839,
+      "sha256": "04a0f2befc2f64a5575313c8edd18686cc562884f24f0b45473a568dcc45a7b7"
+    },
+    {
+      "path": "results/weather_comparison_20261008_smoke/temperature_only/split.json",
+      "milestone_section": 18,
+      "bytes": 296,
+      "sha256": "257e2996a3ceff51a1274b7be347b46d9d0f6c0531f9bd137b71468a1cacdf4d"
+    },
+    {
+      "path": "results/weather_comparison_20261008_smoke/temperature_only/summary.json",
+      "milestone_section": 18,
+      "bytes": 1216,
+      "sha256": "1316f3e36d7d2a8af55971337c026867523d121728a14d0678a1c70a61c2493e"
+    },
+    {
+      "path": "results/weather_comparison_20261008_smoke/temperature_only/training_history.csv",
+      "milestone_section": 18,
+      "bytes": 101,
+      "sha256": "5c718fbe2e11a7008423fc7c4711bcee73836fe9bda90405d89fa0495936ac89"
+    },
+    {
+      "path": "run_pm25_weather_comparison.sh",
+      "milestone_section": 18,
+      "bytes": 1759,
+      "sha256": "07584108720ebbca3e2c9ec218ae0178cb48c412991510090d485aa2d4e4347b"
+    },
+    {
+      "path": "tests/test_pm25_weather_comparison.py",
+      "milestone_section": 18,
+      "bytes": 1724,
+      "sha256": "b26bfe163ef29254681856c1ff628e90b1d02cf2e50dd5357a2e568fab3ffd4a"
+    },
+    {
+      "path": "results/weather_comparison_20261008/comparison/comparison.json",
+      "milestone_section": 19,
+      "bytes": 1394,
+      "sha256": "bc92b8f7fbf5b78e9137aa7d1f6b05b0cd2a42ce9c1d45edaa700f50c87dcf85"
+    },
+    {
+      "path": "results/weather_comparison_20261008/comparison/metrics.csv",
+      "milestone_section": 19,
+      "bytes": 15735,
+      "sha256": "6869bd643a2d401319cc7bae7d6601a4c64066c503cb4f05f29126ff1e0667fe"
+    },
+    {
+      "path": "results/weather_comparison_20261008/comparison/report.md",
+      "milestone_section": 19,
+      "bytes": 2277,
+      "sha256": "1984cd8cc7fc4a1287782d4e6f2f2101d4970f38a3b40821924fe322f26bd302"
+    },
+    {
+      "path": "results/weather_comparison_20261008/comparison/threshold_metrics.csv",
+      "milestone_section": 19,
+      "bytes": 6344,
+      "sha256": "d98613cbe2ebba7a0439a8df6a7547dc0944e9c0e480dbff02cba9eb081e8cac"
+    },
+    {
+      "path": "results/weather_comparison_20261008/full/metrics_by_horizon.csv",
+      "milestone_section": 19,
+      "bytes": 1559,
+      "sha256": "62e242ff42b297436185515d01a583a706d2ac762413eec534ac10bb7d66f25b"
+    },
+    {
+      "path": "results/weather_comparison_20261008/full/metrics_by_station.csv",
+      "milestone_section": 19,
+      "bytes": 20299,
+      "sha256": "b3a1c99a70005ebdc04df7b7ee52be53139dba036d1027781fca14f88076c60e"
+    },
+    {
+      "path": "results/weather_comparison_20261008/full/scalers.json",
+      "milestone_section": 19,
+      "bytes": 3338,
+      "sha256": "1677d34bc46c619a205cbe668bb9424907dd38f6ae92ea55ee895718e810bf09"
+    },
+    {
+      "path": "results/weather_comparison_20261008/full/split.json",
+      "milestone_section": 19,
+      "bytes": 306,
+      "sha256": "e384234eabcf8338bb7098888fcd2498f94356b16db3ebbd3660ecf8d50f85db"
+    },
+    {
+      "path": "results/weather_comparison_20261008/full/summary.json",
+      "milestone_section": 19,
+      "bytes": 1178,
+      "sha256": "785a6d696327865650489ab12b091de64d034dba2a86dad0f75528f83204354b"
+    },
+    {
+      "path": "results/weather_comparison_20261008/full/training_history.csv",
+      "milestone_section": 19,
+      "bytes": 1831,
+      "sha256": "8c91dea3a8836eb2f499fb83cb16d3ba29d4adc5ba5cc277fb7677c47e611c11"
+    },
+    {
+      "path": "results/weather_comparison_20261008/temperature_only/metrics_by_horizon.csv",
+      "milestone_section": 19,
+      "bytes": 1575,
+      "sha256": "e36780fd8fc72c018c9c8dbb1e387b5934cbd5b34e36cc193d462c73d8d9bc4c"
+    },
+    {
+      "path": "results/weather_comparison_20261008/temperature_only/metrics_by_station.csv",
+      "milestone_section": 19,
+      "bytes": 20289,
+      "sha256": "4483ba0ca54d24d887569f6eb5a5f6e5f041f898d2fd162a5a4d94fb1993b6eb"
+    },
+    {
+      "path": "results/weather_comparison_20261008/temperature_only/scalers.json",
+      "milestone_section": 19,
+      "bytes": 3164,
+      "sha256": "44737b37742dc4a9730387d7d8108e42208c97760fa00ab2cbc868f75cb0b1f7"
+    },
+    {
+      "path": "results/weather_comparison_20261008/temperature_only/split.json",
+      "milestone_section": 19,
+      "bytes": 306,
+      "sha256": "e384234eabcf8338bb7098888fcd2498f94356b16db3ebbd3660ecf8d50f85db"
+    },
+    {
+      "path": "results/weather_comparison_20261008/temperature_only/summary.json",
+      "milestone_section": 19,
+      "bytes": 1207,
+      "sha256": "fc7ba93e4b4addbadee3ce0df267f19876364122b7c76ae4dce56b89de34bfff"
+    },
+    {
+      "path": "results/weather_comparison_20261008/temperature_only/training_history.csv",
+      "milestone_section": 19,
+      "bytes": 2025,
+      "sha256": "d7aadfa8d3f902350514e9ab29b3f20781bcdaafa3b486948978c32357f38dac"
+    },
+    {
+      "path": "enrich_pm25_events.py",
+      "milestone_section": 20,
+      "bytes": 21597,
+      "sha256": "a5a19ed1bb3a5188a4f99b41c7d524883a15f25a6ebf2b3510e61d8d89a36846"
+    },
+    {
+      "path": "results/event_enrichment_PL_202601_20261009_v2/control_associations.csv",
+      "milestone_section": 20,
+      "bytes": 312,
+      "sha256": "14b1ca53eccbb8292b9d384ed7fb5bfecacc4cef3ccf5c3ac1971b49d7239524"
+    },
+    {
+      "path": "results/event_enrichment_PL_202601_20261009_v2/days_absent_from_source_events.csv",
+      "milestone_section": 20,
+      "bytes": 807,
+      "sha256": "7a327dac29e146026225d9123f0efff52539f7be715c8efa6063b3ea58b5d789"
+    },
+    {
+      "path": "results/event_enrichment_PL_202601_20261009_v2/metadata.json",
+      "milestone_section": 20,
+      "bytes": 26672,
+      "sha256": "8255c0dd462bb5aa983d2a30ba4b906cbba108360fe24a73c63f48e3860757a0"
+    },
+    {
+      "path": "results/event_enrichment_PL_202601_20261009_v2/plots/389508.png",
+      "milestone_section": 20,
+      "bytes": 185724,
+      "sha256": "1def9abe0515cc023e1c881cb87f657376e9abd4c4d707a64d93d0a8a3e4193e"
+    },
+    {
+      "path": "results/event_enrichment_PL_202601_20261009_v2/plots/390555.png",
+      "milestone_section": 20,
+      "bytes": 192994,
+      "sha256": "1664acbac0d77bed603ccd9f7a7e66d597c51222b8e5447db65227ba278bef79"
+    },
+    {
+      "path": "results/event_enrichment_PL_202601_20261009_v2/plots/391720.png",
+      "milestone_section": 20,
+      "bytes": 155959,
+      "sha256": "3134d855e0e7f97c068b3d0e349d1b3304b6ed90ae57f866d533dc5d48b0cf63"
+    },
+    {
+      "path": "results/event_enrichment_PL_202601_20261009_v2/plots/391771.png",
+      "milestone_section": 20,
+      "bytes": 158759,
+      "sha256": "f9eebf91427f7e554bc75245c873700ac6f913a826f0bb4c035e089e5b9309c9"
+    },
+    {
+      "path": "results/event_enrichment_PL_202601_20261009_v2/plots/393083.png",
+      "milestone_section": 20,
+      "bytes": 181592,
+      "sha256": "90ebf24eff1e0003d00ca271eb6c8195ccd13b7868fd65d2b6d5ddb461d5931b"
+    },
+    {
+      "path": "results/event_enrichment_PL_202601_20261009_v2/plots/394509.png",
+      "milestone_section": 20,
+      "bytes": 188442,
+      "sha256": "01476a3d321a8db64c3313490f133f0e43908a266c3ba18e46e64408c5a47df8"
+    },
+    {
+      "path": "results/event_enrichment_PL_202601_20261009_v2/report.md",
+      "milestone_section": 20,
+      "bytes": 4938,
+      "sha256": "b2f026e081c6c2f1e7cbeea46c4417fc06fc0cc70067227dd61a1cbc027225cb"
+    },
+    {
+      "path": "results/event_enrichment_PL_202601_20261009_v2/resource_usage.txt",
+      "milestone_section": 20,
+      "bytes": 825,
+      "sha256": "d3ca181678cfe7034099329c96649e1a45bb3eaa5ead066b55b1949e23ba134f"
+    },
+    {
+      "path": "results/event_enrichment_PL_202601_20261009_v2/severity_summary.csv",
+      "milestone_section": 20,
+      "bytes": 749,
+      "sha256": "4d42ae9f7a7b35d244fced0aa11de0522f5e68c8c09ebd52aaf88fed572bdc57"
+    },
+    {
+      "path": "tests/test_enrich_pm25_events.py",
+      "milestone_section": 20,
+      "bytes": 1705,
+      "sha256": "b7ce788eb8e207857b834382fe17961a2df2a301915b80edc6a34d51a9fe07ad"
+    },
+    {
+      "path": "EVENT_REPLICATION.md",
+      "milestone_section": 21,
+      "bytes": 6528,
+      "sha256": "93f66401285dd07b872aa706467d18a42081f83ad63ce0e09dcd90c9f92f9efa"
+    },
+    {
+      "path": "plot_pm25_event_replication.py",
+      "milestone_section": 21,
+      "bytes": 2808,
+      "sha256": "04bea0f274a1078db0b811ad699afde979e60534c5ae2ab1da640376aada7bc3"
+    },
+    {
+      "path": "pm25_replication_uncertainty.py",
+      "milestone_section": 21,
+      "bytes": 2018,
+      "sha256": "a02fb6f54f7e85b17ebe10122a3a75d631d9b9dda5f2e0626211056f068dd9f4"
+    },
+    {
+      "path": "replicate_pm25_event_enrichment.py",
+      "milestone_section": 21,
+      "bytes": 25631,
+      "sha256": "61f9ae7f5e41fda47cd5ef54255bffd9ad42bf39f9f4341e2f39630a57b21112"
+    },
+    {
+      "path": "results/event_replication_202501_202507_20261009_v2/comparison_plots/matched_pollutant_changes.png",
+      "milestone_section": 21,
+      "bytes": 74196,
+      "sha256": "5b53ea97ddb1459262df70664aa23bcae310e41daf9c75bc500bdc709f80a0b0"
+    },
+    {
+      "path": "results/event_replication_202501_202507_20261009_v2/comparison_plots/spatial_support.png",
+      "milestone_section": 21,
+      "bytes": 89133,
+      "sha256": "e01260ce853ac69c289631bd4e083c1ae1a223abeab625dbde0ae5d9fe553d33"
+    },
+    {
+      "path": "results/event_replication_202501_202507_20261009_v2/coverage.csv",
+      "milestone_section": 21,
+      "bytes": 363,
+      "sha256": "fc5be2cd15d0d2f35acf57be137fbd699e59372ad2d86fa83e0308b638d11304"
+    },
+    {
+      "path": "results/event_replication_202501_202507_20261009_v2/matched_associations.csv",
+      "milestone_section": 21,
+      "bytes": 3059,
+      "sha256": "00e3166e29286b821e25b1dc732ca1dc663d3bc3b2f022e548fa83f44e0a328b"
+    },
+    {
+      "path": "results/event_replication_202501_202507_20261009_v2/metadata.json",
+      "milestone_section": 21,
+      "bytes": 5478,
+      "sha256": "ed4ccf6f6f4cc46644fa9a9b54750668126897eba450be2b2e57bcc5ab9ba5ee"
+    },
+    {
+      "path": "results/event_replication_202501_202507_20261009_v2/model_error_by_severity_and_space.csv",
+      "milestone_section": 21,
+      "bytes": 52966,
+      "sha256": "3ce7b8cc0cb5e8287d1304f5d3c3a7dde6e4c3ac12899955b34cdb4053dee6eb"
+    },
+    {
+      "path": "results/event_replication_202501_202507_20261009_v2/model_error_summary.csv",
+      "milestone_section": 21,
+      "bytes": 24163,
+      "sha256": "097067d56b1d579a7aefa95e9b7518ff3bafbb91fb27f3dc4de22d23f3bf5608"
+    },
+    {
+      "path": "results/event_replication_202501_202507_20261009_v2/observed_changes.csv",
+      "milestone_section": 21,
+      "bytes": 2317,
+      "sha256": "e476cd1114580196178447e1a233fb95d5a39714367b88fbfce63b583a71affa"
+    },
+    {
+      "path": "results/event_replication_202501_202507_20261009_v2/report.md",
+      "milestone_section": 21,
+      "bytes": 9143,
+      "sha256": "2e33b96e50d708179ea5946192e131ca2a15d5ba57587170b1c68bab9e87d39b"
+    },
+    {
+      "path": "results/event_replication_202501_202507_20261009_v2/resource_usage.txt",
+      "milestone_section": 21,
+      "bytes": 917,
+      "sha256": "479ef16933961a4cb1be2e57c82dac300c39a0c8e4068f0c25fe1e380919bb2d"
+    },
+    {
+      "path": "results/event_replication_202501_202507_20261009_v2/seasonal_contrasts.csv",
+      "milestone_section": 21,
+      "bytes": 1821,
+      "sha256": "574c904d6172c8c33bce9c7488f6b8355676fb19f713bf63069e1212bcd37149"
+    },
+    {
+      "path": "results/event_replication_202501_202507_20261009_v2/spatial_summary.csv",
+      "milestone_section": 21,
+      "bytes": 8605,
+      "sha256": "ec3473492fbfc5202469cd5a94f930e96576993fad0da4907d5f60b2c50681e8"
+    },
+    {
+      "path": "tests/test_pm25_replication_uncertainty.py",
+      "milestone_section": 21,
+      "bytes": 1245,
+      "sha256": "e16d5f5ee6e105d7b1421aba0201349f56e1a7165ee4ec99bb566c52576b34da"
+    },
+    {
+      "path": "tests/test_replicate_pm25_event_enrichment.py",
+      "milestone_section": 21,
+      "bytes": 1741,
+      "sha256": "df0995ad7dc60997ca735596ed5c409f5173a3006fd09fefa779e06340187dc2"
+    },
+    {
+      "path": "evaluate_pm25_saved_test.py",
+      "milestone_section": 22,
+      "bytes": 8606,
+      "sha256": "67e660f76979c953008ec7bdaf92013adc71a13f2c8d36a9e7e3356473c747b4"
+    },
+    {
+      "path": "plot_pm25_heldout.py",
+      "milestone_section": 22,
+      "bytes": 2286,
+      "sha256": "93df8c46d479340055ee74388297ee62b62f735298ed7bb8eee49ab795c42666"
+    },
+    {
+      "path": "results/event_replication_heldout_202601_202607_20261009/all_case_threshold_metrics.csv",
+      "milestone_section": 22,
+      "bytes": 5112,
+      "sha256": "3755538edf18d7ad98c59a0828e5775538c7af5c0be6f5fb14914584e20413a6"
+    },
+    {
+      "path": "results/event_replication_heldout_202601_202607_20261009/comparison_plots/matched_pollutant_changes.png",
+      "milestone_section": 22,
+      "bytes": 76558,
+      "sha256": "989c7c5f3fed816d4f486557c022c98d3cb71ef7542a5c0aae93b8bbb78bc404"
+    },
+    {
+      "path": "results/event_replication_heldout_202601_202607_20261009/comparison_plots/spatial_support.png",
+      "milestone_section": 22,
+      "bytes": 89625,
+      "sha256": "717206c4d4b4df7a7c49a9cfc9c56d2cf0b7f67e62c1cfc810cb88a927879aec"
+    },
+    {
+      "path": "results/event_replication_heldout_202601_202607_20261009/coverage.csv",
+      "milestone_section": 22,
+      "bytes": 365,
+      "sha256": "e935c5e31092e08e4609159b2b443147a88a4b71d87a748d15d9f97b01457dc2"
+    },
+    {
+      "path": "results/event_replication_heldout_202601_202607_20261009/heldout_plots/all_case_mae.png",
+      "milestone_section": 22,
+      "bytes": 54608,
+      "sha256": "c2dea0ee2894a9ac330df4ac1cf709e20486e755500372cae4ddbcd4fbaa55d7"
+    },
+    {
+      "path": "results/event_replication_heldout_202601_202607_20261009/heldout_plots/paired_spatial_mae.png",
+      "milestone_section": 22,
+      "bytes": 119924,
+      "sha256": "7820c7d6ae2c89bf751e240b054ebfe5627accea47663d71f3752e89426cfdb6"
+    },
+    {
+      "path": "results/event_replication_heldout_202601_202607_20261009/matched_associations.csv",
+      "milestone_section": 22,
+      "bytes": 3071,
+      "sha256": "87fd723027189e83e4033a0a2f6eba09fa48938081baa812a2bcedc96e26704d"
+    },
+    {
+      "path": "results/event_replication_heldout_202601_202607_20261009/metadata.json",
+      "milestone_section": 22,
+      "bytes": 6481,
+      "sha256": "6727ec49c667d52de1d185711bd39dd7945760e8572d858b83d500e54b87e434"
+    },
+    {
+      "path": "results/event_replication_heldout_202601_202607_20261009/model_error_by_severity_and_space.csv",
+      "milestone_section": 22,
+      "bytes": 147460,
+      "sha256": "cd9961c64b778d18c1b40a0c9b38eb64b844ac65c66879eb6176b55e88fcd418"
+    },
+    {
+      "path": "results/event_replication_heldout_202601_202607_20261009/model_error_summary.csv",
+      "milestone_section": 22,
+      "bytes": 65465,
+      "sha256": "913117d724aa2fbd2d8a790f2f9893121083d2bdc85e81515f8ff53db05ce9d8"
+    },
+    {
+      "path": "results/event_replication_heldout_202601_202607_20261009/observed_changes.csv",
+      "milestone_section": 22,
+      "bytes": 2329,
+      "sha256": "6f879e3e4b3decf20b046a55ec0e01f3df5a063e2ed746366925fd0d552b9bd5"
+    },
+    {
+      "path": "results/event_replication_heldout_202601_202607_20261009/paired_model_comparisons.csv",
+      "milestone_section": 22,
+      "bytes": 23545,
+      "sha256": "336d2c2949a36d2ae3981ecf8a1a4632080a4ff2d018415503361b42ad641b8f"
+    },
+    {
+      "path": "results/event_replication_heldout_202601_202607_20261009/report.md",
+      "milestone_section": 22,
+      "bytes": 12004,
+      "sha256": "05efc7f58479c67fef7760aca603f469f23c9f6db54424e3db0e46e4711717f8"
+    },
+    {
+      "path": "results/event_replication_heldout_202601_202607_20261009/resource_usage.txt",
+      "milestone_section": 22,
+      "bytes": 982,
+      "sha256": "6250bf67c65eced5ac8516f543245ecb307bcefecaddd2858813278ecab25511"
+    },
+    {
+      "path": "results/event_replication_heldout_202601_202607_20261009/seasonal_contrasts.csv",
+      "milestone_section": 22,
+      "bytes": 1820,
+      "sha256": "8948b71d7244b1012059b1d40516195050a43f4ac8a74a5d626a16ffa6fba221"
+    },
+    {
+      "path": "results/event_replication_heldout_202601_202607_20261009/spatial_summary.csv",
+      "milestone_section": 22,
+      "bytes": 8559,
+      "sha256": "1af03c1122af94c0ba8cb78855880585996616ce42518cae0cd38842d6586150"
+    },
+    {
+      "path": "results/event_replication_heldout_202601_202607_20261009/tcn_vs_persistence.csv",
+      "milestone_section": 22,
+      "bytes": 55078,
+      "sha256": "70b858f17fc742b70943c5cd75d30228ac20d14cf9bb35a19532b0f33aa8816a"
+    },
+    {
+      "path": "results/event_replication_heldout_202601_202607_20261009/test_alignment.json",
+      "milestone_section": 22,
+      "bytes": 435,
+      "sha256": "00c81bb7680d1a870ed73075d5e51404f0ed18700dbf155ee92a03f79fb36a5f"
+    },
+    {
+      "path": "results/event_replication_heldout_202601_202607_20261009/verification.txt",
+      "milestone_section": 22,
+      "bytes": 211,
+      "sha256": "e4c405318abf02f4a8d69846b0beca094940a9fa1d57ae02c2e834c4047592fd"
+    },
+    {
+      "path": "tests/test_evaluate_pm25_saved_test.py",
+      "milestone_section": 22,
+      "bytes": 3007,
+      "sha256": "9050b6494ac7c41f221f33fec3942650fb6bf6daec5999109a00f497243ff828"
+    },
+    {
+      "path": "PREISSUE_PRECURSORS.md",
+      "milestone_section": 23,
+      "bytes": 4823,
+      "sha256": "06c1514762cb0453840dc5c0a9b07d40f7515a8137f6c821fc3335ad5e1b69f5"
+    },
+    {
+      "path": "diagnose_pm25_precursors.py",
+      "milestone_section": 23,
+      "bytes": 20340,
+      "sha256": "381306c049925675340a2d782e8a3198654cbe544e472bf20bf7aabf24180364"
+    },
+    {
+      "path": "results/preissue_precursors_20261009_v2/common_warning_metrics.csv",
+      "milestone_section": 23,
+      "bytes": 70893,
+      "sha256": "bf04567fd408a9992d0f5fb2fbeec58a07b4a3c81b58d719d0750ff00573c80c"
+    },
+    {
+      "path": "results/preissue_precursors_20261009_v2/coverage.csv",
+      "milestone_section": 23,
+      "bytes": 670,
+      "sha256": "929b1662776f82fa720f8b1ba58f13344717c31618591d4197765f9348259f06"
+    },
+    {
+      "path": "results/preissue_precursors_20261009_v2/feature_distributions.csv",
+      "milestone_section": 23,
+      "bytes": 94016,
+      "sha256": "cc068711e756a81117ae7cb66c0ca32534255e56dd21acec2541c59df177022a"
+    },
+    {
+      "path": "results/preissue_precursors_20261009_v2/fixed_warning_metrics.csv",
+      "milestone_section": 23,
+      "bytes": 141112,
+      "sha256": "ec4a77e35f31f4c76b643c75ea417c41279d43171e26e81bcc4f635a3927821e"
+    },
+    {
+      "path": "results/preissue_precursors_20261009_v2/frozen_definitions.json",
+      "milestone_section": 23,
+      "bytes": 2472,
+      "sha256": "5a2505c2c005c0e1d37dc18c40257e8fa5d11f17d901dd3d55f64851cd3fadd3"
+    },
+    {
+      "path": "results/preissue_precursors_20261009_v2/matched_precursor_associations.csv",
+      "milestone_section": 23,
+      "bytes": 143398,
+      "sha256": "b6be889a34530587bb064b1bf7b4ad68435840c8c07676be5948fcfb977e31fc"
+    },
+    {
+      "path": "results/preissue_precursors_20261009_v2/metadata.json",
+      "milestone_section": 23,
+      "bytes": 20249,
+      "sha256": "e14084cc38d834742b8fd807a3cdfb1581242f273ca72f7f62f4f2c4a5cff27b"
+    },
+    {
+      "path": "results/preissue_precursors_20261009_v2/primary_associations.png",
+      "milestone_section": 23,
+      "bytes": 196949,
+      "sha256": "1806be1412159ab38e3b54f16a8cd1c6e2ded563cc7e9ea5e5da294c6e5ce844"
+    },
+    {
+      "path": "results/preissue_precursors_20261009_v2/report.md",
+      "milestone_section": 23,
+      "bytes": 19797,
+      "sha256": "62e4d598959852dfd3301ab91486eba7c7673732899b5c2e6591502748332e85"
+    },
+    {
+      "path": "results/preissue_precursors_20261009_v2/resource_usage.txt",
+      "milestone_section": 23,
+      "bytes": 827,
+      "sha256": "f1d15ab80469cf10b77100ab0839ccdfd6e6bedd8bde7b8628b97589099266e1"
+    },
+    {
+      "path": "results/preissue_precursors_20261009_v2/verification.txt",
+      "milestone_section": 23,
+      "bytes": 332,
+      "sha256": "f93419257f05a842400e9c80b114fb81a856b91ddd7dda6b71356f90fe2d18b6"
+    },
+    {
+      "path": "tests/test_diagnose_pm25_precursors.py",
+      "milestone_section": 23,
+      "bytes": 5078,
+      "sha256": "0e28876ecacdf5b994c2d9cd6d18cfdef88e225a2e41a8fa21d7d5fb093832cf"
+    },
+    {
+      "path": "TRAINING_OBJECTIVE_AUDIT.md",
+      "milestone_section": 24,
+      "bytes": 3062,
+      "sha256": "fa8ba3812cc26147df58b056e4c0e9ea08ca1418240b1ae7c89a2d5f167c2c5b"
+    },
+    {
+      "path": "audit_pm25_training_objective.py",
+      "milestone_section": 24,
+      "bytes": 17224,
+      "sha256": "d0a99093ad86aa33b4ddd07cee2d8074635dae2300d5ed75d6220275be6cb804"
+    },
+    {
+      "path": "results/training_objective_audit_20261009_v2/checkpoint_selection.json",
+      "milestone_section": 24,
+      "bytes": 1172,
+      "sha256": "09bb6b8a59c829d7eb6d3b2311de43e1b280e526a5962584a9bcf5d145e5a6f1"
+    },
+    {
+      "path": "results/training_objective_audit_20261009_v2/label_coverage.csv",
+      "milestone_section": 24,
+      "bytes": 20144,
+      "sha256": "befc033c3260b6429f84e1cd452cbc09c30bace71afa4aa8b91220979d59aada"
+    },
+    {
+      "path": "results/training_objective_audit_20261009_v2/nominal_loss_weights.csv",
+      "milestone_section": 24,
+      "bytes": 1241,
+      "sha256": "0deb01ae9b9a41e2e733317267649a6996bc97dfb04626ec80ca548c0c749286"
+    },
+    {
+      "path": "results/training_objective_audit_20261009_v2/objective_audit.png",
+      "milestone_section": 24,
+      "bytes": 100431,
+      "sha256": "302fb7954168a51bdf078e85b50c21512014bd5cb8347033671871f1e0dc3c43"
+    },
+    {
+      "path": "results/training_objective_audit_20261009_v2/objective_contract.json",
+      "milestone_section": 24,
+      "bytes": 4675,
+      "sha256": "7e3f9e008e664877ab313bbdc792c59a88b855bbbc9131e863f3c1ce9b056a4c"
+    },
+    {
+      "path": "results/training_objective_audit_20261009_v2/report.md",
+      "milestone_section": 24,
+      "bytes": 7623,
+      "sha256": "c2b9039f3d63a748552f178a1e6acb541570d545a8aa6ccb3992575267bd4fbd"
+    },
+    {
+      "path": "results/training_objective_audit_20261009_v2/resource_usage.txt",
+      "milestone_section": 24,
+      "bytes": 830,
+      "sha256": "047d400b08f4b2a469e1b19032ebd3e1fbc74252d28524e960b1512907e0a2ab"
+    },
+    {
+      "path": "results/training_objective_audit_20261009_v2/saved_test_loss_decomposition.csv",
+      "milestone_section": 24,
+      "bytes": 4873,
+      "sha256": "23cda784799c74427fd95336c90497ebc86c1686a9b3fd58629f4674bdad91dc"
+    },
+    {
+      "path": "results/training_objective_audit_20261009_v2/saved_test_thresholds_by_month_country.csv",
+      "milestone_section": 24,
+      "bytes": 21748,
+      "sha256": "7e48330e792417510e9a5ebf3dc8bb6ced0aedfebf52898cc3772348dc317ad7"
+    },
+    {
+      "path": "results/training_objective_audit_20261009_v2/training_histories.csv",
+      "milestone_section": 24,
+      "bytes": 6305,
+      "sha256": "1b6debc6b8623b4ebaa915c4ed7a0d99efbbaa15c38b5132b1719cb4c597e1f4"
+    },
+    {
+      "path": "results/training_objective_audit_20261009_v2/verification.txt",
+      "milestone_section": 24,
+      "bytes": 440,
+      "sha256": "c9095b134677e72149b57ac09a94887eb109a01f065395accef3f55a7a0fcc09"
+    },
+    {
+      "path": "tests/test_audit_pm25_training_objective.py",
+      "milestone_section": 24,
+      "bytes": 1957,
+      "sha256": "bf3a26b7453087061eb9761e67c509921b60691288d24c7667e9918cfcc90500"
+    },
+    {
+      "path": "OBJECTIVE_EXPERIMENT.md",
+      "milestone_section": 25,
+      "bytes": 6080,
+      "sha256": "f9fc0c645b07235f4c6668b1eabff573174c325184b39052a7671291a7335a5c"
+    },
+    {
+      "path": "compare_pm25_objective_experiment.py",
+      "milestone_section": 25,
+      "bytes": 5957,
+      "sha256": "5962d33ba0ded577403a62c3f5fae5e29c2a8c69b939f6a565127c6ada90e26f"
+    },
+    {
+      "path": "pm25_objective_metrics.py",
+      "milestone_section": 25,
+      "bytes": 2761,
+      "sha256": "df83d6ca0680ab9099db7f6c8f04895f3f98001a63049e7202e9198c3d7770ce"
+    },
+    {
+      "path": "prepare_pm25_objective_experiment.py",
+      "milestone_section": 25,
+      "bytes": 8247,
+      "sha256": "93932bada09ae8ae0bb48cf2d683ed88431f979eb5787f57214d2b66bb028f37"
+    },
+    {
+      "path": "results/objective_experiment_prepared_20261010/development_label_coverage.csv",
+      "milestone_section": 25,
+      "bytes": 2300,
+      "sha256": "87b6f09de992fa756787bdc44346e37e4bc94769684e088b1a111d07fe16ad87"
+    },
+    {
+      "path": "results/objective_experiment_prepared_20261010/manifest.json",
+      "milestone_section": 25,
+      "bytes": 2571,
+      "sha256": "01dee92865fc00fe0cf6a6a6f653d8f61ba5394b35159806dd7d10b044885c6d"
+    },
+    {
+      "path": "results/objective_experiment_prepared_20261010/protocol.json",
+      "milestone_section": 25,
+      "bytes": 2262,
+      "sha256": "071bfba5ae4ccb3513fe31c548dacea912c1ee2e5641bc3fd4013ae453f29f99"
+    },
+    {
+      "path": "results/objective_experiment_prepared_20261010/resource_usage.txt",
+      "milestone_section": 25,
+      "bytes": 841,
+      "sha256": "4c13a9802f7c6dffe80f5d089da9f0aac16419ff6766baf7d3e81d0ef2ff12fc"
+    },
+    {
+      "path": "results/objective_experiment_prepared_20261010/smoke_results.json",
+      "milestone_section": 25,
+      "bytes": 378,
+      "sha256": "79bb2290043405138aa484a8e8b96268b6c1d84f07d20f68ee528216d764ed07"
+    },
+    {
+      "path": "results/objective_experiment_prepared_20261010/split.json",
+      "milestone_section": 25,
+      "bytes": 349,
+      "sha256": "1576dedf220eea9abb863045767a9b40d4b58b5f07feb9492c4148f46e2bff99"
+    },
+    {
+      "path": "results/objective_experiment_prepared_20261010/verification.txt",
+      "milestone_section": 25,
+      "bytes": 574,
+      "sha256": "59684c553ef560f7fb7cd483c377b1e20a01569325aae00b365c15448b01da79"
+    },
+    {
+      "path": "run_pm25_objective_experiment.sh",
+      "milestone_section": 25,
+      "bytes": 2663,
+      "sha256": "e96308ee99d430f8959269bfe531d2b0eab33e75a6da72a7c186ce02a9c0f42a"
+    },
+    {
+      "path": "tests/test_pm25_development_boundary.py",
+      "milestone_section": 25,
+      "bytes": 4021,
+      "sha256": "c134c42e23469116b7faf023fb8842cb6018de3234c019bccad053b88f75a0ce"
+    },
+    {
+      "path": "tests/test_pm25_objective_comparison.py",
+      "milestone_section": 25,
+      "bytes": 3154,
+      "sha256": "d9ac52611ab971e3bfe734d22cec1c0ea196ab4bc924dec4cc3ca76f9825f6cd"
+    },
+    {
+      "path": "tests/test_pm25_objective_experiment.py",
+      "milestone_section": 25,
+      "bytes": 3341,
+      "sha256": "116aed2a8c7000870bbc2607444badecc8028a6286329b1a80aadc9f3187c09f"
+    },
+    {
+      "path": "results/objective_experiment_runs_20261010/baseline/epoch_validation_metrics.csv",
+      "milestone_section": 26,
+      "bytes": 176038,
+      "sha256": "a16224d7f641982d08bde69973b5737427582d4514ac879ca058fc56db5f1c2c"
+    },
+    {
+      "path": "results/objective_experiment_runs_20261010/baseline/scalers.json",
+      "milestone_section": 26,
+      "bytes": 3357,
+      "sha256": "f6a3236beca510c9fe579f9228fdd7c5c4bd82bee81ec24df10d639e06da2eb2"
+    },
+    {
+      "path": "results/objective_experiment_runs_20261010/baseline/selected_validation_metrics.csv",
+      "milestone_section": 26,
+      "bytes": 6063,
+      "sha256": "19505eacd896910c1adc676d5a9a56ff2aaa1b71f2572a8ee6d3da8ed95b4848"
+    },
+    {
+      "path": "results/objective_experiment_runs_20261010/baseline/split.json",
+      "milestone_section": 26,
+      "bytes": 349,
+      "sha256": "1576dedf220eea9abb863045767a9b40d4b58b5f07feb9492c4148f46e2bff99"
+    },
+    {
+      "path": "results/objective_experiment_runs_20261010/baseline/summary.json",
+      "milestone_section": 26,
+      "bytes": 1301,
+      "sha256": "ba83eedabcf1d11dd171f783fb9fbe89545db4a8522500eff8bcc3507c4c69de"
+    },
+    {
+      "path": "results/objective_experiment_runs_20261010/baseline/training_history.csv",
+      "milestone_section": 26,
+      "bytes": 2160,
+      "sha256": "90b76691f58c635f7d4acaac05b312b831d9aebc63c6fea1a800a91571d79a46"
+    },
+    {
+      "path": "results/objective_experiment_runs_20261010/comparison/decision.json",
+      "milestone_section": 26,
+      "bytes": 600,
+      "sha256": "9827a2f5cb4abe9e02a233b5d79c97bb76f0a5e92f5fc88dda1ae5a557bc7d46"
+    },
+    {
+      "path": "results/objective_experiment_runs_20261010/comparison/interpretation.md",
+      "milestone_section": 26,
+      "bytes": 2691,
+      "sha256": "0dda317a1273d2d1cbb132d21debdd50eac5bb90e789fc13856006e92caa1944"
+    },
+    {
+      "path": "results/objective_experiment_runs_20261010/comparison/provenance.json",
+      "milestone_section": 26,
+      "bytes": 2416,
+      "sha256": "d15907be190e798f4601ecd81e9a6d7f8797fc09c6849bcbe1a8a999a2a9b2a2"
+    },
+    {
+      "path": "results/objective_experiment_runs_20261010/comparison/report.md",
+      "milestone_section": 26,
+      "bytes": 2170,
+      "sha256": "d62a1fb5a09ef6c55078edd6a63c9f1e2293350302758094793219f375cb211f"
+    },
+    {
+      "path": "results/objective_experiment_runs_20261010/comparison/validation_comparison.csv",
+      "milestone_section": 26,
+      "bytes": 11484,
+      "sha256": "6cb7f00a671b953b7189611df8293541fe30f4da453c71a633d6328ea40ad35c"
+    },
+    {
+      "path": "results/objective_experiment_runs_20261010/weighted/epoch_validation_metrics.csv",
+      "milestone_section": 26,
+      "bytes": 176363,
+      "sha256": "d86b8ab03efa1d802cb5c74c44941c0d9800b8c9c6fd5924ffdade9ed4e12b1b"
+    },
+    {
+      "path": "results/objective_experiment_runs_20261010/weighted/scalers.json",
+      "milestone_section": 26,
+      "bytes": 3357,
+      "sha256": "f6a3236beca510c9fe579f9228fdd7c5c4bd82bee81ec24df10d639e06da2eb2"
+    },
+    {
+      "path": "results/objective_experiment_runs_20261010/weighted/selected_validation_metrics.csv",
+      "milestone_section": 26,
+      "bytes": 6048,
+      "sha256": "fcfbc4277b2b265bd407b5e322c5e07cf8af3404022aa67fd2569ada7284836f"
+    },
+    {
+      "path": "results/objective_experiment_runs_20261010/weighted/split.json",
+      "milestone_section": 26,
+      "bytes": 349,
+      "sha256": "1576dedf220eea9abb863045767a9b40d4b58b5f07feb9492c4148f46e2bff99"
+    },
+    {
+      "path": "results/objective_experiment_runs_20261010/weighted/summary.json",
+      "milestone_section": 26,
+      "bytes": 1299,
+      "sha256": "e2d48a0c54bd071019b6df38b7f0e8261d3c4ba59e6af1cee44095fabfcae14e"
+    },
+    {
+      "path": "results/objective_experiment_runs_20261010/weighted/training_history.csv",
+      "milestone_section": 26,
+      "bytes": 2160,
+      "sha256": "dc76b6146c8ed583d0f07f5fe3dc1215834c47054787e0882dccd3fad5fff1e2"
+    },
+    {
+      "path": "PREDICTION_CHANGE_AUDIT.md",
+      "milestone_section": 27,
+      "bytes": 4301,
+      "sha256": "deac62cb32c7d616d9385ec257c500f5145b7ff599deb5817ab3177cb2e151d9"
+    },
+    {
+      "path": "audit_pm25_prediction_changes.py",
+      "milestone_section": 27,
+      "bytes": 18590,
+      "sha256": "820707c7172ecadb0120d874f56f853db5aa38c4e4161ba0969f1ca6223b84a4"
+    },
+    {
+      "path": "results/objective_prediction_changes_20261014/changed_hour_details.csv",
+      "milestone_section": 27,
+      "bytes": 563,
+      "sha256": "a79e4b79311fcaeb59bc304d82c519f30792569246a575127151f767556c7530"
+    },
+    {
+      "path": "results/objective_prediction_changes_20261014/examples.csv",
+      "milestone_section": 27,
+      "bytes": 804,
+      "sha256": "c099d2311db4e52a3b753671ca150cbe188f236fd22b8c298cc24239fcbaaf55"
+    },
+    {
+      "path": "results/objective_prediction_changes_20261014/examples.png",
+      "milestone_section": 27,
+      "bytes": 304533,
+      "sha256": "7fc0b649c2094f324a16fccef6f02aa893d690cb13000ed5a9dd0abebff44876"
+    },
+    {
+      "path": "results/objective_prediction_changes_20261014/false_alarm_timing.csv",
+      "milestone_section": 27,
+      "bytes": 7118,
+      "sha256": "a488aa64ce65b7cbe10d4065f94bfbfd477eaf5e10391b666a8c0fc4215b209b"
+    },
+    {
+      "path": "results/objective_prediction_changes_20261014/metadata.json",
+      "milestone_section": 27,
+      "bytes": 4331,
+      "sha256": "1e6d1539f0d4ec06aa38b3d927367e12acb01ef5c8476165d399c62c5ea5f5b5"
+    },
+    {
+      "path": "results/objective_prediction_changes_20261014/net_changes_by_group.csv",
+      "milestone_section": 27,
+      "bytes": 9941,
+      "sha256": "bc264de269c6a1863f4fcd6f92b79ed50c8a7352532b9f4463c93d29b1e7706d"
+    },
+    {
+      "path": "results/objective_prediction_changes_20261014/onset_summary.csv",
+      "milestone_section": 27,
+      "bytes": 1225,
+      "sha256": "6234095be576acd5d3edec6b4ba6ea4b7b764e894ef0302b9c0105261d0ade9c"
+    },
+    {
+      "path": "results/objective_prediction_changes_20261014/paired_uncertainty.csv",
+      "milestone_section": 27,
+      "bytes": 2328,
+      "sha256": "545ca5d090d07f1907c8f4d847ba1f63c61d68957db76b2a143b9d9d6fbb03ef"
+    },
+    {
+      "path": "results/objective_prediction_changes_20261014/report.md",
+      "milestone_section": 27,
+      "bytes": 10538,
+      "sha256": "b2d39f1a1bae195511234557f1580a89e46bdbbf2125570511947df164d90f25"
+    },
+    {
+      "path": "results/objective_prediction_changes_20261014/resource_usage.txt",
+      "milestone_section": 27,
+      "bytes": 835,
+      "sha256": "c22d4b4ac5b4739c851b9eae23196bbbbb41bf8d5248e27de6d8c33f6b237adb"
+    },
+    {
+      "path": "results/objective_prediction_changes_20261014/timing_provenance.json",
+      "milestone_section": 27,
+      "bytes": 1124,
+      "sha256": "b8c4155b3f101755531dffa6180813c330679d798b4b160ffc5c53ebfaeb1be5"
+    },
+    {
+      "path": "results/objective_prediction_changes_20261014/transition_summary.csv",
+      "milestone_section": 27,
+      "bytes": 668097,
+      "sha256": "24d7e18fb1def81c529ce8e08da1fa6e09d71f117b5d1f362e661664a878dd42"
+    },
+    {
+      "path": "results/objective_prediction_changes_20261014/verification.txt",
+      "milestone_section": 27,
+      "bytes": 558,
+      "sha256": "8e766ddb15b806be44fc9893f10b7d2a59e5488a4e5d9c4366e9653ba9c5e07e"
+    },
+    {
+      "path": "summarize_pm25_alarm_timing.py",
+      "milestone_section": 27,
+      "bytes": 3300,
+      "sha256": "5fca97360fab0365a166835520d13cf3169281665f7fd5fce85fb38fea58a7b1"
+    },
+    {
+      "path": "tests/test_audit_pm25_prediction_changes.py",
+      "milestone_section": 27,
+      "bytes": 2846,
+      "sha256": "74f8f0f5da7ad5e7757e84780f8eb13543075af91ea2992e7207b44eff90ead9"
+    },
+    {
+      "path": "DISCRIMINATION_AUDIT.md",
+      "milestone_section": 28,
+      "bytes": 3633,
+      "sha256": "a53d812ac3f2da11d078d8c0aae29ddc563664f63b166e031c1b6f3d7b2acbaf"
+    },
+    {
+      "path": "audit_pm25_discrimination.py",
+      "milestone_section": 28,
+      "bytes": 16045,
+      "sha256": "6b91dbfd143a1c8b5fefaa5371ab20d463e5d2e338df38a52aee57611d06bd96"
+    },
+    {
+      "path": "results/objective_discrimination_20261015/common_coverage.csv",
+      "milestone_section": 28,
+      "bytes": 570,
+      "sha256": "799442f7a97197f24695189df70408bac35a7c204d621637820b76e07afdc51b"
+    },
+    {
+      "path": "results/objective_discrimination_20261015/diagnostic_definition.json",
+      "milestone_section": 28,
+      "bytes": 1182,
+      "sha256": "8d367e64f2f5bde78a3fd7225d243113e25caec2f95fd6d2d469c122d7c417ea"
+    },
+    {
+      "path": "results/objective_discrimination_20261015/fixed_cutoff_paired_intervals.csv",
+      "milestone_section": 28,
+      "bytes": 12691,
+      "sha256": "8f8ef39f2384bd0f0c899c83d4038ce38f7397ab10613125c692c09eaa872e90"
+    },
+    {
+      "path": "results/objective_discrimination_20261015/matched_fpr_points.csv",
+      "milestone_section": 28,
+      "bytes": 13626,
+      "sha256": "c90fbe2597d8d80fc62e1eadbc9953204f6f21d4ebd98caf3d11e883626fc3da"
+    },
+    {
+      "path": "results/objective_discrimination_20261015/matched_recall_differences.csv",
+      "milestone_section": 28,
+      "bytes": 4497,
+      "sha256": "9a034d347a35129dd5ae230c9d911a0f351e87425b897ae880b927dcd981965d"
+    },
+    {
+      "path": "results/objective_discrimination_20261015/metadata.json",
+      "milestone_section": 28,
+      "bytes": 5523,
+      "sha256": "d5b94a94708938d6423aa65fc22c639684eaa69759de992a1c3ec4b6cec157a3"
+    },
+    {
+      "path": "results/objective_discrimination_20261015/precision_recall_curves.png",
+      "milestone_section": 28,
+      "bytes": 252594,
+      "sha256": "be26e78767e0d2dfbf6d19ea8cd1d3cad618c638de43a504564ad37ca4a70175"
+    },
+    {
+      "path": "results/objective_discrimination_20261015/ranking_metrics.csv",
+      "milestone_section": 28,
+      "bytes": 2523,
+      "sha256": "246f6f01a3b840c90bb53a654313dcc0218d0443d2ace043a68a9ba46fb9dd95"
+    },
+    {
+      "path": "results/objective_discrimination_20261015/report.md",
+      "milestone_section": 28,
+      "bytes": 12085,
+      "sha256": "60293674babef7b835e8b766deb0e62f756d89c6ca454bc73e630a0d57e9b450"
+    },
+    {
+      "path": "results/objective_discrimination_20261015/resource_usage.txt",
+      "milestone_section": 28,
+      "bytes": 827,
+      "sha256": "f3385701d68eecea3317b9a50e4f9a30f1b7015411c5ccfb49ad109ffcd23b92"
+    },
+    {
+      "path": "results/objective_discrimination_20261015/roc_curves.png",
+      "milestone_section": 28,
+      "bytes": 222581,
+      "sha256": "fbdc73abdfd452cca540b03d2b2e181c533dd0ed2344d299d870a62f03dfc69a"
+    },
+    {
+      "path": "results/objective_discrimination_20261015/score_shifts.csv",
+      "milestone_section": 28,
+      "bytes": 609,
+      "sha256": "d6218ee580ffbfc9bc14d106769401919998afbf9fbbdca2770561393e29cc2c"
+    },
+    {
+      "path": "results/objective_discrimination_20261015/verification.txt",
+      "milestone_section": 28,
+      "bytes": 547,
+      "sha256": "6c513d2f4d373031aaa8588a0f7be0899f508664735744849624831af9aea84b"
+    },
+    {
+      "path": "tests/test_audit_pm25_discrimination.py",
+      "milestone_section": 28,
+      "bytes": 2619,
+      "sha256": "a0d8c64db83f2fb396c187df29821c350ca2a17395699da5cd1d4405853f93bb"
+    }
+  ]
+}
