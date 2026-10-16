@@ -1,0 +1,68 @@
+{
+  "status": "prepared_not_fitted",
+  "truth_threshold_pm25": 25,
+  "blocks": {
+    "calibration": {
+      "issue_start_utc": "2025-01-01T08:00:00Z",
+      "issue_end_utc": "2025-06-30T08:00:00Z"
+    },
+    "policy_selection": {
+      "issue_start_utc": "2025-07-01T08:00:00Z",
+      "issue_end_utc": "2025-09-30T08:00:00Z"
+    },
+    "development_evaluation": {
+      "issue_start_utc": "2025-10-01T08:00:00Z",
+      "issue_end_utc": "2025-12-18T08:00:00Z"
+    }
+  },
+  "checkpoint": "Existing unweighted staticTCN, chosen by global MAE over all2025 validation; fixed, not refitted.",
+  "selection_reuse": "All three proposed blocks already influenced TCN checkpoint selection and prior diagnostics. Temporal calibration separation prevents direct calibrator label reuse but does NOT create an untouched base-model evaluation. Results must be exploratory.",
+  "candidate": {
+    "method": "One score-only logistic sigmoid",
+    "features": [
+      "predicted_pm25 /25"
+    ],
+    "intercept": true,
+    "regularization": "L2",
+    "C": 1,
+    "solver": "lbfgs",
+    "max_iter": 1000,
+    "class_weight": null,
+    "oversampling": false,
+    "fit_block": "calibration",
+    "coefficient_constraint": "Require positive fitted score coefficient; otherwise candidate fails"
+  },
+  "ranking_limit": "Positive score-only sigmoid preserves raw-score ordering and cannot improve ROC/AP. Purpose is probability reliability and a separate warning operating point, not new predictive information.",
+  "reference": "Constant valid-hour prevalence fitted in calibration block, frozen thereafter. Do not use evaluation prevalence as a reference prediction.",
+  "policy": {
+    "block": "policy_selection",
+    "false_alarm_ceiling": 0.01,
+    "selection": "Maximum recall among deterministic probability>=cutoff points with FPR<=1%; keep ties together. Freeze cutoff before development_evaluation. If no nonzero alert point meets budget, use no-alert policy and report recall0.",
+    "rationale": "Illustrative engineering budget, not a legal/health standard or optimized value."
+  },
+  "evaluation": {
+    "block": "development_evaluation",
+    "metrics": [
+      "Brier score",
+      "Brier skill versus frozen calibration-prevalence forecast",
+      "clipped log loss eps1e-6",
+      "reliability bins fixed[0,.1,...,1]",
+      "ROC AUC and noninterpolatedAP",
+      "frozen-policy precision/recall/FAR",
+      "season/lead/support breakdown"
+    ],
+    "screen": "Finite probabilities within[0,1]; pooled Brier skill>0; frozen-policy empirical FAR<=1%. Report recall, calibration bins and subgroup failures without choosing new thresholds. Minimum100 positive hours,5 positive-support stations and5 positive-support3-dayUTC blocks; otherwise inconclusive.",
+    "uncertainty": "Paired station/3-day UTC-block bootstrap on frozen predictions; conditional on fitted calibrator/checkpoint, not refit or seed uncertainty."
+  },
+  "seasonal_limit": "Evaluation October–December18 lacks spring/summer; July–September is policy-selection data, not independent summer evaluation. No annual or operational validity claim.",
+  "next_clean_confirmation": "Requires future observations/forecasts genuinely excluded from checkpoint/calibrator/policy choice or a separately trained base-model protocol. Previously inspected2026 test is not pristine and will not be read here.",
+  "website": "Historical research display only. Probability remains null/not_fitted until a separately authorized fit and evaluated versioned export. Do not show point scores as event probabilities or missing observations as zero.",
+  "operation_limit": "Historical ERA5 and EEA/weather reporting/release availability unverified; probability calibration does not resolve operational input leakage/availability.",
+  "no_fitting_training_downloads_test_evaluation": true,
+  "demo_dates": [
+    "2025-02-15",
+    "2025-08-15",
+    "2025-11-15"
+  ],
+  "demo_selection": "First station ID per country covering all fixed dates with finite coordinates; no selection on errors, labels, forecasts or event severity."
+}

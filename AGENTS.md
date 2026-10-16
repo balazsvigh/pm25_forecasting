@@ -1284,3 +1284,60 @@ is a separately specified development-only exceedance-probability calibration
 study with chronological calibration/evaluation separation; no fitting launched
 by recording this preference. Real-time input availability and operational
 forecasting remain unresolved and must be explicit in a future site.
+
+## 31. Prepared probability calibration protocol and historical web export —2026-10-16
+
+User authorized preparation of calibration protocol and website export together.
+Implemented/run`prepare_pm25_probability_demo.py`; human guide
+`PROBABILITY_CALIBRATION.md`. Prepared outputs:
+`results/probability_calibration_prepared_20261016/`. No probability fit, newTCN
+training, model inference, downloads or test evaluation. Unweighted staticTCN
+reference and failed weighted-screen gates unchanged. Future website remains
+unbuilt/unpublished; no frontend stack or hosting chosen.
+
+Fixed chronological2025 issue blocks:calibrationJan1–Jun30(53,556 days,
+1,270,285 valid hours,179,151≥25); policyJul1–Sep30(27,129 days,640,820 valid,
+5,097≥25); development evaluationOct1–Dec18(23,084 days,543,581 valid,54,830≥25).
+No overlapping target hours. All103,769 saved validation rows assigned once;
+source targets/masks/times/globalstation mapping exactly checked. Row assignment
+CSV stays local/ignored. Compact protocol,coverage/provenance/report versioned.
+
+**Exploratory only:**all blocks already influenced original checkpoint selection
+and previous diagnostics. Chronological calibrator/policy separation cannot
+undo base-model selection or make this untouched evaluation. Evaluation lacks
+spring/summer; summer policy labels are not independent evaluation. Inspected
+2026 test not pristine and not read. Need genuinely excluded future evidence or
+new base-model selection protocol for clean confirmation.
+
+Proposed single candidate (not fitted):score-only logistic sigmoid on
+predictedPM25/25,intercept,L2C1,lbfgs,max_iter1000,no class weights/oversampling;
+calibration block only, require positive score coefficient. Positive scalar
+sigmoid preserves ranking, cannot improveROC/AP; purpose is honest probability
+reliability/separate alert policy. Constant reference is frozen calibration
+prevalence, not evaluation prevalence. Policy selects maxrecall deterministic
+cutoff under1%FAR onJul–Sep, ties intact; freeze forOct–Dec, no refit/reselection.
+Illustrative engineering budget, not health/legal standard. Report Brier/skill,
+clipped logloss,fixed10bin reliability,ROC/AP,recall/precision/FAR/support;
+finite[0,1],Brier skill>0,FAR≤1% screen and min100highhours/5stations/5blocks.
+Seasonal prevalence shift14.1%→0.8%→10.1% may break calibration/policy; report
+failure rather than tuning on evaluation. No such metrics computed yet.
+
+`web_data/demo_20261016/`:24 historical forecasts across8 stations/countries,
+3fixeddates2025-02-15,08-15,11-15,576hours. Station chosen lexicographically by
+row coverage/valid coordinates only, not errors or outcomes. Catalog/stations/
+individual files use version1.0.0 and model ID derived from actual checkpoint
+SHA256. JSONschemas in`schemas/`; consumer contract`web_data/README.md`.
+Forecast times08UTC→09..next08,observations retrospective,masked valuesnull,
+observedzero preserved,negativepredictions preserved/flagged. All probabilities
+null/statusnot_fitted. Public payload has no local absolute paths. Historical
+research notice,operationalfalse; ERA5/input-delivery availability unresolved.
+Do not show point scores as probabilities, missing as zero, invented uncertainty
+bands or live forecasts. Future evaluated probabilities need versioned update.
+
+6unit tests passed:chronological boundaries,mask/null/negative preservation,
+wrongtimestamps/masks/probabilities rejection,coverage-only selection,unsafeIDs
+and existing-output guards. All24 payloads/catalog validated offline against
+Draft7 using installedsystemjsonschema; semantic UTC/horizon,hash/linkage/station
+checks passed. Original input SHA256/size/mtime checked. Main5.18s,peakRSS213,076KiB
+(~208MiB); zero fits/optimizersteps. Commit completed prep/docs/demo per standing
+workflow. No network publication or push.

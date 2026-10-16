@@ -1,0 +1,243 @@
+{
+  "schema_version": "1.0.0",
+  "mode": "historical_research_demo",
+  "operational": false,
+  "generated_at_utc": "2026-10-16T12:07:46Z",
+  "model_version": "tcn-static-unweighted-dev-20261010-epoch18-439ae817eeea",
+  "model_label": "Unweighted static TCN; research validation checkpoint",
+  "issue_hour_utc": 8,
+  "horizon_hours": 24,
+  "units": "µg/m³",
+  "exceedance_threshold_pm25": 25,
+  "probability_status": "not_fitted",
+  "stations_url": "stations.json",
+  "forecasts": [
+    {
+      "forecast_id": "AT0ILL1_2025-02-15",
+      "station_id": "AT0ILL1",
+      "issue_time_utc": "2025-02-15T08:00:00Z",
+      "data_partition": "calibration",
+      "url": "forecasts/AT0ILL1_2025-02-15.json",
+      "observed_target_hours": 24,
+      "sha256": "05df15c616a17a08c70e40c52fa4c3e9e58ff890e0b35df7984de48d72edc286"
+    },
+    {
+      "forecast_id": "AT0ILL1_2025-08-15",
+      "station_id": "AT0ILL1",
+      "issue_time_utc": "2025-08-15T08:00:00Z",
+      "data_partition": "policy_selection",
+      "url": "forecasts/AT0ILL1_2025-08-15.json",
+      "observed_target_hours": 24,
+      "sha256": "c216be7547911f9a0491364afd4cde0e73a5803ff3db3663e7ce33f5c8f973d8"
+    },
+    {
+      "forecast_id": "AT0ILL1_2025-11-15",
+      "station_id": "AT0ILL1",
+      "issue_time_utc": "2025-11-15T08:00:00Z",
+      "data_partition": "development_evaluation",
+      "url": "forecasts/AT0ILL1_2025-11-15.json",
+      "observed_target_hours": 24,
+      "sha256": "fb765c7f688b10d68ab859a192bb8ff01eed0e732f2c6ff0379c9749b7aac3dd"
+    },
+    {
+      "forecast_id": "CZ0ALEG_2025-02-15",
+      "station_id": "CZ0ALEG",
+      "issue_time_utc": "2025-02-15T08:00:00Z",
+      "data_partition": "calibration",
+      "url": "forecasts/CZ0ALEG_2025-02-15.json",
+      "observed_target_hours": 24,
+      "sha256": "7e94598b07fd95ee4e0fb946f8206ef09616fb43272509673d012258d3301e10"
+    },
+    {
+      "forecast_id": "CZ0ALEG_2025-08-15",
+      "station_id": "CZ0ALEG",
+      "issue_time_utc": "2025-08-15T08:00:00Z",
+      "data_partition": "policy_selection",
+      "url": "forecasts/CZ0ALEG_2025-08-15.json",
+      "observed_target_hours": 24,
+      "sha256": "c38f16146596280ec60d4c6effc0caac3571bc0c6fa936754df5f9636e891ac7"
+    },
+    {
+      "forecast_id": "CZ0ALEG_2025-11-15",
+      "station_id": "CZ0ALEG",
+      "issue_time_utc": "2025-11-15T08:00:00Z",
+      "data_partition": "development_evaluation",
+      "url": "forecasts/CZ0ALEG_2025-11-15.json",
+      "observed_target_hours": 24,
+      "sha256": "64766f5281941b6297bd8c089bae6e1cc55195c82738d921d7fbf2833ffb4b16"
+    },
+    {
+      "forecast_id": "DEBB044_2025-02-15",
+      "station_id": "DEBB044",
+      "issue_time_utc": "2025-02-15T08:00:00Z",
+      "data_partition": "calibration",
+      "url": "forecasts/DEBB044_2025-02-15.json",
+      "observed_target_hours": 24,
+      "sha256": "3068b9252f52fd16998001f12547052eb828c9074a60022e90fd954238598622"
+    },
+    {
+      "forecast_id": "DEBB044_2025-08-15",
+      "station_id": "DEBB044",
+      "issue_time_utc": "2025-08-15T08:00:00Z",
+      "data_partition": "policy_selection",
+      "url": "forecasts/DEBB044_2025-08-15.json",
+      "observed_target_hours": 24,
+      "sha256": "da077eaac7c0c99525fc1adbb1d2ba174767849ec8d4e67af8f9b044d185fd9b"
+    },
+    {
+      "forecast_id": "DEBB044_2025-11-15",
+      "station_id": "DEBB044",
+      "issue_time_utc": "2025-11-15T08:00:00Z",
+      "data_partition": "development_evaluation",
+      "url": "forecasts/DEBB044_2025-11-15.json",
+      "observed_target_hours": 22,
+      "sha256": "441d0b5f0af5e1eb6ad6541effcf029e1635dae290356ea47b4567f0b36854b5"
+    },
+    {
+      "forecast_id": "HR0005A_2025-02-15",
+      "station_id": "HR0005A",
+      "issue_time_utc": "2025-02-15T08:00:00Z",
+      "data_partition": "calibration",
+      "url": "forecasts/HR0005A_2025-02-15.json",
+      "observed_target_hours": 24,
+      "sha256": "d5f4bf44f6aa78c3b60511607017083847221e6cb523d462478e48a034bf087d"
+    },
+    {
+      "forecast_id": "HR0005A_2025-08-15",
+      "station_id": "HR0005A",
+      "issue_time_utc": "2025-08-15T08:00:00Z",
+      "data_partition": "policy_selection",
+      "url": "forecasts/HR0005A_2025-08-15.json",
+      "observed_target_hours": 24,
+      "sha256": "df7cc5a3df306e07eaf807813fe479cbdbe624255a9c05a18e77e8ee6c32c29f"
+    },
+    {
+      "forecast_id": "HR0005A_2025-11-15",
+      "station_id": "HR0005A",
+      "issue_time_utc": "2025-11-15T08:00:00Z",
+      "data_partition": "development_evaluation",
+      "url": "forecasts/HR0005A_2025-11-15.json",
+      "observed_target_hours": 24,
+      "sha256": "6ceb846292f2bf5de38a2a0d71316ca3b169e10fffe9f92dfd542c3edd4f02b7"
+    },
+    {
+      "forecast_id": "PL0008A_2025-02-15",
+      "station_id": "PL0008A",
+      "issue_time_utc": "2025-02-15T08:00:00Z",
+      "data_partition": "calibration",
+      "url": "forecasts/PL0008A_2025-02-15.json",
+      "observed_target_hours": 24,
+      "sha256": "559bf3fb16e614825bb97ddcaeef72f049687d8c9f34375a9751f0316ffac16f"
+    },
+    {
+      "forecast_id": "PL0008A_2025-08-15",
+      "station_id": "PL0008A",
+      "issue_time_utc": "2025-08-15T08:00:00Z",
+      "data_partition": "policy_selection",
+      "url": "forecasts/PL0008A_2025-08-15.json",
+      "observed_target_hours": 24,
+      "sha256": "a5da9e0b70b89018803c77de20306c5bddd1952f18ff894a0de457ab29440d50"
+    },
+    {
+      "forecast_id": "PL0008A_2025-11-15",
+      "station_id": "PL0008A",
+      "issue_time_utc": "2025-11-15T08:00:00Z",
+      "data_partition": "development_evaluation",
+      "url": "forecasts/PL0008A_2025-11-15.json",
+      "observed_target_hours": 24,
+      "sha256": "f941cd280fe47413c96148e78bb63ab302b12b4b9d8a1b22e1175c77f4ebae50"
+    },
+    {
+      "forecast_id": "RO0065A_2025-02-15",
+      "station_id": "RO0065A",
+      "issue_time_utc": "2025-02-15T08:00:00Z",
+      "data_partition": "calibration",
+      "url": "forecasts/RO0065A_2025-02-15.json",
+      "observed_target_hours": 24,
+      "sha256": "ba38e3fa1edc5c2fe8769565cec20596610efa46935a57948e89dff2713eefa0"
+    },
+    {
+      "forecast_id": "RO0065A_2025-08-15",
+      "station_id": "RO0065A",
+      "issue_time_utc": "2025-08-15T08:00:00Z",
+      "data_partition": "policy_selection",
+      "url": "forecasts/RO0065A_2025-08-15.json",
+      "observed_target_hours": 24,
+      "sha256": "358f7d72bd25f232b6d378d833eb3b4f32318672fa764eda6384288e374b8a2e"
+    },
+    {
+      "forecast_id": "RO0065A_2025-11-15",
+      "station_id": "RO0065A",
+      "issue_time_utc": "2025-11-15T08:00:00Z",
+      "data_partition": "development_evaluation",
+      "url": "forecasts/RO0065A_2025-11-15.json",
+      "observed_target_hours": 23,
+      "sha256": "bae04e76ceb144c1a67ec640b3d57800bed72d9c1c9f1b8f099c5dd5b7da2101"
+    },
+    {
+      "forecast_id": "SI0001A_2025-02-15",
+      "station_id": "SI0001A",
+      "issue_time_utc": "2025-02-15T08:00:00Z",
+      "data_partition": "calibration",
+      "url": "forecasts/SI0001A_2025-02-15.json",
+      "observed_target_hours": 24,
+      "sha256": "22a411c099316c03e494360bb12d373237b5c1598ad1213f9670a6ed15a9229d"
+    },
+    {
+      "forecast_id": "SI0001A_2025-08-15",
+      "station_id": "SI0001A",
+      "issue_time_utc": "2025-08-15T08:00:00Z",
+      "data_partition": "policy_selection",
+      "url": "forecasts/SI0001A_2025-08-15.json",
+      "observed_target_hours": 24,
+      "sha256": "3676e9c653fe54ec54e2124fbc8810de51569b77c2a41fb3e0a6d1c353891268"
+    },
+    {
+      "forecast_id": "SI0001A_2025-11-15",
+      "station_id": "SI0001A",
+      "issue_time_utc": "2025-11-15T08:00:00Z",
+      "data_partition": "development_evaluation",
+      "url": "forecasts/SI0001A_2025-11-15.json",
+      "observed_target_hours": 24,
+      "sha256": "f08f2a94adcf22a06da6b6b7af6830dd49cf5e5d1cbb111dcaa3447965e6aa49"
+    },
+    {
+      "forecast_id": "SK0008A_2025-02-15",
+      "station_id": "SK0008A",
+      "issue_time_utc": "2025-02-15T08:00:00Z",
+      "data_partition": "calibration",
+      "url": "forecasts/SK0008A_2025-02-15.json",
+      "observed_target_hours": 24,
+      "sha256": "ec8a9f79862d751e7be2340f68a5f57ad573261b2f98872da243902cd2a89387"
+    },
+    {
+      "forecast_id": "SK0008A_2025-08-15",
+      "station_id": "SK0008A",
+      "issue_time_utc": "2025-08-15T08:00:00Z",
+      "data_partition": "policy_selection",
+      "url": "forecasts/SK0008A_2025-08-15.json",
+      "observed_target_hours": 24,
+      "sha256": "4e3854ee0c4ae2306de689e5a16a619d23ada36278b7cbd9248c2c4ecf6f50bd"
+    },
+    {
+      "forecast_id": "SK0008A_2025-11-15",
+      "station_id": "SK0008A",
+      "issue_time_utc": "2025-11-15T08:00:00Z",
+      "data_partition": "development_evaluation",
+      "url": "forecasts/SK0008A_2025-11-15.json",
+      "observed_target_hours": 24,
+      "sha256": "9ec8c5d3ef27ced43150809712fed0fdbaf5aaceb4476f94970c950d4128322e"
+    }
+  ],
+  "notice": "Historical research forecasts with subsequently observed measurements. Not live forecasts; exceedance probabilities are unavailable.",
+  "limitations": [
+    "Checkpoint selected using these validation periods; this demo is not independent test performance.",
+    "Retrospective weather and real-time observation/forecast delivery availability remain unresolved.",
+    "Missing observed targets are null; predicted values are preserved, including flagged negative forecasts."
+  ],
+  "selection_dates": [
+    "2025-02-15",
+    "2025-08-15",
+    "2025-11-15"
+  ]
+}

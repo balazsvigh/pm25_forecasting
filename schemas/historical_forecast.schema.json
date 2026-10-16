@@ -1,0 +1,187 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Historical PM2.5 forecast demo v1",
+  "description": "No probability estimate is available in v1. UTC hourly ordering and negative-value QC also checked by export validator.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "forecast_id",
+    "mode",
+    "operational",
+    "station",
+    "issue_time_utc",
+    "target_start_utc",
+    "target_end_utc",
+    "units",
+    "model_version",
+    "data_partition",
+    "probability_status",
+    "exceedance_threshold_pm25",
+    "observations_role",
+    "hours"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "forecast_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+_\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "mode": {
+      "const": "historical_research_demo"
+    },
+    "operational": {
+      "const": false
+    },
+    "station": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "station_id",
+        "name",
+        "country",
+        "latitude",
+        "longitude"
+      ],
+      "properties": {
+        "station_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$"
+        },
+        "name": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "latitude": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "longitude": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        }
+      }
+    },
+    "issue_time_utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "target_start_utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "target_end_utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "units": {
+      "const": "µg/m³"
+    },
+    "model_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "data_partition": {
+      "enum": [
+        "calibration",
+        "policy_selection",
+        "development_evaluation"
+      ]
+    },
+    "probability_status": {
+      "const": "not_fitted"
+    },
+    "exceedance_threshold_pm25": {
+      "const": 25
+    },
+    "observations_role": {
+      "const": "retrospective_evaluation_only"
+    },
+    "hours": {
+      "type": "array",
+      "minItems": 24,
+      "maxItems": 24,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "lead_hour",
+          "target_time_utc",
+          "predicted_pm25",
+          "negative_prediction",
+          "observed_pm25",
+          "observation_status",
+          "exceedance_probability"
+        ],
+        "properties": {
+          "lead_hour": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 24
+          },
+          "target_time_utc": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "Z$"
+          },
+          "predicted_pm25": {
+            "type": "number"
+          },
+          "negative_prediction": {
+            "type": "boolean"
+          },
+          "observed_pm25": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "observation_status": {
+            "enum": [
+              "observed",
+              "missing"
+            ]
+          },
+          "exceedance_probability": {
+            "type": "null"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "observation_status": {
+                  "const": "missing"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "observed_pm25": {
+                  "type": "null"
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "observed_pm25": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

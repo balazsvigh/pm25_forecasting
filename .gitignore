@@ -434,3 +434,10 @@ htmlcov/
 !/results/weather_comparison_20261008_smoke/temperature_only/training_history.csv
 !/results/xgb_optimized/metrics_by_horizon.csv
 !/results/xgb_optimized/summary.json
+# Calibration preparation: retain compact protocol/provenance, not row exports.
+!/results/probability_calibration_prepared_20261016/calibration_protocol.json
+!/results/probability_calibration_prepared_20261016/partition_coverage.csv
+!/results/probability_calibration_prepared_20261016/provenance.json
+!/results/probability_calibration_prepared_20261016/report.md
+!/results/probability_calibration_prepared_20261016/resource_usage.txt
+!/results/probability_calibration_prepared_20261016/verification.txt

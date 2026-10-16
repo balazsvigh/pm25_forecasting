@@ -41,3 +41,12 @@ This repository was initialized locally on2026-10-16. Commits follow the recorde
 research milestones, using surviving current file snapshots. They do not recreate
 unavailable historical revisions or backdate author/commit timestamps. See
 [GIT_HISTORY.md](GIT_HISTORY.md). No remote is configured or publication performed.
+
+## Prepared calibration and website interface
+
+[PROBABILITY_CALIBRATION.md](PROBABILITY_CALIBRATION.md) specifies a chronological,
+exploratory calibration study; no probability fit has run. A small versioned
+historical fixture and frontend data contract are in
+[web_data/README.md](web_data/README.md). It supports a future station/date/chart
+website while keeping unavailable probabilities explicit and live forecasting
+claims separate.

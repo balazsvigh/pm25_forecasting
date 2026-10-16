@@ -1,0 +1,136 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Historical forecast catalog v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "mode",
+    "operational",
+    "generated_at_utc",
+    "model_version",
+    "model_label",
+    "issue_hour_utc",
+    "horizon_hours",
+    "units",
+    "exceedance_threshold_pm25",
+    "probability_status",
+    "stations_url",
+    "forecasts",
+    "notice",
+    "limitations",
+    "selection_dates"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "mode": {
+      "const": "historical_research_demo"
+    },
+    "operational": {
+      "const": false
+    },
+    "generated_at_utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "model_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model_label": {
+      "type": "string"
+    },
+    "issue_hour_utc": {
+      "const": 8
+    },
+    "horizon_hours": {
+      "const": 24
+    },
+    "units": {
+      "const": "µg/m³"
+    },
+    "exceedance_threshold_pm25": {
+      "const": 25
+    },
+    "probability_status": {
+      "const": "not_fitted"
+    },
+    "stations_url": {
+      "const": "stations.json"
+    },
+    "forecasts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "forecast_id",
+          "station_id",
+          "issue_time_utc",
+          "data_partition",
+          "url",
+          "observed_target_hours",
+          "sha256"
+        ],
+        "properties": {
+          "forecast_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]+_\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "station_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "issue_time_utc": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "Z$"
+          },
+          "data_partition": {
+            "enum": [
+              "calibration",
+              "policy_selection",
+              "development_evaluation"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^forecasts/[A-Za-z0-9_-]+\\.json$"
+          },
+          "observed_target_hours": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 24
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "notice": {
+      "type": "string",
+      "minLength": 1
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "selection_dates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "format": "date"
+      }
+    }
+  }
+}

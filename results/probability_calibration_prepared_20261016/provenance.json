@@ -1,0 +1,72 @@
+{
+  "sources": [
+    {
+      "path": "/home/balazs/pm25_forecasting/results/objective_experiment_runs_20261010/baseline/summary.json",
+      "bytes": 1301,
+      "mtime_ns": 1791645246575595338,
+      "sha256": "ba83eedabcf1d11dd171f783fb9fbe89545db4a8522500eff8bcc3507c4c69de"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/objective_experiment_runs_20261010/baseline/split.json",
+      "bytes": 349,
+      "mtime_ns": 1791633072940141636,
+      "sha256": "1576dedf220eea9abb863045767a9b40d4b58b5f07feb9492c4148f46e2bff99"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/objective_experiment_runs_20261010/baseline/best_model.pt",
+      "bytes": 870690,
+      "mtime_ns": 1791640502620393901,
+      "sha256": "439ae817eeea04a6f0d1682937fad9cf8477baf599f3d20cd2ac7016cdf7d4b6"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/objective_experiment_runs_20261010/baseline/validation_predictions.npz",
+      "bytes": 16283672,
+      "mtime_ns": 1791645246489637937,
+      "sha256": "5ce96416f6005d6736bda4484d7aaaba1367d7a1be34fb308427d9e12110daa6"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/datasets_2022_2026/europe_previous_runs_context/processed/samples_all_stations.npz",
+      "bytes": 617432769,
+      "mtime_ns": 1789505439474007415,
+      "sha256": "e4d0fb566b9359752e084e1290983ffe8a8e083ebfa365a6d89bfbbd43ad695c"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/datasets_2022_2026/europe_previous_runs_context/processed/sample_index.csv",
+      "bytes": 55741453,
+      "mtime_ns": 1789502347830743310,
+      "sha256": "879588912d9a9a375c2b2a4fc142d0a9b575b4a65fcb71ebc343a0f7121d544a"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/datasets_2022_2026/europe_previous_runs_context/processed/stations.csv",
+      "bytes": 36443,
+      "mtime_ns": 1789502346617464470,
+      "sha256": "2a842e3a57bc1526b06321be759603547c1c9051b452e7df68e2979a1aeea977"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/prepare_pm25_probability_demo.py",
+      "bytes": 16015,
+      "mtime_ns": 1792152460327746622,
+      "sha256": "30f89eba8f65e276d99bef315530508a6af6bf65cdab509eb78da43ef0f743a1"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/schemas/historical_forecast.schema.json",
+      "bytes": 4191,
+      "mtime_ns": 1792152575963781426,
+      "sha256": "879176cfb6172891fea75a9a5d3a9ec105aa79634a4c19d6cbeb5dd1b6b24194"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/schemas/historical_manifest.schema.json",
+      "bytes": 2914,
+      "mtime_ns": 1792152575964222318,
+      "sha256": "adfe6019839d2d829d86e476441b5ca93d042371e6752a66870cce6520e13727"
+    }
+  ],
+  "model_version": "tcn-static-unweighted-dev-20261010-epoch18-439ae817eeea",
+  "exported_forecasts": 24,
+  "exported_stations": 8,
+  "omitted_countries": [],
+  "optimizer_steps": 0,
+  "probability_fits": 0,
+  "test_predictions_read": false,
+  "schema_finalization": "Draft7 selected for installed offline validator compatibility; schema constraints and exported values unchanged."
+}

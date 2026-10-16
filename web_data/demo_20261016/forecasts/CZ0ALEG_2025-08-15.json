@@ -1,0 +1,240 @@
+{
+  "schema_version": "1.0.0",
+  "forecast_id": "CZ0ALEG_2025-08-15",
+  "mode": "historical_research_demo",
+  "operational": false,
+  "station": {
+    "station_id": "CZ0ALEG",
+    "name": "\"Pha2-Legerova\"",
+    "country": "CZ",
+    "latitude": 50.07239,
+    "longitude": 14.43067
+  },
+  "issue_time_utc": "2025-08-15T08:00:00Z",
+  "target_start_utc": "2025-08-15T09:00:00Z",
+  "target_end_utc": "2025-08-16T08:00:00Z",
+  "units": "µg/m³",
+  "model_version": "tcn-static-unweighted-dev-20261010-epoch18-439ae817eeea",
+  "data_partition": "policy_selection",
+  "probability_status": "not_fitted",
+  "exceedance_threshold_pm25": 25,
+  "observations_role": "retrospective_evaluation_only",
+  "hours": [
+    {
+      "lead_hour": 1,
+      "target_time_utc": "2025-08-15T09:00:00Z",
+      "predicted_pm25": 27.581024169921875,
+      "negative_prediction": false,
+      "observed_pm25": 31.799999237060547,
+      "observation_status": "observed",
+      "exceedance_probability": null
+    },
+    {
+      "lead_hour": 2,
+      "target_time_utc": "2025-08-15T10:00:00Z",
+      "predicted_pm25": 24.11295509338379,
+      "negative_prediction": false,
+      "observed_pm25": 30.899999618530273,
+      "observation_status": "observed",
+      "exceedance_probability": null
+    },
+    {
+      "lead_hour": 3,
+      "target_time_utc": "2025-08-15T11:00:00Z",
+      "predicted_pm25": 21.159467697143555,
+      "negative_prediction": false,
+      "observed_pm25": 32.5,
+      "observation_status": "observed",
+      "exceedance_probability": null
+    },
+    {
+      "lead_hour": 4,
+      "target_time_utc": "2025-08-15T12:00:00Z",
+      "predicted_pm25": 19.887582778930664,
+      "negative_prediction": false,
+      "observed_pm25": 29.299999237060547,
+      "observation_status": "observed",
+      "exceedance_probability": null
+    },
+    {
+      "lead_hour": 5,
+      "target_time_utc": "2025-08-15T13:00:00Z",
+      "predicted_pm25": 18.01224708557129,
+      "negative_prediction": false,
+      "observed_pm25": 25.5,
+      "observation_status": "observed",
+      "exceedance_probability": null
+    },
+    {
+      "lead_hour": 6,
+      "target_time_utc": "2025-08-15T14:00:00Z",
+      "predicted_pm25": 16.8655948638916,
+      "negative_prediction": false,
+      "observed_pm25": 24.799999237060547,
+      "observation_status": "observed",
+      "exceedance_probability": null
+    },
+    {
+      "lead_hour": 7,
+      "target_time_utc": "2025-08-15T15:00:00Z",
+      "predicted_pm25": 16.594804763793945,
+      "negative_prediction": false,
+      "observed_pm25": 24.700000762939453,
+      "observation_status": "observed",
+      "exceedance_probability": null
+    },
+    {
+      "lead_hour": 8,
+      "target_time_utc": "2025-08-15T16:00:00Z",
+      "predicted_pm25": 16.240262985229492,
+      "negative_prediction": false,
+      "observed_pm25": 24.200000762939453,
+      "observation_status": "observed",
+      "exceedance_probability": null
+    },
+    {
+      "lead_hour": 9,
+      "target_time_utc": "2025-08-15T17:00:00Z",
+      "predicted_pm25": 16.288909912109375,
+      "negative_prediction": false,
+      "observed_pm25": 23.799999237060547,
+      "observation_status": "observed",
+      "exceedance_probability": null
+    },
+    {
+      "lead_hour": 10,
+      "target_time_utc": "2025-08-15T18:00:00Z",
+      "predicted_pm25": 17.629453659057617,
+      "negative_prediction": false,
+      "observed_pm25": 24.899999618530273,
+      "observation_status": "observed",
+      "exceedance_probability": null
+    },
+    {
+      "lead_hour": 11,
+      "target_time_utc": "2025-08-15T19:00:00Z",
+      "predicted_pm25": 19.459272384643555,
+      "negative_prediction": false,
+      "observed_pm25": 26.0,
+      "observation_status": "observed",
+      "exceedance_probability": null
+    },
+    {
+      "lead_hour": 12,
+      "target_time_utc": "2025-08-15T20:00:00Z",
+      "predicted_pm25": 20.06060791015625,
+      "negative_prediction": false,
+      "observed_pm25": 27.200000762939453,
+      "observation_status": "observed",
+      "exceedance_probability": null
+    },
+    {
+      "lead_hour": 13,
+      "target_time_utc": "2025-08-15T21:00:00Z",
+      "predicted_pm25": 21.585386276245117,
+      "negative_prediction": false,
+      "observed_pm25": 26.399999618530273,
+      "observation_status": "observed",
+      "exceedance_probability": null
+    },
+    {
+      "lead_hour": 14,
+      "target_time_utc": "2025-08-15T22:00:00Z",
+      "predicted_pm25": 21.875274658203125,
+      "negative_prediction": false,
+      "observed_pm25": 26.600000381469727,
+      "observation_status": "observed",
+      "exceedance_probability": null
+    },
+    {
+      "lead_hour": 15,
+      "target_time_utc": "2025-08-15T23:00:00Z",
+      "predicted_pm25": 22.20864486694336,
+      "negative_prediction": false,
+      "observed_pm25": 24.5,
+      "observation_status": "observed",
+      "exceedance_probability": null
+    },
+    {
+      "lead_hour": 16,
+      "target_time_utc": "2025-08-16T00:00:00Z",
+      "predicted_pm25": 22.28423309326172,
+      "negative_prediction": false,
+      "observed_pm25": 23.799999237060547,
+      "observation_status": "observed",
+      "exceedance_probability": null
+    },
+    {
+      "lead_hour": 17,
+      "target_time_utc": "2025-08-16T01:00:00Z",
+      "predicted_pm25": 22.290489196777344,
+      "negative_prediction": false,
+      "observed_pm25": 25.200000762939453,
+      "observation_status": "observed",
+      "exceedance_probability": null
+    },
+    {
+      "lead_hour": 18,
+      "target_time_utc": "2025-08-16T02:00:00Z",
+      "predicted_pm25": 21.55859375,
+      "negative_prediction": false,
+      "observed_pm25": 28.100000381469727,
+      "observation_status": "observed",
+      "exceedance_probability": null
+    },
+    {
+      "lead_hour": 19,
+      "target_time_utc": "2025-08-16T03:00:00Z",
+      "predicted_pm25": 21.18488883972168,
+      "negative_prediction": false,
+      "observed_pm25": 30.200000762939453,
+      "observation_status": "observed",
+      "exceedance_probability": null
+    },
+    {
+      "lead_hour": 20,
+      "target_time_utc": "2025-08-16T04:00:00Z",
+      "predicted_pm25": 20.42047119140625,
+      "negative_prediction": false,
+      "observed_pm25": 29.600000381469727,
+      "observation_status": "observed",
+      "exceedance_probability": null
+    },
+    {
+      "lead_hour": 21,
+      "target_time_utc": "2025-08-16T05:00:00Z",
+      "predicted_pm25": 20.095117568969727,
+      "negative_prediction": false,
+      "observed_pm25": 24.899999618530273,
+      "observation_status": "observed",
+      "exceedance_probability": null
+    },
+    {
+      "lead_hour": 22,
+      "target_time_utc": "2025-08-16T06:00:00Z",
+      "predicted_pm25": 20.05121421813965,
+      "negative_prediction": false,
+      "observed_pm25": 21.0,
+      "observation_status": "observed",
+      "exceedance_probability": null
+    },
+    {
+      "lead_hour": 23,
+      "target_time_utc": "2025-08-16T07:00:00Z",
+      "predicted_pm25": 21.034862518310547,
+      "negative_prediction": false,
+      "observed_pm25": 18.600000381469727,
+      "observation_status": "observed",
+      "exceedance_probability": null
+    },
+    {
+      "lead_hour": 24,
+      "target_time_utc": "2025-08-16T08:00:00Z",
+      "predicted_pm25": 21.18854331970215,
+      "negative_prediction": false,
+      "observed_pm25": 16.700000762939453,
+      "observation_status": "observed",
+      "exceedance_probability": null
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "stations": [
+    {
+      "station_id": "AT0ILL1",
+      "name": "\"Illmitz\"",
+      "country": "AT",
+      "latitude": 47.77,
+      "longitude": 16.7664
+    },
+    {
+      "station_id": "CZ0ALEG",
+      "name": "\"Pha2-Legerova\"",
+      "country": "CZ",
+      "latitude": 50.07239,
+      "longitude": 14.43067
+    },
+    {
+      "station_id": "DEBB044",
+      "name": "Cottbus, Bahnhofstr.",
+      "country": "DE",
+      "latitude": 51.75659,
+      "longitude": 14.328
+    },
+    {
+      "station_id": "HR0005A",
+      "name": "\"RIJEKA-2\"",
+      "country": "HR",
+      "latitude": 45.32079,
+      "longitude": 14.48351
+    },
+    {
+      "station_id": "PL0008A",
+      "name": "\"SlKatowKato_kossu\"",
+      "country": "PL",
+      "latitude": 50.26445,
+      "longitude": 18.97445
+    },
+    {
+      "station_id": "RO0065A",
+      "name": "B-1",
+      "country": "RO",
+      "latitude": 44.44727,
+      "longitude": 26.03669
+    },
+    {
+      "station_id": "SI0001A",
+      "name": "Celje",
+      "country": "SI",
+      "latitude": 46.23451,
+      "longitude": 15.26248
+    },
+    {
+      "station_id": "SK0008A",
+      "name": "\"Ruzomberok - Riadok\"",
+      "country": "SK",
+      "latitude": 49.07901,
+      "longitude": 19.30252
+    }
+  ]
+}
