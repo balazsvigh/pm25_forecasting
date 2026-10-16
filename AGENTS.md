@@ -678,3 +678,83 @@ best evaluated static TCN of these experiments. Extra forecast variables
 help within the restricted cohort; availability defects remain worth auditing,
 and event enrichment is still needed to investigate rise mechanisms.
 
+## 20. Verified retrospective enrichment pilot — 2026-10-09
+
+Implemented `enrich_pm25_events.py` and ran the offline PL / January 2026
+pilot. Canonical outputs: `results/event_enrichment_PL_202601_20261009_v2/`.
+Initial pilot outputs are also retained. No training, network calls, downloads,
+source dataset changes, or attribution claims. Report: `report.md`.
+Runtime 33.70 seconds; peak RSS 411,744 KiB (~402 MiB).
+
+Inputs: existing source `events.csv`; country AQ/ERA5/forecast manifests;
+local cleaned country AQ Parquet (Arrow batch-filtered to the month/window);
+per-station ERA5 and Previous Runs Parquets; combined station coordinates;
+saved QC-removal flag CSV. Wind-unit metadata is not retained by acquisition,
+so enriched wind values are explicitly in unknown cache units and no physical
+low-wind threshold is used. Historical parser/request code does not specify
+wind units or retain hourly_units; do not assume m/s from the column names.
+Raw validity/units/instrument flags are not recoverable from cleaned caches;
+QC provenance is inherited, not independently certified.
+
+50 stations, 1,541 source-usable station-days, 1,077 rises. The prepared
+country dataset has 1,547 January samples; six absent from source events are
+listed in `days_absent_from_source_events.csv`. Cause attribution is unknown
+for every record. Original event thresholds and 06:00–08:00 median PM2.5
+baseline are preserved and checked against cached observations. Exact issue,
+onset, peak, 24h end and threshold-run end measurements are added separately.
+Run ends touching the horizon or a missing hour are right-censored; missing
+hours break duration runs.
+
+Outputs: `enriched_station_days.csv`, `trajectories.parquet` (49 hours from
+issue-24h through issue+24h, pollutants + retrospectively observed ERA5 +
+separate fixed-lead forecast fields), `neighbor_pairs.csv`,
+`matched_controls.csv`, `control_associations.csv`, `severity_summary.csv`,
+`metadata.json`, six plots selected near each severity bin's median rise,
+and execution/profile notes. ERA5 is reanalysis, not station-measured weather.
+Legacy forecast-derived source fields are renamed with legacy_forecast prefixes.
+Original static TCN event-error fields remain linked to the source event rows.
+
+Neighbor sensitivity: 25/50/100 km, same-country stations only, neighbor
+maximum within +/-2 hours of local PM2.5 peak versus neighbor three-hour issue
+baseline; >=3 µg/m³ and >=25% neighbor rise. Correlations require >=12 paired
+hours and nonconstant series. 691 rises have a usable 50 km neighbor; spatial
+fractions are conditional on availability and are not all-event prevalence.
+Missing neighbors remain unknown. Sparse neighborhoods are not plume tracks.
+
+Matched 443 rises to same-station/month non-event days with replacement;
+issue median PM2.5 +/-5, issue ERA5 RH +/-10, temperature +/-5. Changes use
+the same horizon as the event peak for both days. Valid pairs differ by
+pollutant: PM10 388, NO2 293, O3 189. Median paired event-minus-control change:
+PM10 +28.25, NO2 +7.80, O3 -14.20 µg/m³; RH +3 percentage points;
+temperature +0.40 °C. These are descriptive selected associations with no
+causal estimates/uncertainty intervals. Matching on future non-event status
+is retrospective, and station-days/pairs are not independent.
+
+Across rise bins 3–5, 5–10, 10–15, 15–25, 25–40, 40+, counts:
+43 / 162 / 173 / 213 / 191 / 295. Median observed PM10 issue-to-PM2.5-peak
+change: 4.60 / 8.10 / 13.00 / 20.85 / 35.50 / 63.60 µg/m³. Median NO2
+change: 1.70 / 2.00 / 3.20 / 4.40 / 7.80 / 8.80. Median ERA5 RH change:
+-2 / -2 / 0 / 0 / 0 / +2 percentage points. Missing PM10/NO2/O3 at peak
+among rises: 105 / 265 / 591. Larger particulate co-rises and spatial
+support are observed; sources remain unproven and humidity effects are not
+ruled out by small median RH changes. This is one winter month/country.
+
+Four tests in `tests/test_enrich_pm25_events.py` pass: ratio denominator and
+NaNs, correlation overlap/variance, geographical distance, gap-broken run
+length, UTC windows and duplicate-hour rejection. Output validation checked
+source baseline/peak agreement, every trajectory length, all 443 control
+calipers/non-event membership, unknown cause labels and six plot files.
+One plot was inspected visually.
+
+Reproduce in a new output directory:
+```bash
+source .venv_pm25/bin/activate
+python -m unittest discover -s tests -p 'test_enrich_pm25_events.py'
+python enrich_pm25_events.py --country PL --month 2026-01 \
+  --out-dir results/event_enrichment_PL_202601_new
+```
+The script also accepts other countries/months and radius/window/control
+calipers. Full European seasonal replication, instrument/raw QC audits,
+station-specific seasonal anomaly measures and independent fire attribution
+are still future work; no retrospective fields were added to training inputs.
+
