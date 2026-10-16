@@ -956,3 +956,58 @@ unique rows, counts, station/month matching, feature missingness, warning/common
 cohort denominators, bootstrap support and interval ordering. Future AQ
 perturbation and observation-delay exclusion explicitly tested.
 
+## 24. Verified training-objective audit — 2026-10-09
+
+Implemented/run `audit_pm25_training_objective.py`; instructions:
+`TRAINING_OBJECTIVE_AUDIT.md`. Canonical:
+`results/training_objective_audit_20261009_v2/report.md`.
+Original expanded461,194 samples and completed none/static runs only. No model
+execution, checkpoint loading, training or downloads; prior files preserved.
+Temporary streamed mmap labels, chunk4096. Exact full saved-test alignment.
+
+Valid hourly labels: train7,136,523; validation1,772,522; test1,808,661.
+≥25 counts/shares: train760,382/10.65%; val67,450/3.81%; test202,286/11.18%.
+≥50: train126,597/1.77%; val7,029/0.40%; test37,646/2.08%.
+Training contains many elevated observations. Validation issue window
+April8–December18,2025 excludes January–March and has a materially lighter tail.
+Do not attribute the whole shift to season alone: station/year effects coexist.
+Binary target masks verified; minimum valid target hours per sample is1.
+Coverage by split, country and issue-month and disjoint bands exported.
+
+Current training code and saved configs: unweighted masked Huber δ1 in raw
+PM2.5 units; mean over finite valid labels within each batch. Same derivative
+magnitude for errors10 and100µg/m³ before batch normalization. Uniform sample
+shuffle, no severity/onset weighting or auxiliary loss. Epoch train_loss is
+mean batch means; actual epoch label weights vary with valid batch denominators.
+Global validation MAE controls saved checkpoints (improvement>1e-4, patience15)
+and ReduceLROnPlateau (patience5, factor.5); global gradient clipping1 and AdamW.
+
+Static saved-test≥50 hours contribute15.91% Huber loss,2.39% summed output-
+gradient magnitude, versus2.08% of labels. They are penalized, not ignored.
+Decomposition is retrospective test output derivatives, not actual training
+or parameter gradients; shared parameters, Jacobians, cancellation, clipping
+and optimizer updates prevent equating this with training influence.
+
+Exact selection reconstruction: none best31/stopped46; static best21/stopped36.
+Minimum validation RMSE at35/23, with small improvements. No epoch-level
+threshold/peak metrics or full validation prediction files are available.
+Cannot establish whether a different epoch would improve elevated-hour recall
+or that loss/early stopping caused misses. Weights/selection changes remain
+experimental hypotheses, not measured improvements.
+
+Full-test static≥25 recall57.72%; all-country July2026 recall11.46%
+(155/1,353 true hours). Earlier selected PL/DE/CZ July cases0–3.1% have a different
+denominator. Do not describe model-wide recall as near zero. Test ≥25 MAE13.18,
+bias−10.74; ≥50 MAE27.44, bias−26.39. Reports include both none/static full-test
+loss/error/gradient contributions, confusion counts, and monthly/country metrics.
+
+Four tests passed including actual masked-loss gradient agreement, mask/count
+semantics and early-stop tolerance/patience. Checks verified split/group sums,
+binary masks, concentration/loss/gradient partitions, threshold confusion counts,
+selection reconstruction and unchanged input size/mtime manifests. Figure
+inspected.8.00s, peak RSS330,284KiB (~323MiB); both audit outputs retained,v2canonical.
+A future controlled objective comparison should retain an unchanged baseline,
+include winter/summer development validation, log tail errors/precision/recall/
+false alarms by epoch and freeze development choices before confirmation.
+No tuning on inspected2026 test; no new experiment launched here.
+

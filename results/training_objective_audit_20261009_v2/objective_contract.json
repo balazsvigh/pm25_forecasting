@@ -1,0 +1,93 @@
+{
+  "loss": "Huber delta1 in unscaled PM25 units; mean of finite masked labels within each minibatch",
+  "per_label_gradient": "sign(error)*min(abs(error),delta)/valid_batch_labels; target concentration does not directly multiply weight",
+  "weighting": "uniform sample shuffle; no class/severity/sample weights, no special elevated or onset loss. Equal-label weights within a batch; exact epoch weights depend on shuffled batch valid-label denominators.",
+  "selection": "global finite-label validation MAE; save if improvement >1e-4, patience15; LR ReduceLROnPlateau MAE patience5 factor0.5; train loss logged as mean batch means",
+  "limits": "Test loss/output-gradient decomposition is retrospective for saved best checkpoints, not actual training gradients or parameter gradients. Unknown training error distribution prevents reconstructing actual training gradient/loss mass. Loss gradient magnitude does not give direction, parameter sensitivity, shared-parameter cancellation or optimizer update. Histories save only train_loss, val_mae, val_rmse, lr; no per-epoch thresholds or full validation predictions. Cannot establish another epoch improved tail recall, that loss caused misses, or that reweighting would improve skill. A change of loss/selection must be tested using development data; inspected test data cannot be used for tuning.",
+  "mask_counts": {
+    "0.0": 350950,
+    "1.0": 10717706
+  },
+  "provenance": [
+    {
+      "path": "/home/balazs/pm25_forecasting/audit_pm25_training_objective.py",
+      "bytes": 17224,
+      "mtime_ns": 1791552994568584668,
+      "sha256": "d0a99093ad86aa33b4ddd07cee2d8074635dae2300d5ed75d6220275be6cb804"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/train_pm25_tcn.py",
+      "bytes": 31232,
+      "mtime_ns": 1791488424681751942,
+      "sha256": "116c66421b2ff90fbc731d066cee2ee8753e399538a059caab9d75c08e085161"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/datasets_2022_2026/europe_previous_runs_context/processed/samples_all_stations.npz",
+      "bytes": 617432769,
+      "mtime_ns": 1789505439474007415
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/datasets_2022_2026/europe_previous_runs_context/processed/sample_index.csv",
+      "bytes": 55741453,
+      "mtime_ns": 1789502347830743310
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/europe_2022_2026_tcn_none/summary.json",
+      "bytes": 1025,
+      "mtime_ns": 1789522708333960961,
+      "sha256": "b4478a595d1a07d99c5513b86665246a743f1698ab569c3907f130ca8da008ef"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/europe_2022_2026_tcn_none/split.json",
+      "bytes": 348,
+      "mtime_ns": 1789507331624491351,
+      "sha256": "9fb6dd9f54486b64266cf1e2d60201ffcb94dc4157f8e9fc512635d3117b8fe1"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/europe_2022_2026_tcn_none/training_history.csv",
+      "bytes": 3026,
+      "mtime_ns": 1789522677104249470,
+      "sha256": "1c7f3a17796d6c72fe44d6b8efa07c57a583c360786a93cf5e01209423751b1f"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/europe_2022_2026_tcn_none/test_predictions.npz",
+      "bytes": 11556082,
+      "mtime_ns": 1789522708333331648
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/europe_2022_2026_tcn_none_training.log",
+      "bytes": 5541,
+      "mtime_ns": 1789522708970060919,
+      "sha256": "b2a28f01471f451b7585ad86ee8f11be95d1e39230c7f69a03913a3b1297d779"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/europe_2022_2026_tcn_static/summary.json",
+      "bytes": 1033,
+      "mtime_ns": 1789534426431730876,
+      "sha256": "a43dc7fa586e1379e311c5d9f406f4f475d4b0c90bfaaefe8675ae75414049c6"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/europe_2022_2026_tcn_static/split.json",
+      "bytes": 348,
+      "mtime_ns": 1789522720394252833,
+      "sha256": "9fb6dd9f54486b64266cf1e2d60201ffcb94dc4157f8e9fc512635d3117b8fe1"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/europe_2022_2026_tcn_static/training_history.csv",
+      "bytes": 2368,
+      "mtime_ns": 1789534395207835188,
+      "sha256": "a566feefe67fabce2883fb6368efe2998dd7abe3327448267c06d73b617a108d"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/europe_2022_2026_tcn_static/test_predictions.npz",
+      "bytes": 11554883,
+      "mtime_ns": 1789534426428002381
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/europe_2022_2026_tcn_static_training.log",
+      "bytes": 4690,
+      "mtime_ns": 1789534427009897940,
+      "sha256": "0f775f0193fa622774f42925ca319ea48592a6723ef6ee0c5e0f013b16d7fc05"
+    }
+  ]
+}
