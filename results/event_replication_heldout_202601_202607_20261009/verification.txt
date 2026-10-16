@@ -1,0 +1,1 @@
+8 unittest tests passed. Output checks passed: unique held-out rows; coverage counts; common masks; error sums; threshold counts; spatial denominators; interval ordering. Both held-out plots visually inspected.

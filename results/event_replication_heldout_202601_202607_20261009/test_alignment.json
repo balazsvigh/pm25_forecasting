@@ -1,0 +1,11 @@
+{
+  "entire_saved_test_verified": true,
+  "saved_test_samples": 76375,
+  "selected_station_days": 11067,
+  "original_valid_labels": 262343,
+  "common_labels": 262343,
+  "missing_persistence_station_days": 0,
+  "stale_persistence_station_days": 95,
+  "source": "saved test_predictions.npz; no checkpoint inference or training",
+  "persistence": "last originally observed finite history PM2.5 at/before 08 UTC, excluding interpolation"
+}

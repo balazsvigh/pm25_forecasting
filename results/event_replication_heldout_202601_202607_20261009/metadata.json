@@ -1,0 +1,189 @@
+{
+  "cases": [
+    {
+      "case": "PL_202601",
+      "country": "PL",
+      "month": "2026-01",
+      "prepared_days": 1547,
+      "enriched_days": 1541,
+      "missing_source_days": 6,
+      "rises": 1077,
+      "stations": 50,
+      "matched_rises": 443
+    },
+    {
+      "case": "PL_202607",
+      "country": "PL",
+      "month": "2026-07",
+      "prepared_days": 1545,
+      "enriched_days": 1537,
+      "missing_source_days": 8,
+      "rises": 779,
+      "stations": 50,
+      "matched_rises": 681
+    },
+    {
+      "case": "DE_202601",
+      "country": "DE",
+      "month": "2026-01",
+      "prepared_days": 3100,
+      "enriched_days": 3089,
+      "missing_source_days": 11,
+      "rises": 2036,
+      "stations": 100,
+      "matched_rises": 1273
+    },
+    {
+      "case": "DE_202607",
+      "country": "DE",
+      "month": "2026-07",
+      "prepared_days": 3098,
+      "enriched_days": 3067,
+      "missing_source_days": 31,
+      "rises": 1416,
+      "stations": 100,
+      "matched_rises": 1248
+    },
+    {
+      "case": "CZ_202601",
+      "country": "CZ",
+      "month": "2026-01",
+      "prepared_days": 926,
+      "enriched_days": 923,
+      "missing_source_days": 3,
+      "rises": 746,
+      "stations": 30,
+      "matched_rises": 162
+    },
+    {
+      "case": "CZ_202607",
+      "country": "CZ",
+      "month": "2026-07",
+      "prepared_days": 918,
+      "enriched_days": 910,
+      "missing_source_days": 8,
+      "rises": 716,
+      "stations": 30,
+      "matched_rises": 257
+    }
+  ],
+  "uncertainty": {
+    "method": "crossed station / UTC 3-day-block bootstrap (pigeonhole); matched pairs use event and control block weights once each, shared block once",
+    "replicates": 500,
+    "block_days": 3,
+    "min_clusters_per_dimension": 5,
+    "seed": 42
+  },
+  "spatial_definition": {
+    "minimum_usable_neighbors": 2,
+    "minimum_paired_hours_per_neighbor": 12,
+    "shared": ">=50% usable neighbors rise",
+    "no_neighbor_rise": "zero rises among >=minimum usable neighbors; not proof of an isolated source",
+    "partial": "some but <50% support",
+    "unknown": "insufficient usable same-country neighbors"
+  },
+  "prediction_source": "saved_test",
+  "model_limitation": "Saved held-out predictions; conditional rise/spatial strata are retrospective, not issue-time classifications.",
+  "provenance": [
+    {
+      "path": "/home/balazs/pm25_forecasting/results/event_enrichment_PL_202601_20261009_v2/metadata.json",
+      "bytes": 26672,
+      "mtime_ns": 1791533027560351823,
+      "sha256": "8255c0dd462bb5aa983d2a30ba4b906cbba108360fe24a73c63f48e3860757a0"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/event_replication_heldout_202601_202607_20261009/cases/PL_202607/metadata.json",
+      "bytes": 26697,
+      "mtime_ns": 1791547724965434049,
+      "sha256": "4bf947ef48451f696b34f188276ac65acd687e5f2799631c2d1dd64c80e8f11d"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/event_replication_heldout_202601_202607_20261009/cases/DE_202601/metadata.json",
+      "bytes": 50606,
+      "mtime_ns": 1791547860076424645,
+      "sha256": "d39ff2ddfe425c5297c917c5149816030fa0d322239ef7c0c8493c49d7e5edef"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/event_replication_heldout_202601_202607_20261009/cases/DE_202607/metadata.json",
+      "bytes": 50606,
+      "mtime_ns": 1791547989890747088,
+      "sha256": "3238228fd583e7a7e82ed76249b75332ef40ac0041e1471b3cdeabd2977914c7"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/event_replication_heldout_202601_202607_20261009/cases/CZ_202601/metadata.json",
+      "bytes": 18056,
+      "mtime_ns": 1791548022065472862,
+      "sha256": "055cedd420a6618a279c4c2f6ad0354648b924f84aca93eaca30cc991619cfbe"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/event_replication_heldout_202601_202607_20261009/cases/CZ_202607/metadata.json",
+      "bytes": 18056,
+      "mtime_ns": 1791548054463366115,
+      "sha256": "f04769ebecd4dfda59a929305af6f847e56f744b978329694a7b497aaa82a1e6"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/europe_2022_2026_tcn_static/best_model.pt",
+      "bytes": 870690,
+      "mtime_ns": 1789529533726254577,
+      "sha256": "f9220d62fed972e9bba47c7fb95236f9aeec2088614e4d22b47379b3d7f48e46"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/europe_2022_2026_tcn_static/summary.json",
+      "bytes": 1033,
+      "mtime_ns": 1789534426431730876,
+      "sha256": "a43dc7fa586e1379e311c5d9f406f4f475d4b0c90bfaaefe8675ae75414049c6"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/europe_2022_2026_tcn_static/scalers.json",
+      "bytes": 3358,
+      "mtime_ns": 1789522722052436611,
+      "sha256": "6e890dc6af9667d805a05cf524fda05c51fe271f3155e05ac33579b7963a5dcf"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/replicate_pm25_event_enrichment.py",
+      "bytes": 24943,
+      "mtime_ns": 1791547626883311422,
+      "sha256": "c58038a6346161648048ff8ec9bebfceb4de3b3da01bda17d1ce491b4efa777a"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/pm25_replication_uncertainty.py",
+      "bytes": 2018,
+      "mtime_ns": 1791537883003653777,
+      "sha256": "a02fb6f54f7e85b17ebe10122a3a75d631d9b9dda5f2e0626211056f068dd9f4"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/datasets_2022_2026/europe_previous_runs_context/processed/samples_all_stations.npz",
+      "bytes": 617432769,
+      "mtime_ns": 1789505439474007415
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/europe_2022_2026_tcn_static/test_predictions.npz",
+      "bytes": 11554883,
+      "mtime_ns": 1789534426428002381
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/europe_2022_2026_tcn_static/split.json",
+      "bytes": 348,
+      "mtime_ns": 1789522720394252833,
+      "sha256": "9fb6dd9f54486b64266cf1e2d60201ffcb94dc4157f8e9fc512635d3117b8fe1"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/evaluate_pm25_saved_test.py",
+      "bytes": 8606,
+      "mtime_ns": 1791548088679739579,
+      "sha256": "67e660f76979c953008ec7bdaf92013adc71a13f2c8d36a9e7e3356473c747b4"
+    }
+  ],
+  "command": [
+    "replicate_pm25_event_enrichment.py",
+    "--months",
+    "2026-01",
+    "2026-07",
+    "--prediction-source",
+    "saved_test",
+    "--existing-case",
+    "PL_202601=results/event_enrichment_PL_202601_20261009_v2",
+    "--out-dir",
+    "results/event_replication_heldout_202601_202607_20261009"
+  ]
+}

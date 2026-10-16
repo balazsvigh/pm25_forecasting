@@ -842,3 +842,56 @@ For independent model-error evaluation of the same month pair, January/July
 2026 lie in the current held-out test window; that replication has not been
 run here. Event sources, raw/instrument QC and fire evidence remain unresolved.
 
+## 22. Verified held-out event replication — 2026-10-09
+
+Completed PL/DE/CZ January/July **2026** (six test cases) at
+`results/event_replication_heldout_202601_202607_20261009/`.
+Report: `report.md`; reproduce instructions in `EVENT_REPLICATION.md`.
+Saved-test mode added to `replicate_pm25_event_enrichment.py`, with strict
+alignment/metrics in `evaluate_pm25_saved_test.py` and figures in
+`plot_pm25_heldout.py`. No training, checkpoint inference or downloads.
+Existing PL/January-2026 pilot reused unchanged; five cases enriched locally.
+
+11,067 usable station-days, 6,770 rises, 180 distinct stations, 4,064 matched
+controls; 67 prepared days absent from source usable-events table excluded.
+All 76,375 saved original expanded-static test examples verified against dataset
+NPZ/CSV times, global station mapping, targets and masks before subset selection.
+262,343 common target hours, no missing persistence baselines. Persistence is
+last originally observed finite PM2.5 at/before issue, ignoring interpolations;
+95 days have baseline age 1–2h. Event extraction retains its separate 06–08
+observed-median baseline. All selected model errors explicitly marked test.
+
+TCN/persistence hourly MAE (µg/m³):
+- CZ January: 11.4494 / 13.4716; July: 3.4945 / 5.5081.
+- DE January: 5.2763 / 6.1093; July: 2.0095 / 2.4429.
+- PL January: 11.5438 / 13.9430; July: 2.1472 / 2.8029.
+
+TCN point MAE is lower in six cases, but crossed station/3-day-block 95%
+intervals for paired station-day MAE differences include zero in CZ/January
+and DE/January; clear improvement in the other four. These are day-weighted
+comparisons, distinct from global valid-hour weighting. 500 replicates,
+minimum five stations/blocks, approximate temporal/spatial dependence as §21.
+Among future-observed shared-majority rises at 50km, clear paired MAE benefit
+only in PL/January and CZ/July. No generic claim that regional rises are
+forecastable or that lack of neighbor rise proves an isolated source.
+
+**July >=25 hourly recall is CZ 3.14% (15/477), DE 0% (0/220), PL 0.8% (1/125).**
+Persistence recall is higher but has more false alarms. Summer low global MAE
+conceals elevated-hour misses. Threshold metrics are point estimates without
+uncertainty intervals. This selected enrichment subset is not the full test set.
+
+Outputs include common aligned predictions/masks/baselines/age, per-day errors,
+all-case threshold confusion counts, TCN/persistence scores by severity and
+spatial support jointly, paired uncertainty, observed pollutant changes,
+matched associations and seasonal contrasts, spatial sensitivity, provenance,
+report and inspected figures. Germany O3 remains missing; source/instrument QC
+is inherited from cleaned caches; attribution stays unknown. Future neighbor
+and measured pollutant evidence remains retrospective, never model input here.
+
+7:22 elapsed, peak RSS 586,824 KiB (~573 MiB). Eight unittest tests passed;
+output checks verified unique held-out rows, counts, masks, exact error sums,
+threshold counts, spatial denominators and interval ordering. Existing outputs
+preserved. The earlier §21 note that the 2026 replication was not run is now
+superseded. A future neighbor-input experiment must use only observations
+available at/before 08 UTC and require a separately authorized training run.
+
