@@ -538,3 +538,46 @@ python -m unittest discover -s tests -p 'test_audit_pm25_expanded.py'
 python audit_pm25_expanded.py --out-dir results/europe_2022_2026_audit_new
 ```
 
+## 17. Verified offline forecast-weather trace — 2026-10-08
+
+Implemented and ran `trace_pm25_weather_missingness.py`; output:
+`results/europe_2022_2026_weather_trace_20261008/report.md` and supporting CSVs,
+`trace.json`, `resource_usage.txt`. No training, downloads or dataset changes.
+Execution: 62.99 seconds, peak RSS 381,948 KiB (~373 MiB).
+
+Checked all 298 expanded-dataset station forecast Parquets; 1,428 deterministic
+station/year sample rows match their forecast cache values and masks exactly.
+Checked 32 existing acquisition pickle chunks (four date ranges per country,
+all represented stations): zero acquisition-to-cleaned value mismatches.
+The five non-temperature forecast features first become finite at exactly
+**2024-01-19 12:00 UTC**, across all 298 station caches. They are already
+missing in saved 2022 acquisition frames, before dataset sample assembly.
+
+The forecast variable naming, parser and wind-conversion functions in the
+on-disk v4/v5/v6 pipelines have identical AST hashes. Synthetic tests confirm
+null preservation, populated-feature mapping, UTC timestamps and rejection
+of absent column names for each version. Test file:
+`tests/test_trace_pm25_weather_missingness.py`.
+
+Conclusion: no observed sample-assembly or cleaned-cache column mapping loss.
+A synchronized upstream archive boundary is plausible, but remains an
+inference: saved acquisition pickles contain parsed frames, not raw HTTP
+JSON, and do not record the historical producing code revision. No cache
+repair or backfill is justified by these local checks. Never backfill model
+forecast inputs with future measured weather or ERA5.
+
+Next controlled experiment: use a separately named cohort after full-weather
+availability, explicitly check all required forecast masks, and compare
+forecast-temperature-only versus full-weather inputs on identical dates and
+splits. Retain the original expanded benchmark. Weather issuance/availability
+semantics and publication delays remain unresolved. Future acquisition should
+retain request/schema/coverage provenance, producing revision and raw-response
+checksums or raw responses when feasible.
+
+Reproduce (new output directory required):
+```bash
+source .venv_pm25/bin/activate
+python -m unittest discover -s tests -p 'test_trace_pm25_weather_missingness.py'
+python trace_pm25_weather_missingness.py --out-dir results/weather_trace_new
+```
+

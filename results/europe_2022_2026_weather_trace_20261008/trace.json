@@ -1,0 +1,1998 @@
+{
+  "cleaned_stations": 298,
+  "sampled_dataset_rows": 1428,
+  "acquisition_chunks": 32,
+  "acquisition_value_mismatches": 0,
+  "parser_checks": [
+    {
+      "path": "pm25_previous_runs_pipeline_qc_v4.py",
+      "tests": "nulls preserved, finite values mapped, UTC parsed, absent column rejected",
+      "functions": {
+        "add_wind_uv": "70e09d77d01ff26b04831e9876e525a65e3b5f397409120983ca1d517408ada8",
+        "previous_hourly_names": "0e7b100e1afa392e47671833f0dd1a66cb963851a3c0f39f0efa59bffe50bfdb",
+        "parse_previous_response": "3e4a13714ef693802fc2e5a25ac5eecf6257c845028230e789f81df8fa6f1d63"
+      }
+    },
+    {
+      "path": "pm25_previous_runs_pipeline_qc_v5.py",
+      "tests": "nulls preserved, finite values mapped, UTC parsed, absent column rejected",
+      "functions": {
+        "add_wind_uv": "70e09d77d01ff26b04831e9876e525a65e3b5f397409120983ca1d517408ada8",
+        "previous_hourly_names": "0e7b100e1afa392e47671833f0dd1a66cb963851a3c0f39f0efa59bffe50bfdb",
+        "parse_previous_response": "3e4a13714ef693802fc2e5a25ac5eecf6257c845028230e789f81df8fa6f1d63"
+      }
+    },
+    {
+      "path": "pm25_previous_runs_pipeline_qc_v6.py",
+      "tests": "nulls preserved, finite values mapped, UTC parsed, absent column rejected",
+      "functions": {
+        "add_wind_uv": "70e09d77d01ff26b04831e9876e525a65e3b5f397409120983ca1d517408ada8",
+        "previous_hourly_names": "0e7b100e1afa392e47671833f0dd1a66cb963851a3c0f39f0efa59bffe50bfdb",
+        "parse_previous_response": "3e4a13714ef693802fc2e5a25ac5eecf6257c845028230e789f81df8fa6f1d63"
+      }
+    }
+  ],
+  "provenance": [
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/AT0ILL1_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 678097,
+      "mtime_ns": 1789459789049374995,
+      "sha256": "c92a9d7e90119e2c6a19ae3d61abf851bf56fa35f3972ed50fd18636a25d328d"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/AT0ZOE2_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 625334,
+      "mtime_ns": 1789459789027694020,
+      "sha256": "5c3be5c60716b41ac4a7193f0e4e8c53dc84fc6918ca0bed3848500f9e7fade2"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/AT30301_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 670345,
+      "mtime_ns": 1789459788802905918,
+      "sha256": "8816f9f99384078be03db4fc110a668c44e711ffae3348ed71bf347762134024"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/AT31413_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 665360,
+      "mtime_ns": 1789459788862189500,
+      "sha256": "26ae40ff57b41a06227d3d1a32686d778c337d1f07be98f04c4c1874b2489622"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/AT32301_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 624596,
+      "mtime_ns": 1789459788912611796,
+      "sha256": "65f862511570ec1ad8c6cabc80c1c9bc8e32ca43d0702ac308ce907da45f4f3e"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/AT4S156_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 608010,
+      "mtime_ns": 1789459788947362417,
+      "sha256": "4617cde47a21a5f600e6838228ae86df2e31ff45ae8230b0f62bbec587720f00"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/AT4S173_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 608871,
+      "mtime_ns": 1789459788837409891,
+      "sha256": "b2a3d5ddcb2738342c55e49ce425c57c345dcd53ea84dcfd5e7755eafc53d46c"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/AT4S184_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 591590,
+      "mtime_ns": 1789459788924956809,
+      "sha256": "d337a2af64765153e2aeb793818ad20bd90532738b8805380764953937037dca"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/AT4S404_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 610013,
+      "mtime_ns": 1789459788992356881,
+      "sha256": "f0796f0bbfea5e8005417b987c3b8a828115cf32f20918647f110484369630a6"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/AT4S406_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 604533,
+      "mtime_ns": 1789459788970244317,
+      "sha256": "01c51c5c38e5831fa54b7e621f9b1495ea25b1bf3540e5ea74baa3acb937ebaf"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/AT4S407_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 598773,
+      "mtime_ns": 1789459789038393868,
+      "sha256": "b33f4b79a0cbe607c9daaee08b84cbd01dcfdd9d0a075f72cf2872a81f010105"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/AT4S409_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 605370,
+      "mtime_ns": 1789459788936332125,
+      "sha256": "04d215c3aaa6f73fb1d79b1c1b21249b49fce91c8aa3b247d8dded4587c95c98"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/AT4S415_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 594660,
+      "mtime_ns": 1789459788981627665,
+      "sha256": "c8fdd78c1c412ddbdcb0c4082408d422d7a41e17b9a4ffe8303bcc136622a7b2"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/AT4S431_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 593235,
+      "mtime_ns": 1789459788877932715,
+      "sha256": "cedf084195ec8b76b1d30a4b7c7b58e5b18295e6ef48139e781e927c70de6fae"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/AT4S432_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 618947,
+      "mtime_ns": 1789459788889455474,
+      "sha256": "83ab1407681e6eaa609ecc5b5ca8f7372e3251404fccd17cf05c892648146760"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/AT51000_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 594981,
+      "mtime_ns": 1789459789107505802,
+      "sha256": "b5ec64044dd6e24b518f221a26776f2bf439175e79152cf2fe04820b5095e4cf"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/AT52300_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 589552,
+      "mtime_ns": 1789459789082918811,
+      "sha256": "fd3f5904d9d8f8bf279b000b21bbc133bcbd7ace54033514465a6b9d6fe1cd5d"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/AT60176_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 588633,
+      "mtime_ns": 1789459789141442883,
+      "sha256": "062b2e0e25edd125a7136d8d9a41233271a6d8c00de6032f15c60d46841d78f5"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/AT72519_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 592127,
+      "mtime_ns": 1789459789118490835,
+      "sha256": "efc9547e254338e3afe567cb9c07b2455bdc40abff6ad51d9f8a22e39f5e3912"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/AT72710_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 590356,
+      "mtime_ns": 1789459789130291181,
+      "sha256": "58b27fbccaa17b5942517ac340f4ff0b04fcde44d5991f4ea0ca1ea0e912b332"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/AT72821_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 597186,
+      "mtime_ns": 1789459789094454793,
+      "sha256": "78eb2a84872b049909ff9352518b66322f956ea3a3a31d0e78428c6d9077f5f1"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/AT900KE_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 664942,
+      "mtime_ns": 1789459788814531579,
+      "sha256": "2014bc8adeead881d3c036402a2bdd02700caf8102fa676a20b6a061c1f1e41a"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/AT90A23_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 665221,
+      "mtime_ns": 1789459788849459004,
+      "sha256": "755ee124ae913723ef31f7913ccb0bf1e94b5f90f7170f4e1783385c4f41f24d"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/AT90AKC_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 637406,
+      "mtime_ns": 1789459788826034629,
+      "sha256": "2b8ef8a2a10e66fbb3d47c88f3ba60277ac5e6a28c6e3d9f47977374b6ce6473"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/AT90LOB_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 662321,
+      "mtime_ns": 1789459789016002379,
+      "sha256": "319772fa7cbdb2c4570103cecb98e56f213d708f2f859ddaee3706b175659277"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/AT90TAB_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 645700,
+      "mtime_ns": 1789459789060328963,
+      "sha256": "080604902ef59acdcddfe5445b4c66e878520591e2eb7c298a17601c718a6816"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/AT9BELG_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 645200,
+      "mtime_ns": 1789459788900563283,
+      "sha256": "9404c21cde8b11695b5274fc3288ebe33a23f9fb2d6c7d28c12f940702829f88"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/AT9GAUD_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 638224,
+      "mtime_ns": 1789459789071911533,
+      "sha256": "6f51e2073a1438ccd58bd21de486fa157e83c9e0c35f0adc78570cdadb465809"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/AT9KEND_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 633152,
+      "mtime_ns": 1789459789004171784,
+      "sha256": "02f81f0cb2f34ee084150cf0a74ee138e3e04003256329c65171b6d7ce9125ee"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/AT9SCHA_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 654304,
+      "mtime_ns": 1789459788958604617,
+      "sha256": "4576deadbc58d03836b7a3d780479c30a82e74c02b08e7ee7841140b1409e3cf"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/CZ0ALEG_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 630273,
+      "mtime_ns": 1789457963700013135,
+      "sha256": "508e858d7130b8c28c34ff954e875b2e4d1594ac2afd829bb068f0e933477d16"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/CZ0ALIB_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 645491,
+      "mtime_ns": 1789457963824449308,
+      "sha256": "3e88c10d6508b8b14b8a0cf6dd28eb51e060446213be08dd724885be0dd2e58e"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/CZ0ARIE_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 630273,
+      "mtime_ns": 1789457963894436894,
+      "sha256": "02570b04721932b7ed6ae4d03d827f3449cec2ed64f4c9bf881aebd90fa5b200"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/CZ0BBDN_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 622723,
+      "mtime_ns": 1789457963599285972,
+      "sha256": "a4e875cbcc5edf2f95fdb2b52f86f88b033750237ac32d575894b91a3826391d"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/CZ0BBNY_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 658490,
+      "mtime_ns": 1789457963837032887,
+      "sha256": "9cfbf0a8dac5e009f778c6305a9b8b9d0822863554c25b8a32d1b690efbe5d6b"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/CZ0BHOD_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 645701,
+      "mtime_ns": 1789457963850751244,
+      "sha256": "e3eeb943b5b8ca0644d58eaa4311a3e93ef1c47245e2013dd99cfad348ef53ac"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/CZ0EMTP_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 642853,
+      "mtime_ns": 1789457963752388122,
+      "sha256": "babc4d160879acb19c685119fa7abf839c367a88ba8ed1db0beae4c29360b98d"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/CZ0EPAU_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 633736,
+      "mtime_ns": 1789457963795118857,
+      "sha256": "e927ab61bce5d4c63cb959936f53fcb20781173798282ac25e680db94e2a0841"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/CZ0HHKB_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 624947,
+      "mtime_ns": 1789457963629888924,
+      "sha256": "60c29e725803a49621298db90fb7a0e4d80565bda880a1397c3a1a68c85831bc"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/CZ0JJIZ_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 652793,
+      "mtime_ns": 1789457963661731590,
+      "sha256": "7676a92bc80edc9815fb5227af86b2f8bbad9ba3c39d03306d86596b599e440c"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/CZ0JZNZ_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 654952,
+      "mtime_ns": 1789457963951228833,
+      "sha256": "50608e16b16a226086449ba6ac31afa6e248ecfb83ca896f0e10ba652a51106f"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/CZ0LLIL_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 623949,
+      "mtime_ns": 1789457963809998206,
+      "sha256": "94ab916ba6f04abc2d0af97a1fe6dd33bec2ef75931c307ed8c7651f91c0bb03"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/CZ0MOLJ_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 635845,
+      "mtime_ns": 1789457963615011542,
+      "sha256": "e7913edca43f0f6621be325810df099fe80cc8b36bf669aecc686cc2498775c2"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/CZ0MPRR_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 635899,
+      "mtime_ns": 1789457963570981367,
+      "sha256": "31dc422271f2adcff0c80cce9dd7fd0aa2275187009b9ac46fbe17f880cc484d"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/CZ0SBER_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 624316,
+      "mtime_ns": 1789457963921324828,
+      "sha256": "3bca2e4f8bc471fe1c7174b8dc9103267d4f2058daeb4fc775e8bdb414220573"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/CZ0SMBO_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 627909,
+      "mtime_ns": 1789457963780691565,
+      "sha256": "ae58ebab0265823f8a8b0d2e601d04677516737c65f8f59296615b1cb0149f77"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/CZ0SROR_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 632134,
+      "mtime_ns": 1789457963880203248,
+      "sha256": "9eacf612fca98f28cadcba42a4fbe7258abbb6f089227bf0709f80747b4f591a"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/CZ0TFMI_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 630667,
+      "mtime_ns": 1789457963687079049,
+      "sha256": "2448782839d6572fdc6cfc79edc242ab0565e8604246175b55d906ad086fc239"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/CZ0THAR_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 629889,
+      "mtime_ns": 1789457963586320896,
+      "sha256": "e98fcff0a0e72a96d16c193dc38d66f386ad8072ac32faaa0f956eebea36da73"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/CZ0TKAO_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 619641,
+      "mtime_ns": 1789457963555541311,
+      "sha256": "c49a6bcf7fcd0680c0da807c0c0bf20e2cad52ba1571fc061a703195229fa8f1"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/CZ0TKAR_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 619664,
+      "mtime_ns": 1789457963964551637,
+      "sha256": "370f54ccb721eba5d9147e10068f3709ee7dcc2a609c0cb899fb0c02df67d100"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/CZ0TOPR_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 626214,
+      "mtime_ns": 1789457963739873412,
+      "sha256": "7de77e49ba1c24a40da38a47589cd175d3fa35303ecb46b9cedf63a41815aa3a"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/CZ0TSTD_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 641522,
+      "mtime_ns": 1789457963647169810,
+      "sha256": "158c6e9278a314c67739310b7def88d92a000ce316ba968ffab8113f2cd9ebc7"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/CZ0TTRK_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 625334,
+      "mtime_ns": 1789457963907874919,
+      "sha256": "526b2753d1efaf17c17140e1df783200f33edcb9229dac0c8d247b0416978914"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/CZ0TTRO_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 739066,
+      "mtime_ns": 1789457963714199816,
+      "sha256": "173e74209297976aa8b8737f6c04c6607f5537b5ec92d1f76d201b0c7520acb8"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/CZ0UDCM_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 614668,
+      "mtime_ns": 1789457963766890750,
+      "sha256": "c76ae0c432eafd915953ad8729844c1d2d6cecb38ea78c62034ddf793d890cd4"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/CZ0ULOM_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 633703,
+      "mtime_ns": 1789457963864471352,
+      "sha256": "77b256f63c6d28c65f6eafa14fa56b764d1f305ec0c784e4b979d36d78753a6d"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/CZ0UTPM_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 623440,
+      "mtime_ns": 1789457963673936313,
+      "sha256": "158b90423c8a435e00f3a7a6402f226970db83f7270450b3ecc0484b27a12e3a"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/CZ0UULD_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 620919,
+      "mtime_ns": 1789457963727127203,
+      "sha256": "b2fcc576a3003c2968f9b257dae45cd87e3e15b91469dc3f352d351ae6cab426"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/CZ0ZZLN_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 637678,
+      "mtime_ns": 1789457963936253927,
+      "sha256": "07e0e40baa1b77aaff7fc7cb57d54001f5449e70e356bd8e63b8818db689b98d"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEBB044_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 651933,
+      "mtime_ns": 1789464233651507868,
+      "sha256": "d020f6fbb78ebc341782d294159713b45e146df6db180de626ee68a48f768dfb"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEBB045_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 650826,
+      "mtime_ns": 1789464233559674908,
+      "sha256": "d4c3ba1dd44fec09d634f0e9a0db08b9cebbf497682bba8743ca3a59bf78c281"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEBB049_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 672771,
+      "mtime_ns": 1789464233734008139,
+      "sha256": "9280bbad319eb6373c5000eb989023d3748c5db8a497fca3370b4efa5b5b73c0"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEBB054_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 654752,
+      "mtime_ns": 1789464233964719255,
+      "sha256": "c0c9d35a08feaf14da9e7dfab69cb6d3448aee3fff31a51d2fe5c6d4b9c53059"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEBB068_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 685052,
+      "mtime_ns": 1789464233769996241,
+      "sha256": "79125ba2b620a4c4be997a975dbd90a731cba728771e0c8d1609a14aec3ecba5"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEBB086_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 674920,
+      "mtime_ns": 1789464233975531314,
+      "sha256": "a16cb0756fef0ec32a8204ec0a2e2b14c334ad92f75d432edb564a8cf10b4354"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEBW004_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 616319,
+      "mtime_ns": 1789464233824126323,
+      "sha256": "cad6761e95b15ec1c99a654a9dc0de5a6cb132cdf05e64fc9490a4425d2426b8"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEBW005_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 609348,
+      "mtime_ns": 1789464233301359817,
+      "sha256": "13c5cf84185f99ce10e6d1afb816dce0fd96966e519815f5fe5198a091f974e8"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEBW010_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 620177,
+      "mtime_ns": 1789464233487783184,
+      "sha256": "c2b5fe2dd64a73bdec47bcee531f65ab9e52373aae137521c456d2d7be5834bb"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEBW015_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 615504,
+      "mtime_ns": 1789464233374174614,
+      "sha256": "5cda7c4d4c57e5140d99042609ddc8fbd07de3f2634787f6712a4aa21c1b87c5"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEBW019_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 624253,
+      "mtime_ns": 1789464233137157413,
+      "sha256": "19cae16cab139bccffb514fe08a57c2c93aec4744ee1be79578f21e96956aaee"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEBW023_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 596712,
+      "mtime_ns": 1789464233255286573,
+      "sha256": "5987b0eca8b1d39c67a5ba48a81748d81bf28453afa932791080d1d407b953e9"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEBW024_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 620115,
+      "mtime_ns": 1789464233836360273,
+      "sha256": "2d4885970812e51754e7525497f84dc06cd41804ad54dacaebd54e474d872213"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEBW029_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 628826,
+      "mtime_ns": 1789464233441951051,
+      "sha256": "03f038ea03cd70b6f52dfbff9c31effb98d8928c67223a8673df564ee343d55d"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEBW033_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 607316,
+      "mtime_ns": 1789464233536705989,
+      "sha256": "413668befed29d2c99a1c7ad0fa3a5f7aa789695f1d098d4f9eaaa5acd92060f"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEBW056_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 624796,
+      "mtime_ns": 1789464233663797300,
+      "sha256": "0381785084b3420fa17f03530bdf37c42771bdaf1f525fc62fd8952d8a81df34"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEBW059_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 625389,
+      "mtime_ns": 1789464233464293818,
+      "sha256": "16b9bb5ac5684d6e09b9b0ef65d4c115e33b0a51f874f65e53c2573d68e08ef2"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEBW073_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 619882,
+      "mtime_ns": 1789464233894797036,
+      "sha256": "2a3d024ae97f00b314271e7aa53177f86dd9837e55111e96ef83edd9093284b1"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEBW076_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 619153,
+      "mtime_ns": 1789464233906416594,
+      "sha256": "8b70fc8bbc52f3b9822b9c7ee67d7d6ef310271dfae74d7048da97ad5648ae61"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEBW080_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 607206,
+      "mtime_ns": 1789464233171689131,
+      "sha256": "589c7f2e9497695f0522e58ce5ecbfde2cff6297476aa903cae3795ac2d72c1b"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEBW081_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 608679,
+      "mtime_ns": 1789464233148752060,
+      "sha256": "e5f3370cc69754f47bf7804f7a63f40c49ecbe8c7184b001162d348751cb6b41"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEBW084_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 608049,
+      "mtime_ns": 1789464233594101030,
+      "sha256": "23567c93aaa39185e00064bf17440f451322eb04fdc4a6a92ed2f0556e79c9eb"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEBW098_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 605784,
+      "mtime_ns": 1789464233243647642,
+      "sha256": "2b3f7816af267ab3eb5d76aeb82528873cdf05eb52130e4082c7e7a182ea27cc"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEBW112_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 638965,
+      "mtime_ns": 1789464233722558456,
+      "sha256": "fd52271d30d1b1d430b1b1b359f8faa02fadc5bdbacb3cf84fd82b3bed846631"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEBW122_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 619281,
+      "mtime_ns": 1789464233547984515,
+      "sha256": "d0e2acf3e34f07ef12793014f2f8c63b1c4efc7653444e70df79e7d515c848ea"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEBW136_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 614927,
+      "mtime_ns": 1789464233675141384,
+      "sha256": "50f9fcad74af0c649b70de3d93607e026806e0a2f17706d59c290f83e44d5bf4"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEBW147_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 619296,
+      "mtime_ns": 1789464233800887690,
+      "sha256": "2b8e3dbd8b1499fb5069e7d1e12bc2ba22c95492764b49fbac1269519f9ff0f8"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEBY001_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 630624,
+      "mtime_ns": 1789464233499590465,
+      "sha256": "c53b531ff9efd481d8d8b6d820cea0c1512f758530a4300cd552806e0fcd9001"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEBY002_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 643306,
+      "mtime_ns": 1789464233063987536,
+      "sha256": "b19d4e3eac6ff8c90d75fd00fe9d669802a09114b426a8eccaf4dbbba449630a"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEBY007_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 628848,
+      "mtime_ns": 1789464233812907118,
+      "sha256": "6828f56903bd8b38277dba8c669738ad31045c2da20abbda27c83e11e02cc54e"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEBY037_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 617600,
+      "mtime_ns": 1789464233267007517,
+      "sha256": "86f53eb421904c1f70a0e511edd8603f0572a285e886a446c21fe2efe237d60c"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEBY052_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 622816,
+      "mtime_ns": 1789464233640273279,
+      "sha256": "ff38fd85ddf5b89a6ad79eaceac7df9935617c384fa50cfb34aa57210ed00efb"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEBY053_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 626731,
+      "mtime_ns": 1789464233453383117,
+      "sha256": "f877e7d916a33df17e2a3a9d4f1f2515b97d6acd4762166fec2113b73bfc9c11"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEBY058_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 624081,
+      "mtime_ns": 1789464233039964123,
+      "sha256": "b00467c9556a62f7cbe565c0b2769a8bb9aef7d92cfc90ab9545526b7c33fc47"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEBY067_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 625381,
+      "mtime_ns": 1789464233940841565,
+      "sha256": "2771e8c9be410cdd056f98a3ef37a91a1dfa78b4c5a168d26924ae8f5861452b"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEBY075_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 623806,
+      "mtime_ns": 1789464233278744885,
+      "sha256": "476f74cb5b590590dd900b457fd817276cbc454caf278de9c594df96feeb4522"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEBY077_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 628247,
+      "mtime_ns": 1789464233160332216,
+      "sha256": "777a103a6070f6933d4f5c6e3cdd173fcb1640048d0a5c85e207ee98134ebd11"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEHE001_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 610152,
+      "mtime_ns": 1789464233407593433,
+      "sha256": "6dc9803454d962733420f4e1cad78628c2f079a1f4c2f4ddf485122804b0064e"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEHE005_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 608460,
+      "mtime_ns": 1789464232957467390,
+      "sha256": "3bd136b12ba80d4e9c8e8fd850ade5e6a85dd4a72c214db3fd7e4de452a5d95f"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEHE008_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 607615,
+      "mtime_ns": 1789464233583380355,
+      "sha256": "c979f23a23dcc3cbec482bd48a8795a6396ca6bb92bc12309bbf28fa02f62408"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEHE011_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 617506,
+      "mtime_ns": 1789464233314160740,
+      "sha256": "2be524343f80aa7a8669288487d969dc788af494cace93074d3624d1c7df300b"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEHE013_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 612102,
+      "mtime_ns": 1789464232946234033,
+      "sha256": "363bafe3dc530bc383db52d0b2878df56d29b4ba82c7e8d85f81295db0dee019"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEHE018_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 621471,
+      "mtime_ns": 1789464233929041816,
+      "sha256": "9dbbc678df875e0e55eeab0cd86467e805ab77991d305bd55499e365c4c511d0"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEHE020_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 611389,
+      "mtime_ns": 1789464233883074704,
+      "sha256": "3a9d321b4296154716e85347a6c4cb4e5dc916d614e844b9197b4d1d631b9616"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEHE028_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 634210,
+      "mtime_ns": 1789464233953483145,
+      "sha256": "7bd76c511f3d1e350a86bc5b5e45a2378e195889a3dff71335f042230e7b5360"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEHE030_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 626593,
+      "mtime_ns": 1789464233419380884,
+      "sha256": "c21ce02770f303485f9c35fa4b05e51a06c8d5d3ab24eb8d1f4c41c714420d9e"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEHE032_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 637235,
+      "mtime_ns": 1789464233014772006,
+      "sha256": "7d171a0c672a57bb1e29508fd99b1423dbf8b38e679880fd8ec69e8bfc1218e2"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEHE037_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 597111,
+      "mtime_ns": 1789464233290268897,
+      "sha256": "de0b3dc5bd4f33f162ef2d210be6c4a29daa26e526612c127a4d1c4f1eec0bb1"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEHE040_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 621536,
+      "mtime_ns": 1789464233385275079,
+      "sha256": "e6d73eacd8589687f516e8efd6ac84a8778a95b6ade8c31a7af3916b323dde6e"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEHE041_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 606466,
+      "mtime_ns": 1789464233396457130,
+      "sha256": "864d15a99206e19aae6ec158a6f260343026c75fbba8c14a7739f1fb82558c53"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEHE049_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 622360,
+      "mtime_ns": 1789464232922589010,
+      "sha256": "3b5c05fda521ffa78bf39ab84405387b8db71a0dc85053cad9d19534fbc97e12"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEHE050_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 681918,
+      "mtime_ns": 1789464233571475100,
+      "sha256": "354472207da009ee9fec55fe61c1c3ab1cd0a4b1b85140cbe43fd268246a3541"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEHE059_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 625568,
+      "mtime_ns": 1789464233475077121,
+      "sha256": "ad70f6b4956659a1aa61325331a42eac79a1f9c10400e5cd48f211cc6034f494"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEHE061_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 614704,
+      "mtime_ns": 1789464233349867217,
+      "sha256": "b3703895d413ce014b3dd0dc1d83b643811997b2f1e67d106edf838ba91de352"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEHE062_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 626641,
+      "mtime_ns": 1789464233361543185,
+      "sha256": "882ddacb890999ac9bca0230ee1ce6d333be366c2af79cf0355914e6556e7fab"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEHE063_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 623538,
+      "mtime_ns": 1789464232992034152,
+      "sha256": "626bff3884422ec636aa080d2ed3a41e332acf59e629e2c51426bba80dc2b6c3"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEHE112_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 599351,
+      "mtime_ns": 1789464233088213730,
+      "sha256": "42de7d36393fe5565e47ebab9a2e9796c9df311c7d9a0a1dce712337d726d164"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEHE116_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 617177,
+      "mtime_ns": 1789464233219558266,
+      "sha256": "ec73f80026548e5e92cdd9dafb8e9b60bdd3ad44610cb0a643e691d36d5bae08"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEHE131_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 610537,
+      "mtime_ns": 1789464233745641612,
+      "sha256": "0cad275067f8803523f866b7cab3865e2bb187df67b997a757681cf51662a2b2"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEHE134_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 638409,
+      "mtime_ns": 1789464233757863502,
+      "sha256": "edb1257100109b36f545952f2f1338a90b6fd8d45ec3359374f2749873171541"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEHE135_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 607264,
+      "mtime_ns": 1789464233709851821,
+      "sha256": "6aea3c79b74ffea188071c9b66c47a3b26501f1d1a3a07c432b5a72bd686537f"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEMV004_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 704411,
+      "mtime_ns": 1789464233326551326,
+      "sha256": "616a16a0429d762fd1d5a56375500d95f957f88d40fb0a1fb7538a1d051dc552"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEMV007_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 730095,
+      "mtime_ns": 1789464233076555425,
+      "sha256": "0ebf9c722fc992c596439ceddf7de05f972ddf863e8db98aa5e5824e58197384"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEMV012_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 673071,
+      "mtime_ns": 1789464233338237910,
+      "sha256": "f8bfe42d4c48e307abae7c8f75e61c6cdb8628931e6cb6d2645e91defb10bd2d"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEMV017_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 665702,
+      "mtime_ns": 1789464233430957717,
+      "sha256": "24b247d10c33d5b240fca810fa8aa1ae34e3944116d8b9c57ea4249b8e6bf3c2"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEMV019_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 706049,
+      "mtime_ns": 1789464233511745402,
+      "sha256": "a3053e702b9ac026fba53d3775c57fa1332e6dc34903c6ff649b7b81d609bf38"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEMV020_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 692745,
+      "mtime_ns": 1789464233183890150,
+      "sha256": "54ebb4393b894d93c138f4b99436a63efcafefb005f6960870c1b30d58b9eea0"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEMV021_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 712556,
+      "mtime_ns": 1789464233687235403,
+      "sha256": "3bafdc634c553ca464322021cc8d9adee21d1a518cfff6a8f8153c245e11c1d8"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEMV022_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 699656,
+      "mtime_ns": 1789464233101267941,
+      "sha256": "d549dd49932b1a8926ae15d35a2380ed28dcbfd62d919f781c5cc990a9462c07"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEMV024_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 688118,
+      "mtime_ns": 1789464233605975842,
+      "sha256": "1bb08a80925f7d4ddd26b9498b2b1ed8889f2763333e73d930a9fe963bce473f"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEMV025_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 711267,
+      "mtime_ns": 1789464233524997827,
+      "sha256": "15e24780bc2c6bee82403e2ec37ef44a420032f792ee20124e80509bad06bbdf"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEMV026_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 730633,
+      "mtime_ns": 1789464233231948224,
+      "sha256": "71987c57744d851a128176cabba66240d7f04a70b9d4ebd9d53fce4747f5621c"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEMV028_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 700434,
+      "mtime_ns": 1789464233028378991,
+      "sha256": "bd2da73e3aa8936e366ad8acecf5c3807729f1add949807f839d0c8bba09b386"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEMV058_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 675932,
+      "mtime_ns": 1789464233207694578,
+      "sha256": "6cd89f5b09cdf925c7802b1d173df6ab9f8c9094df7277838044f2c81edd31ac"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEMV060_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 680410,
+      "mtime_ns": 1789464232980389243,
+      "sha256": "88fc383ef3fc69758abc44d4ca5778dea85b54728b63f976793dc3b709de0c63"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DENI143_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 668227,
+      "mtime_ns": 1789464233699013926,
+      "sha256": "9c4132e767e4aa3a95a9245e5e951daee96da49b1fe999f524015498bc3fa5a6"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DERP009_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 598043,
+      "mtime_ns": 1789464233112974645,
+      "sha256": "1b516f6e33f11aa0c83d18b92e37a0b006dfd7fe3b11ffa3acd384e584d152a2"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DERP041_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 610832,
+      "mtime_ns": 1789464233195452977,
+      "sha256": "8f2ef596c66ab68de78233816d6e87160a8df4f0dfd67da4ec74311ed4be6299"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DESL003_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 725978,
+      "mtime_ns": 1789464233987398382,
+      "sha256": "85c29fcbf88e4207288c0a4aea123d28c0386bcbe1d95b469dbc098644f78730"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DESL012_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 615111,
+      "mtime_ns": 1789464233847929136,
+      "sha256": "130872eee386843a3b408b5b7fb0380f3cf8fd76fc5ae745d0b3814d2fc84622"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DESN091_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 628109,
+      "mtime_ns": 1789464233917939691,
+      "sha256": "489dd5d110fabd01f266b65c8c437df88058ebc18e9165c4d26fa1fd84638010"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DEST029_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 659874,
+      "mtime_ns": 1789464233858884112,
+      "sha256": "b85cce36704a205c7b166d6bd915cfaf9642a714862d04acd599caf25c40e7c7"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DETH009_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 620475,
+      "mtime_ns": 1789464232842190287,
+      "sha256": "6a54b7a316673cba220a673b70a8850cfa29f26f1c21636914f766b3d6f9102c"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DETH011_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 637573,
+      "mtime_ns": 1789464232815874939,
+      "sha256": "170f92850865e1357999d7852cca6c01a163eb944274410013d1f71213f6462e"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DETH013_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 634240,
+      "mtime_ns": 1789464233052793051,
+      "sha256": "3e00dcc41813bc5797b9cc649dc3d5658011ec6dc59008eb27924e0698636bec"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DETH018_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 631916,
+      "mtime_ns": 1789464232853862023,
+      "sha256": "d1d9460f1693b88a5f8a96fba600ffd572e31b37155354a5094fce2e0db3add7"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DETH020_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 627828,
+      "mtime_ns": 1789464232968675201,
+      "sha256": "a8fa3ac82dd29401eed42bfb77bcef7fee007e3429bf3099700500163cdba94f"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DETH026_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 635100,
+      "mtime_ns": 1789464232876264331,
+      "sha256": "a83517bb4978b03315bbe7da3a49f724cb10c67f9185820e418bf1e3cdeaf33f"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DETH027_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 657530,
+      "mtime_ns": 1789464233125252020,
+      "sha256": "42a58c03ea5b7738f763b33b494df731ece003f67682053333277b39849abd44"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DETH036_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 628262,
+      "mtime_ns": 1789464233617208210,
+      "sha256": "d349f9e91c0974db7428ac5dff42e0d2539979e0b44e6339a9937c6105de1764"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DETH041_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 626605,
+      "mtime_ns": 1789464232934036594,
+      "sha256": "b54dea98034a32fe1f804f17c98201ee64c174101f8901815cf44b884c3be7f6"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DETH043_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 623375,
+      "mtime_ns": 1789464233003849132,
+      "sha256": "f9c1deac27dd54609da89bcb0ad6b61ef151474d9e193204e4e0c599158a1b40"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DETH061_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 623245,
+      "mtime_ns": 1789464233871499418,
+      "sha256": "c08c14025d7de2f46014b2a8192c2aa5feaa03a1817036c463d915a93261f188"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DETH072_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 627112,
+      "mtime_ns": 1789464232864984713,
+      "sha256": "191d48adf254a7508942512bf36928c574988264c780f5f911334ccc8b4ab3fe"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DETH081_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 623378,
+      "mtime_ns": 1789464233629124849,
+      "sha256": "fc58a105281a4cd5e9af3a4c38466bb65265f2d66014e282a2d14be000655c7b"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DETH083_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 631064,
+      "mtime_ns": 1789464232829498861,
+      "sha256": "24db3a816072843b140457131214dac65736dfc3a64f38873ea61e338284a49c"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DETH091_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 638433,
+      "mtime_ns": 1789464232911926606,
+      "sha256": "1ba7dcb7f7d356b556b7b8b840d052628f16f66b2a0315bc40e67caa714d2e74"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DETH093_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 631064,
+      "mtime_ns": 1789464232900156069,
+      "sha256": "24db3a816072843b140457131214dac65736dfc3a64f38873ea61e338284a49c"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DETH095_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 620667,
+      "mtime_ns": 1789464232802296411,
+      "sha256": "0f46626a8c84a0e67febb8cd6503bdcb6ff5efda96c1c1f26041b4a0c38b0f6b"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/DETH117_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 636151,
+      "mtime_ns": 1789464232887551999,
+      "sha256": "df360a5b82e59950a61812a567c82edca603543fae3b10dec3080412f7be20b5"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/HR0005A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 633689,
+      "mtime_ns": 1789460202524735519,
+      "sha256": "b5f44e60aa1431c560e3be7a4f24bace6eaa523863c29e2f091ef3f87a7203e5"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/HR0011A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 711761,
+      "mtime_ns": 1789460202476440283,
+      "sha256": "7824f9ad6d9320b90babf58378ed6f7ef3430181b301b0c3a423e82d8aa5f147"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/HR0012A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 621469,
+      "mtime_ns": 1789460202440649128,
+      "sha256": "8c20849ef7332d2dd251d19dd0cb6d120c467392338df708706bb6f7e473ba11"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/HR0013A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 626936,
+      "mtime_ns": 1789460202451890942,
+      "sha256": "17a655459df859bd4ebc1f796dd3f720ba313072473ebd7c5b3175597f330f3b"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/HR0015A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 653492,
+      "mtime_ns": 1789460202489177145,
+      "sha256": "a00354e795e4bd3eb3bdf7e740b1dc4a0c82c97cbba813cc1d6e2e432693a537"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/HR0017A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 671579,
+      "mtime_ns": 1789460202463719046,
+      "sha256": "a6a7bfc63de268c583df52b50f73e1876b42cdd1d38dd4fe9be659c8d4b082ea"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/HR0035A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 617779,
+      "mtime_ns": 1789460202425800412,
+      "sha256": "7f1bc1cf864cc2471ff9cec770dfd41dfc58e675a172439c0e4c0556fce8aa15"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/HR0037A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 641621,
+      "mtime_ns": 1789460202501006832,
+      "sha256": "67bbc601992d03aff2852ff984403f031bd75d1f7451feac7df6f79e8db419a7"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/HR0043A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 647471,
+      "mtime_ns": 1789460202512585424,
+      "sha256": "5cc5f32eca31aaed05df2d59e09618982ea4af5c17286a9cd90dea1ff1b75153"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/HR0045A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 635760,
+      "mtime_ns": 1789460202537081182,
+      "sha256": "e7f8c21fc2b9bbc1aa46fe490b93eed12c7d4e103aece227d27a435ff0b4a62e"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0008A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 744879,
+      "mtime_ns": 1789456763017395162,
+      "sha256": "1e249f8402529d958d6300c94941d6c8bfa9c443aa798028f21c42d71adc82aa"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0012A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 725013,
+      "mtime_ns": 1789456763329441695,
+      "sha256": "9f428320f0709032249a2eccdc3b84252154b054d57aa03dfe393599d1e06f5a"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0039A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 738406,
+      "mtime_ns": 1789456762747095210,
+      "sha256": "d3b719e84ee03d0fb03b4ea3c1b66125f9b5c707d25723d629dc5814919c19ab"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0047A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 680574,
+      "mtime_ns": 1789456762880978496,
+      "sha256": "e99d86c3b023af002c9c5f24359d470a152e142dfe0fb65f212a4865148f6f6a"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0048A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 663338,
+      "mtime_ns": 1789456762730039231,
+      "sha256": "d220c2e90a7f6ad76dad430f45274a74b8b644cb56d707d0233f496ad14c0ce5"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0052A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 659786,
+      "mtime_ns": 1789456762841058135,
+      "sha256": "d46d00fb5c6ba20cb69c230a5ea1d2326bfe6afd8b2a5e723efd0af50ced1d70"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0064A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 656269,
+      "mtime_ns": 1789456763141630392,
+      "sha256": "301e0d16d55f6683503d2437bda3ecf3fe0ab0ba09c28e722d1b9cb1d6cd814a"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0072A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 640148,
+      "mtime_ns": 1789456763043788307,
+      "sha256": "f99f2703f013e4d21e1ef2aac902a3fe24dd3ac0042c14dcdb8a719c6e48c2ce"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0091A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 778498,
+      "mtime_ns": 1789456762895643021,
+      "sha256": "b73b9f48687d662c16907b558a16884d28b95499576284b9c63a2c87fb8a2266"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0096A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 774987,
+      "mtime_ns": 1789456763117067167,
+      "sha256": "472f0bb76b7475b5ba6cb098d08d7d21a18fe7d153df5ce35a3c7d81211c1af4"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0129A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 755711,
+      "mtime_ns": 1789456763030731175,
+      "sha256": "6dc56f0dc2c53582599ab6bebc1721bdbb9a71f5259c8c89c2b7b4ee5fae36b2"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0136A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 771505,
+      "mtime_ns": 1789456763129765778,
+      "sha256": "8a12e0ed9f694f271fc20459b58a1ddc81f8213a97f593ab31b3885617334039"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0150A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 748772,
+      "mtime_ns": 1789456763182804614,
+      "sha256": "ea1c7f5ed543784dea089b6c55d322f9c6cdbe7d088dcadac3562d75d178d2d4"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0175A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 759550,
+      "mtime_ns": 1789456762983260924,
+      "sha256": "f87202be0b0721340f658a2da2f05a4778132dc43fa05147147c1a1ebd7225b6"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0197A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 645043,
+      "mtime_ns": 1789456762827481758,
+      "sha256": "f4070b73a4db4a529fb3c2cd000e272b40b59091f6b45b9308dbcaa0bd083a6f"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0205A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 653290,
+      "mtime_ns": 1789456763224993703,
+      "sha256": "a549dffc056f1178a6d5b857f976f352b5b701a7523835a67b4f82b79938e98f"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0213A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 655957,
+      "mtime_ns": 1789456763272838627,
+      "sha256": "cf7f6aad00ac8696904bee5f290e2c9f56b26ba6e46c2815f96e015d4fa3441b"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0218A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 635800,
+      "mtime_ns": 1789456763087135434,
+      "sha256": "067328688a142f4b8797bf5429402e22145adb4af02aaa6730f0104077b62fb2"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0245A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 658869,
+      "mtime_ns": 1789456763303143239,
+      "sha256": "1ae1b9fb9d19ba72fb8fe81007dda7a12e9649a553b30e30ed407954f36cb6c1"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0249A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 648842,
+      "mtime_ns": 1789456763316566727,
+      "sha256": "9eb4b0a7fd8b487b283090d96fd530625489c9323c793ab10128bfcdcdaaba1b"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0276A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 752047,
+      "mtime_ns": 1789456762777798859,
+      "sha256": "30689d693a510e84ada4d6874998836956e45720cfb7f469cef14b5d2d6240d4"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0295A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 670380,
+      "mtime_ns": 1789456763287806767,
+      "sha256": "02752bcf285a853684bd6358c5da8ebe10235a29038dd8d3b5d525fc69d97bc2"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0308A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 767780,
+      "mtime_ns": 1789456763198957520,
+      "sha256": "5a27c8e808da6c453b793c8619f4387cf347d9b1a6f7d5aaf2ad2f8d842bf96f"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0503A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 674294,
+      "mtime_ns": 1789456763212361113,
+      "sha256": "942e84ca8cdfa6cb1d3963dedc6545dd0c228acc7eda9bb77e9416839b1bc276"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0504A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 644709,
+      "mtime_ns": 1789456763101506647,
+      "sha256": "a9a4913d3ddb46769efc9bc902dd0ee3fb2800c403d10c00f19cd3dad7be4d27"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0507A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 768243,
+      "mtime_ns": 1789456763238669226,
+      "sha256": "0a15994d7e1b93b9dccdbb5e52db41402f2c7fb4b64eea8671de00739878dd68"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0558A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 665775,
+      "mtime_ns": 1789456762926325143,
+      "sha256": "562dfe8dd669db5106fb8119ff40d25129b4c42cd0bb5b96f61818cbdc1b208c"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0565A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 768322,
+      "mtime_ns": 1789456763413714498,
+      "sha256": "608c6c3cf7a0b468a070dcf75ea9597655644e2d4cf9079be5b620d9ef246a6a"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0585A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 634053,
+      "mtime_ns": 1789456762855201514,
+      "sha256": "3978edc95bed7779cca0276ec0a9b9221a81c8aa16969e6a4d49ec789a600739"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0591A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 666360,
+      "mtime_ns": 1789456763072425767,
+      "sha256": "0017885662b972a52cefe4f713297a5cad4cc171ac8bcd2420c3b27d5cc42996"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0621A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 761409,
+      "mtime_ns": 1789456763154399807,
+      "sha256": "a7f7486af4143a5f0215916d2d60bb2e259957466146e95f5714b3c74aee062b"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0647A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 756919,
+      "mtime_ns": 1789456762811785242,
+      "sha256": "919381f45701308f4794e8d3fbb8ba35a712ef58bae552c76cc1b4c4aeac575a"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0677A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 750272,
+      "mtime_ns": 1789456763168897398,
+      "sha256": "ff21d1f2f583a5d226f4ee17b026ed0e590a2e658f793f16839f8a8ccb722fc3"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0678A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 754229,
+      "mtime_ns": 1789456762969300315,
+      "sha256": "853d726d87d42968ff14247c84ba85361234051916e085c5fb28f3bb601c4b56"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0681A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 772097,
+      "mtime_ns": 1789456762798133174,
+      "sha256": "a8d37494a88b31873305f50ec17104e22592107a7066c36ec0178af5099979ba"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0702A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 718502,
+      "mtime_ns": 1789456763399872608,
+      "sha256": "d90c661d75417ee144e61d97fb0482542fde0a65c3418e7d5c2bcf6dce447949"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0704A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 759033,
+      "mtime_ns": 1789456763371306198,
+      "sha256": "32514ede71d46cacbe3c278860d61c07bbee47310bda66684e2f395f0feef0d6"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0705A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 750646,
+      "mtime_ns": 1789456762913930645,
+      "sha256": "cce423c611f1dd08263d42dae8dfa6fc30d090141a555625efb048f18189cad5"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0706A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 778930,
+      "mtime_ns": 1789456762939152775,
+      "sha256": "1de44a3aaa39142d0fc6dc48b8fbc499c66d67e531ea6e2ae7fb8007db1d47a3"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0717A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 755430,
+      "mtime_ns": 1789456762955491286,
+      "sha256": "5568379cf338e1f3a68da66b1cfee8032bcacb1799cac14a4e59694f5cd08f63"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0736A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 761180,
+      "mtime_ns": 1789456763002202309,
+      "sha256": "ea638946f0f9613ef3031754cc90eb8dc495d185e1fc92266a9bef93468f00e9"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0742A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 751294,
+      "mtime_ns": 1789456763060638974,
+      "sha256": "6e7a946f58da3ebc7681124363ef9d16587bbf285036e53321d422ac668e21e0"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0773A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 637652,
+      "mtime_ns": 1789456763251817607,
+      "sha256": "0818ff72e59629dd3a486aace182aff16643b8be85d5ec7fffb7b81cabfa83ba"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0775A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 659768,
+      "mtime_ns": 1789456763453408268,
+      "sha256": "bd25f87877c353d459262b67c3d6ab5a991b061c1ffb637484725634c49c3d72"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0788A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 678805,
+      "mtime_ns": 1789456763439223169,
+      "sha256": "b46fdd5fb5ec173137dc82d4730cc28665e1dd07ca9cc246ec7ce443764c8322"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0790A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 663877,
+      "mtime_ns": 1789456762867782523,
+      "sha256": "0fea74749ef04696ae2d57dcc6779e296bf2a7f2dfe217fb2de178377cbfa3e7"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0800A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 666805,
+      "mtime_ns": 1789456763385364128,
+      "sha256": "e58737893290e79c011411681636a8c8f72ba20e53ba2fb2e9787a37a9024614"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0821A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 763647,
+      "mtime_ns": 1789456763357229161,
+      "sha256": "72ed153de1f4b77870524864c8f197be611e22bedb135a13e92c2db447d608d1"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0825A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 761050,
+      "mtime_ns": 1789456763343212427,
+      "sha256": "b41a27732037ae6586be98d3bb4fa03935bdca09250ea66d602d524c7a69c12a"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/PL0841A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 757462,
+      "mtime_ns": 1789456763427128422,
+      "sha256": "57473c32f40c7acccd7dea2b9a42d21cf85eb59ef85e2802685adfec4757dcf5"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/RO0065A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 598153,
+      "mtime_ns": 1789456765936175205,
+      "sha256": "2a009f91092d77b29d68560ecf2e7cc64b8c5abe018b448bf324e465ec5f7f23"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/RO0074A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 609627,
+      "mtime_ns": 1789456765961897746,
+      "sha256": "257420ec82c7a7861d7a0940b8b69c3bafe2f3a83400cba845d96ce2d647dc79"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/RO0075A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 604680,
+      "mtime_ns": 1789456765778741392,
+      "sha256": "eb087b7b04f6bfb3a10333430a620224cf18d32fcc80361b0568f509ae78520b"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/RO0077A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 607242,
+      "mtime_ns": 1789456765845774037,
+      "sha256": "2026d1c9f19593b1143f1b07d3cec8a446cfcc830c650ecc370e6a2bfe435610"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/RO0079A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 605386,
+      "mtime_ns": 1789456765738615702,
+      "sha256": "ad5344d9af76826dcbb2cd1d0408ff5b9be21c5a4e9157b2e221c8912d757879"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/RO0083A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 622534,
+      "mtime_ns": 1789456765909316474,
+      "sha256": "ee6ac8f2e0d6412897a22f2f67c95f59261eff28d4349626de82e989722c82e2"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/RO0084A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 628149,
+      "mtime_ns": 1789456765923009358,
+      "sha256": "e715a38b8f534e9d9440a2fd64042bea356d6c29ef09555eff2e25c967a9b929"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/RO0086A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 639318,
+      "mtime_ns": 1789456765791988549,
+      "sha256": "8cace87c1a55884270255db46e67c0ae8daece0450d9a614506c9880b47d2c32"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/RO0087A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 647138,
+      "mtime_ns": 1789456765661479169,
+      "sha256": "05dffc66a6f8a6f834775725024a839009c5c4779c44591830395d6936e78256"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/RO0223A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 605337,
+      "mtime_ns": 1789456765973678386,
+      "sha256": "6a37a067e34b34d3c04b03c423620a194c8c7af7f657442417cce4dad041155f"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/RO0229A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 608315,
+      "mtime_ns": 1789456765620481050,
+      "sha256": "b6c6cc02fb2e346d05a6180826e5e3cea9d8effc977afae9002d68e16c8b1f9f"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/RO0231A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 618650,
+      "mtime_ns": 1789456765767190505,
+      "sha256": "1a644623e8fd1666c614fbefa7006ce0b13cc59313cc58baba7643fc46b6bee8"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/RO0233A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 598125,
+      "mtime_ns": 1789456765699985402,
+      "sha256": "4aecfb5e3c430eb0261120ea7e71b7beb24c201be3e8efab3af007a6dcf7419f"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/RO0234A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 601935,
+      "mtime_ns": 1789456765567357394,
+      "sha256": "263ad10ac2bcb2447574b269719004892032f4ba3e454a9d8fce89bd6a41697a"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/RO0235A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 598153,
+      "mtime_ns": 1789456765724770251,
+      "sha256": "2afb06f93727c4e9dd2809552a5b19c3f910fb7947175eff2e1b65e20093b36a"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/RO0236A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 601930,
+      "mtime_ns": 1789456765818735019,
+      "sha256": "3b88463622934a900103f71008e51501070d48f661eea812991a0d2a377bd38f"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/RO0237A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 601930,
+      "mtime_ns": 1789456765871728186,
+      "sha256": "3bbc27471f1260ee6750ba4872a123d7ac01d88ced8a6c1abbe93be464a7104c"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/RO0238A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 601930,
+      "mtime_ns": 1789456765883236967,
+      "sha256": "3bbc27471f1260ee6750ba4872a123d7ac01d88ced8a6c1abbe93be464a7104c"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/RO0239A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 598141,
+      "mtime_ns": 1789456765832234780,
+      "sha256": "22929fcd806d9fb8419c21a173a1547f34bea13468bfa543a6c852b431a6c852"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/RO0240A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 598141,
+      "mtime_ns": 1789456765949526701,
+      "sha256": "6f4010b8cf7190702a5281a0487656b6705d95827ce045c43563d5c6b6954862"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/RO0241A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 610732,
+      "mtime_ns": 1789456765806447854,
+      "sha256": "43f53c3840e523b5f6de9d0fa0a97e211bdfaeec4aeecaefb8db86b9b126124f"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/RO0242A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 610732,
+      "mtime_ns": 1789456765599592331,
+      "sha256": "43f53c3840e523b5f6de9d0fa0a97e211bdfaeec4aeecaefb8db86b9b126124f"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/RO0243A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 601930,
+      "mtime_ns": 1789456765858304811,
+      "sha256": "3bbc27471f1260ee6750ba4872a123d7ac01d88ced8a6c1abbe93be464a7104c"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/RO0245A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 601937,
+      "mtime_ns": 1789456765649555443,
+      "sha256": "52cc243fc3e5826a55f504a5c59c9cc419bd127ebff83c1e0b91fe6ca19ac99f"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/RO0246A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 619733,
+      "mtime_ns": 1789456765896552630,
+      "sha256": "b219d1feb64a8ef1068a1899e7f7a5371cdaf3b7b9e3f70d754dc40907b0c3b3"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/RO0247A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 619082,
+      "mtime_ns": 1789456765637548937,
+      "sha256": "5c640d975f37409444cf5cc947db94da9d22fed2a2b78ef0c51c61d89617a81b"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/RO0248A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 617037,
+      "mtime_ns": 1789456765685257817,
+      "sha256": "d19ad666f42e9668949bcfe893ad1fb28d10d005df9fc506c5fb8cb23f083a06"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/RO0249A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 627066,
+      "mtime_ns": 1789456765712054661,
+      "sha256": "32963c5432f424f2e8485906bbf6bf09f63c41c50328a47e0d8f56d896bbfa74"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/RO0250A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 628702,
+      "mtime_ns": 1789456765751948571,
+      "sha256": "8141ae784ca86fc870a3aefda9a9e8f70901d2c1185df0726635788f461fd354"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/RO0251A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 622217,
+      "mtime_ns": 1789456765672494915,
+      "sha256": "ce5808248ae24622ac1780d1412f4c756518a7da7c85c45757faf207a85a8ba8"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SI0001A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 594949,
+      "mtime_ns": 1789456767569969492,
+      "sha256": "b2006d02239e87fda4f3a6fc3264ac7e2a46d9158ebf9caed5c8388de86b96d9"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SI0002A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 604569,
+      "mtime_ns": 1789456767619411305,
+      "sha256": "77ce24857392de8f8062c1d73461b14801a083deea4fae708494fabf825d3bf4"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SI0003A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 591789,
+      "mtime_ns": 1789456767555186921,
+      "sha256": "cc9e0b7f90386eb6f77ce4d300fb395b2c866a3b0d93552d42347384e6a55c19"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SI0008R_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 594909,
+      "mtime_ns": 1789456767606646946,
+      "sha256": "b599db4c2418ad362c7a144cecc533bb5003a8153ad8c0021a44ac28c9ee3cdb"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SI0033A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 625454,
+      "mtime_ns": 1789456767530076173,
+      "sha256": "899603d5775f27998feae4699ace89ffd082802d53b36d3452b22f60686e0dde"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SI0034A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 596858,
+      "mtime_ns": 1789456767581337521,
+      "sha256": "f8a0c436cef78468a5a9dc241d4106724bbf52791aebf3080bd4dbec14459c85"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SI0036A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 596316,
+      "mtime_ns": 1789456767415585115,
+      "sha256": "510ca0228544b18afce3d7e8399c6750a5d6426cfc57a12690e510c0d94c2094"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SI0037A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 594895,
+      "mtime_ns": 1789456767464010189,
+      "sha256": "80601eff1fe5fbbb8642c3f6e710bb6581ebe4af174ef2cced9abbc4b52e8120"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SI0038A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 624647,
+      "mtime_ns": 1789456767517317168,
+      "sha256": "064f308ba5e11b6f4e864a2f57b42ed5a9508738a907efa9d9a99916f4259c7d"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SI0059A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 600337,
+      "mtime_ns": 1789456767593728374,
+      "sha256": "b445369b03fb25ba9cec251e47ab0fa81217aec346f48c5f8ddab9fa92da43b7"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SI0061A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 592785,
+      "mtime_ns": 1789456767504127583,
+      "sha256": "26266eff1f6f9c29c3b6205f630204d82c6932ec44a5c1f66418d74e20334750"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SI0071A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 625879,
+      "mtime_ns": 1789456767542624352,
+      "sha256": "2a602d53d09227f7ae528b57d621d536dca0cb03708ca531df905f311d629e57"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SI0072A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 593848,
+      "mtime_ns": 1789456767402651666,
+      "sha256": "344fde3e858a91b0056db70925eb87b5ac2f554603ec7ee1fb51b8f03b7f5f97"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SI0073A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 593308,
+      "mtime_ns": 1789456767475554175,
+      "sha256": "5400b33d62d7623cd65d2f91f2bd290511adb95425414a821cf9fe2b5d24f53d"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SI0074A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 597454,
+      "mtime_ns": 1789456767452228628,
+      "sha256": "be2fc8128feaa6b26aec963e32cebff13fe76e1b5079020bf1a2c7f4cd0c1792"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SI0075A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 592904,
+      "mtime_ns": 1789456767492565034,
+      "sha256": "cf36080fe30bdb97f6e5e30a3275e98084a968767d23f75a1bfedc90ad339f98"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SI0076A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 594718,
+      "mtime_ns": 1789456767371670167,
+      "sha256": "e4dece396ae357d723c75037435de997c279287850cb7fa0e260a3a4ecc37c6d"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SI0077A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 623665,
+      "mtime_ns": 1789456767389204150,
+      "sha256": "cfa01ea18d18b4b1dc936ee96594ab52638631e3d3a2731ed1ce5af138d41797"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SK0008A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 710846,
+      "mtime_ns": 1789457247944348343,
+      "sha256": "6d5c16eee6be2da8ae272176e7084e8a428a6938af9b7152ef3745b107a01e80"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SK0013A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 709607,
+      "mtime_ns": 1789457247957267355,
+      "sha256": "35f02d4263aa4b4e2d419b47ddde29b487248d81c2840482a0e9b27c2ad22df4"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SK0018A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 711788,
+      "mtime_ns": 1789457247791866004,
+      "sha256": "51eefe837e9335a29723e7ae73903239ccd3d149ccbaa627c98dc361fbecdd80"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SK0020A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 714628,
+      "mtime_ns": 1789457247887340614,
+      "sha256": "7d2b389d4f3f8f036a65f05e558d2e6cafc1d32f0069c1d4e5847cf070534318"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SK0021A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 649270,
+      "mtime_ns": 1789457248173410990,
+      "sha256": "2ee9d4713cc4aa29bed38eda4862a5be4320c9533f4a4376d0c20f62ea180ce2"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SK0022A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 671207,
+      "mtime_ns": 1789457247982784937,
+      "sha256": "29e67a6f96c71f3628ff284528933b8bf6b1dfb7c6b503f51636de8a415c4e3a"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SK0025A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 679568,
+      "mtime_ns": 1789457248000397623,
+      "sha256": "4cc7867abcb4059d7d8dc6ccf20c46f217331b27abf7bd1f1a2d0068fcad53af"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SK0030A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 674193,
+      "mtime_ns": 1789457247902823647,
+      "sha256": "922f2290a148d697783f45a482e4b38e65ae75236073092b1e0ba60f5b3312dd"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SK0031A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 700480,
+      "mtime_ns": 1789457247843663092,
+      "sha256": "3a6daf0afb270c5c91b7f93003d5aacf42ae7b53ee38c9eb0eedb91997fccd8b"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SK0037A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 701215,
+      "mtime_ns": 1789457247830106313,
+      "sha256": "1118f342dd5a019e29c04a39fa9ae34e3b4618b25414e5a78be617736ca61789"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SK0039A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 713318,
+      "mtime_ns": 1789457247857043611,
+      "sha256": "9554b674bda939c543c32c8d81a28b1217d24b82890393f647ae7e1bcfb4f034"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SK0045A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 641467,
+      "mtime_ns": 1789457248089021546,
+      "sha256": "0f8568befe4a9eb8885a6511e60f6f818e448b7ed730898ca11fc6d76828f322"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SK0050A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 701312,
+      "mtime_ns": 1789457247815650257,
+      "sha256": "98f7e32d2f3762cbf67cbb8ecfc1e06ba5fad36214dcabac06d0a239fd744bac"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SK0061A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 693598,
+      "mtime_ns": 1789457248160216764,
+      "sha256": "9633c9aa42815a4f2a24dd26b65dc25ba32e29d70fc6aa66e99cde5b59e21eaa"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SK0063A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 660717,
+      "mtime_ns": 1789457248146589195,
+      "sha256": "313ee013309fee4b1d5502731eb57e3ba7a91101966534e81c792ec9eb574fc6"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SK0066A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 626147,
+      "mtime_ns": 1789457248061915430,
+      "sha256": "d1e8c706941cdb7a5da10f0fb7fead5ab72a070c69c07e5555dedea9b5da9704"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SK0067A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 726991,
+      "mtime_ns": 1789457248118570297,
+      "sha256": "6f7547534bdac0b9b0c8667078e2e44f5bad71863400b050b80356dba72782f0"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SK0069A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 730184,
+      "mtime_ns": 1789457248049077202,
+      "sha256": "96b09d5d79fd9b20dca38ff4b89a8822472f1f3b5c0ec552d2715c21431520e6"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SK0070A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 718399,
+      "mtime_ns": 1789457247872165075,
+      "sha256": "d4fdbfa3d997dab7e6cc1bcfca252948a39251b80f5d2831f644ab77f5b247de"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SK0071A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 708711,
+      "mtime_ns": 1789457247930766035,
+      "sha256": "54cde464aaddb6ddb0e074937dec3a3abf92c7beeb7d147f32bd17fd95b4b6a7"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SK0072A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 709868,
+      "mtime_ns": 1789457248076209225,
+      "sha256": "574cef5c43ba2d0c623886e9c52f55312d2f6c671ce6dde0f230c964fb3457ab"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SK0073A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 722115,
+      "mtime_ns": 1789457247969664758,
+      "sha256": "58f5f7fe06151e53e9ab92f0c486829287f1092fc110be14b17d20571f634801"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SK0078A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 691287,
+      "mtime_ns": 1789457248187789411,
+      "sha256": "332ef1123abf4e57f2da4365764aac6657037b37569f6cecfe0af875bd8044e1"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SK0134A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 660303,
+      "mtime_ns": 1789457248102582458,
+      "sha256": "c67a5f29e52c75d0e80e36f4f0f2b24a98a97a2b49905e366b259144c87697f0"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SK0262A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 704565,
+      "mtime_ns": 1789457248034477471,
+      "sha256": "df39f539a5e681b481ad8eb2a262f8527b44c276f8aa3c2f4f37dc9e14af2251"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SK0264A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 688331,
+      "mtime_ns": 1789457247777270599,
+      "sha256": "898bf8958b3a951234684f66d0b0206cbc3e4a6faa214a40599d0fdd28e87379"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SK0266A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 714576,
+      "mtime_ns": 1789457247763462130,
+      "sha256": "a166abb7292a3a2e408d141a9bb32b7ccd5bec1200ce229772a75c857658c40b"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SK0267A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 685890,
+      "mtime_ns": 1789457247916191875,
+      "sha256": "4cfa1bd1a714fe9ad087ce3effbd4c065bb2b3f187853df5ce52e96d152e5d76"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SK0269A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 651692,
+      "mtime_ns": 1789457248130676072,
+      "sha256": "94d82fefefa5423d5a64b27dcb83ee01a4fffe9e35eb6b6175ec13859d457f5c"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/clean/previous_runs_forecast/SK0406A_2022-01-01_2026-09-01_pd1.parquet",
+      "bytes": 698984,
+      "mtime_ns": 1789457248014445410,
+      "sha256": "0120ce45e8bb28bba4928b526ce2cf393855edaca4594c974e749945db771973"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/previous_runs/AT/AT_2022-01-01_2022-04-30_pd1_best_match_44214956fd.pkl",
+      "bytes": 3038681,
+      "mtime_ns": 1789459463924849906
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/previous_runs/AT/AT_2023-12-22_2024-04-19_pd1_best_match_44214956fd.pkl",
+      "bytes": 4849837,
+      "mtime_ns": 1789459547616565949
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/previous_runs/AT/AT_2024-04-20_2024-08-17_pd1_best_match_44214956fd.pkl",
+      "bytes": 4852901,
+      "mtime_ns": 1789459574368159538
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/previous_runs/AT/AT_2025-01-01_2025-04-30_pd1_best_match_44214956fd.pkl",
+      "bytes": 4852901,
+      "mtime_ns": 1789380736417114430
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/previous_runs/CZ/CZ_2022-01-01_2022-04-30_pd1_best_match_e742b9e4e4.pkl",
+      "bytes": 3038681,
+      "mtime_ns": 1789457701486148406
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/previous_runs/CZ/CZ_2023-12-22_2024-04-19_pd1_best_match_e742b9e4e4.pkl",
+      "bytes": 4849837,
+      "mtime_ns": 1789457843704150109
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/previous_runs/CZ/CZ_2024-04-20_2024-08-17_pd1_best_match_e742b9e4e4.pkl",
+      "bytes": 4852901,
+      "mtime_ns": 1789457864161764076
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/previous_runs/CZ/CZ_2025-01-01_2025-04-30_pd1_best_match_e742b9e4e4.pkl",
+      "bytes": 4852901,
+      "mtime_ns": 1789371481600177338
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/previous_runs/DE/DE_2022-01-01_2022-04-30_pd1_best_match_29973960be.pkl",
+      "bytes": 10106690,
+      "mtime_ns": 1789463240592381752
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/previous_runs/DE/DE_2023-12-22_2024-04-19_pd1_best_match_29973960be.pkl",
+      "bytes": 16164147,
+      "mtime_ns": 1789463494258534552
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/previous_runs/DE/DE_2024-04-20_2024-08-17_pd1_best_match_29973960be.pkl",
+      "bytes": 16174281,
+      "mtime_ns": 1789464007744114085
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/previous_runs/DE/DE_2025-01-01_2025-04-30_pd1_best_match_29973960be.pkl",
+      "bytes": 16174281,
+      "mtime_ns": 1789373362001125796
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/previous_runs/HR/HR_2022-01-01_2022-04-30_pd1_best_match_d42ac46d73.pkl",
+      "bytes": 1013481,
+      "mtime_ns": 1789459923324590623,
+      "sha256": "5b387c6dea2cd8d9778a8c49fd7d2922ec00e8a3b43b45bc12c2b4fb834f7974"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/previous_runs/HR/HR_2023-12-22_2024-04-19_pd1_best_match_d42ac46d73.pkl",
+      "bytes": 1617177,
+      "mtime_ns": 1789459974050509017
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/previous_runs/HR/HR_2024-04-20_2024-08-17_pd1_best_match_d42ac46d73.pkl",
+      "bytes": 1618221,
+      "mtime_ns": 1789459995973322062
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/previous_runs/HR/HR_2025-01-01_2025-04-30_pd1_best_match_d42ac46d73.pkl",
+      "bytes": 1618221,
+      "mtime_ns": 1789381017826170338
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/previous_runs/PL/PL_2022-01-01_2022-04-30_pd1_best_match_e8b8cc8ea4.pkl",
+      "bytes": 5063881,
+      "mtime_ns": 1789418312804365076
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/previous_runs/PL/PL_2023-12-22_2024-04-19_pd1_best_match_e8b8cc8ea4.pkl",
+      "bytes": 8082497,
+      "mtime_ns": 1789419760162566954
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/previous_runs/PL/PL_2024-04-20_2024-08-17_pd1_best_match_e8b8cc8ea4.pkl",
+      "bytes": 8087581,
+      "mtime_ns": 1789419894973494299
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/previous_runs/PL/PL_2025-01-01_2025-04-30_pd1_best_match_e8b8cc8ea4.pkl",
+      "bytes": 8087581,
+      "mtime_ns": 1789370799289665883
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/previous_runs/RO/RO_2022-01-01_2022-04-30_pd1_best_match_899bb2a24d.pkl",
+      "bytes": 3038681,
+      "mtime_ns": 1789420582819356901
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/previous_runs/RO/RO_2023-12-22_2024-04-19_pd1_best_match_899bb2a24d.pkl",
+      "bytes": 4849837,
+      "mtime_ns": 1789453715211599339
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/previous_runs/RO/RO_2024-04-20_2024-08-17_pd1_best_match_899bb2a24d.pkl",
+      "bytes": 4852901,
+      "mtime_ns": 1789453753184810061
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/previous_runs/RO/RO_2025-01-01_2025-04-30_pd1_best_match_899bb2a24d.pkl",
+      "bytes": 4852901,
+      "mtime_ns": 1789337526684498976
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/previous_runs/SI/SI_2022-01-01_2022-04-30_pd1_best_match_c6f7fbb19e.pkl",
+      "bytes": 1823561,
+      "mtime_ns": 1789454128019646233
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/previous_runs/SI/SI_2023-12-22_2024-04-19_pd1_best_match_c6f7fbb19e.pkl",
+      "bytes": 2910241,
+      "mtime_ns": 1789454309547349516
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/previous_runs/SI/SI_2024-04-20_2024-08-17_pd1_best_match_c6f7fbb19e.pkl",
+      "bytes": 2912093,
+      "mtime_ns": 1789454331894431276
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/previous_runs/SI/SI_2025-01-01_2025-04-30_pd1_best_match_c6f7fbb19e.pkl",
+      "bytes": 2912093,
+      "mtime_ns": 1789337362123913764
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/previous_runs/SK/SK_2022-01-01_2022-04-30_pd1_best_match_f4de89dbd9.pkl",
+      "bytes": 3038681,
+      "mtime_ns": 1789456817684525829
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/previous_runs/SK/SK_2023-12-22_2024-04-19_pd1_best_match_f4de89dbd9.pkl",
+      "bytes": 4849837,
+      "mtime_ns": 1789456898476294288
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/previous_runs/SK/SK_2024-04-20_2024-08-17_pd1_best_match_f4de89dbd9.pkl",
+      "bytes": 4852901,
+      "mtime_ns": 1789456988855532189
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/cache/previous_runs/SK/SK_2025-01-01_2025-04-30_pd1_best_match_ea5bc220a1.pkl",
+      "bytes": 4852901,
+      "mtime_ns": 1789337099708827624
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/trace_pm25_weather_missingness.py",
+      "bytes": 11419,
+      "mtime_ns": 1791488217319911270,
+      "sha256": "39f3d5abddfb94e6021050bef07f4fd3aefcddc3ab0ad616fb81e3c45fff6dfe"
+    }
+  ],
+  "command": [
+    "trace_pm25_weather_missingness.py",
+    "--out-dir",
+    "results/europe_2022_2026_weather_trace_20261008"
+  ],
+  "limitation": "Acquisition pickle caches store parsed frames, not raw HTTP JSON; upstream nulls versus an older ingestion bug cannot be conclusively separated offline."
+}
