@@ -1,0 +1,85 @@
+station_id,station_idx,lat,lon,pm2_5_hours,pm2_5_coverage,pm10_hours,no2_hours,o3_hours,station_name,station_type,area_type,covariate_hours
+DEBY001,0,49.30489,10.5723,744,1.0,744,744,0,"""Ansbach/Residenzstraße""",traffic,urban,1488
+DEHE005,1,50.10187,8.54205,744,1.0,741,743,698,"""Frankfurt-Höchst""",traffic,urban,2182
+DEHE013,2,51.31425,9.4834,744,1.0,744,741,688,"""Kassel-Mitte""",background,urban,2173
+DEHE018,3,50.01032,8.45153,744,1.0,740,742,692,"""Raunheim""",background,urban,2174
+DEHE037,4,50.07719,8.23032,744,1.0,743,740,0,"""Wiesbaden-Ringkirche""",traffic,urban,1483
+DEHE040,5,49.86946,8.65374,744,1.0,741,743,0,"""Darmstadt-Hügelstraße""",traffic,urban,1484
+DEHE041,6,50.12459,8.69191,744,1.0,742,743,0,"""Frankfurt-Friedb.Ldstr.""",traffic,urban,1485
+DEHE059,7,50.55003,9.68485,744,1.0,737,744,0,"""Fulda-Petersberger Str.""",traffic,urban,1481
+DEHE061,8,50.58411,8.66858,744,1.0,743,743,0,"""Gießen-Westanlage""",traffic,urban,1486
+DEHE131,9,50.3864,8.0599,744,1.0,740,743,0,"""Limburg-Schiede""",traffic,urban,1483
+DEHE135,10,50.07546,8.57631,744,1.0,738,742,650,Frankfurt-Schwanheim,background,suburban,2130
+DERP009,11,49.99498,8.27396,744,1.0,744,744,0,"""Mainz-Zitadelle""",background,urban,1488
+DERP041,12,49.47869,8.44365,744,1.0,744,738,0,"""Ludwigshafen-Heinigstraße""",traffic,urban,1482
+DESN091,13,50.72041,12.48662,744,1.0,631,735,0,Zwickau-Werdauer Str.,traffic,urban,1366
+DETH011,14,50.98776,12.43762,744,1.0,744,704,740,Altenburg Theaterplatz,background,urban,2188
+DETH013,15,50.97829,10.31724,744,1.0,744,668,729,Eisenach Werneburgstr.,background,urban,2141
+DETH018,16,51.49719,10.7914,744,1.0,744,651,712,Nordhausen,background,urban,2107
+DETH020,17,50.97946,11.03792,744,1.0,744,704,733,Erfurt Krämpferstr.,background,urban,2181
+DETH036,18,50.65586,12.2052,744,1.0,744,666,725,Greiz Mollbergstr.,background,urban,2135
+DETH041,19,50.93351,11.59706,744,1.0,744,710,715,Jena Dammstr.,background,urban,2169
+DETH043,20,50.98487,11.01935,744,1.0,744,723,0,Erfurt Bergstr.,traffic,urban,1467
+DETH081,21,50.97233,11.01045,744,1.0,744,714,0,Erfurt Heinrichstr,traffic,urban,1458
+DETH083,22,50.97746,11.32607,744,1.0,744,719,0,Weimar Steubenstr.,traffic,urban,1463
+DETH091,23,51.20523,10.44843,744,1.0,744,688,0,Mühlhausen Wanfrieder Str,traffic,urban,1432
+DETH117,24,50.99313,11.05658,744,1.0,744,612,734,Erfurt Bautzener Weg,background,suburban,2090
+DEBY037,25,48.13725,11.56493,743,0.9986559139784946,738,741,713,"""München/Stachus""",traffic,urban,2192
+DEHE001,26,49.8723,8.66462,743,0.9986559139784946,741,741,656,"""Darmstadt""",background,urban,2138
+DEHE030,27,50.80426,8.76932,743,0.9986559139784946,734,741,689,"""Marburg""",background,urban,2164
+DEHE049,28,51.31207,9.49112,743,0.9986559139784946,743,743,0,"""Kassel-Fünffenster-Str.""",traffic,urban,1486
+DEHE063,29,49.64324,8.642,743,0.9986559139784946,740,742,0,"""Heppenheim-Lehrstraße""",traffic,urban,1482
+DEMV017,30,53.3074,11.3733,743,0.9986559139784946,743,710,713,Göhlen,background,rural,2166
+DEMV022,31,54.09262,12.09955,743,0.9986559139784946,743,742,717,Rostock-Holbeinplatz,traffic,urban,2202
+DEMV026,32,54.32351,13.34214,743,0.9986559139784946,743,676,715,Garz,background,rural,2134
+DETH093,33,50.98219,11.32102,743,0.9986559139784946,744,683,0,Weimar Schwanseestr.,background,urban,1427
+DEBB049,34,52.40938,12.54859,742,0.9973118279569892,1,742,0,"Brandenburg, Neuendorfer Str.",traffic,urban,743
+DEBW005,35,49.54408,8.46528,742,0.9973118279569892,744,730,702,"""Mannheim-Nord""",industrial,suburban,2176
+DEBY002,36,50.05819,12.18865,742,0.9973118279569892,0,0,737,"""Arzberg/Egerstraße""",background,urban,737
+DEBY053,37,49.44591,11.08844,742,0.9973118279569892,0,744,0,"""Nürnberg/Bahnhof""",traffic,urban,744
+DEMV007,38,54.16155,12.17411,742,0.9973118279569892,742,715,717,Rostock-Stuthof,background,suburban,2174
+DEMV021,39,54.17133,12.08,742,0.9973118279569892,742,710,718,Rostock-Warnemünde,background,urban,2170
+DEMV028,40,53.90226,11.47596,742,0.9973118279569892,742,711,712,Wismar,background,urban,2165
+DEBW010,41,49.30073,8.7001,741,0.9959677419354839,744,729,713,"""Wiesloch""",background,suburban,2186
+DEBW073,42,47.81902,7.56797,741,0.9959677419354839,744,732,708,"""Neuenburg""",industrial,suburban,2184
+DEBW080,43,49.00796,8.38719,741,0.9959677419354839,744,730,0,"""Karlsruhe_Reinhold-Frank-Strasse""",traffic,urban,1474
+DEHE112,44,50.07212,8.22887,741,0.9959677419354839,740,741,0,"""Wiesbaden-Schiersteiner Str.""",traffic,urban,1481
+DEMV004,45,53.81777,12.06471,741,0.9959677419354839,741,615,716,Gülzow,background,rural,2072
+DESL012,46,49.23346,6.9876,741,0.9959677419354839,743,744,744,"""Saarbrücken-City""",background,urban,2231
+DETH061,47,50.79162,11.66123,741,0.9959677419354839,741,328,740,Hummelshain,background,rural-remote,1809
+DEBB045,48,52.33734,14.53859,740,0.9946236559139785,744,741,0,"Frankfurt (Oder), Leipziger Str.",traffic,urban,1485
+DEBW015,49,49.16551,9.22479,740,0.9946236559139785,744,731,713,"""Heilbronn""",traffic,suburban,2188
+DEHE062,50,50.80701,8.7694,740,0.9946236559139785,739,742,0,"""Marburg-Univers.Straße""",traffic,urban,1481
+DEMV024,51,53.39635,12.46393,740,0.9946236559139785,737,717,713,Leizen,background,rural,2167
+DEMV058,52,53.5588,13.2679,740,0.9946236559139785,740,707,0,Neubrandenburg Woldegker Straße,traffic,urban,1447
+DEMV012,53,53.52046,14.25741,739,0.9932795698924731,739,665,715,Löcknitz,background,rural,2119
+DEMV019,54,53.78175,12.17551,739,0.9932795698924731,739,654,711,Güstrow,background,urban,2104
+DEBW033,55,48.88904,8.66554,738,0.9919354838709677,744,724,669,"""Pforzheim""",traffic,urban,2137
+DEBY052,56,48.39708,10.00829,738,0.9919354838709677,742,742,709,"""Neu-Ulm/Gabelsbergerstraße""",background,urban,2193
+DEBW081,57,49.02859,8.35563,736,0.989247311827957,744,730,662,"""Karlsruhe-Nordwest""",background,urban,2136
+DEBB068,58,52.67765,13.58227,735,0.9879032258064516,743,743,0,"Bernau, Lohmühlenstr.",traffic,urban,1486
+DEBW024,59,48.89923,9.17279,735,0.9879032258064516,744,731,710,"""Ludwigsburg""",background,suburban,2185
+DEBW029,60,48.84792,10.09629,735,0.9879032258064516,744,706,686,"""Aalen""",background,suburban,2136
+DEBW059,61,49.63484,9.65792,735,0.9879032258064516,744,730,712,"""Tauberbischofsheim""",background,suburban,2186
+DEBW098,62,49.4926,8.47231,735,0.9879032258064516,737,724,0,"""Mannheim_Friedrichsring""",traffic,urban,1461
+DEBB054,63,52.39393,13.03747,734,0.9865591397849462,744,742,0,"Potsdam, Zeppelinstr.",traffic,urban,1486
+DEMV020,64,54.09228,12.14199,734,0.9865591397849462,734,704,0,Rostock Am Strande,traffic,urban,1438
+DEMV025,65,54.31923,13.08101,734,0.9865591397849462,734,703,0,Stralsund-Knieperdamm,traffic,urban,1437
+DEBW004,66,49.07655,8.40666,733,0.9852150537634409,740,2,633,"""Eggenstein""",background,rural-nearcity,1375
+DEBY007,67,48.37658,10.88837,733,0.9852150537634409,737,744,680,"""Augsburg/Bourges-Platz""",background,urban,2161
+DEBY058,68,49.46223,11.02547,733,0.9852150537634409,0,741,706,"""Nürnberg/Muggenhof""",background,urban,1447
+DEBY075,69,49.67895,12.15936,733,0.9852150537634409,0,744,737,"""Weiden i.d.OPf./Nikolaistraße""",traffic,urban,1481
+DEBW076,70,48.77307,8.22021,732,0.9838709677419355,744,720,698,"""Baden-Baden""",background,suburban,2162
+DEBW112,71,48.64561,8.90444,732,0.9838709677419355,744,732,707,"""Gaertringen""",background,suburban,2183
+DEBW147,72,48.48935,9.21074,732,0.9838709677419355,744,731,0,"""Reutlingen Lederstraße Ost (S)""",traffic,urban,1475
+DEBW136,73,48.52023,9.05802,731,0.9825268817204301,743,732,0,"""Tübingen Mühlstraße (S)""",traffic,urban,1475
+DEBY067,74,49.32196,12.12814,731,0.9825268817204301,0,738,721,"""Schwandorf/Wackersdorfer Straße""",background,suburban,1459
+DEBB044,75,51.75659,14.328,730,0.9811827956989247,744,744,0,"Cottbus, Bahnhofstr.",traffic,urban,1488
+DEBW023,76,47.58815,7.63327,730,0.9811827956989247,744,733,709,"""Weil am Rhein""",background,suburban,2186
+DEHE134,77,50.54638,9.68017,730,0.9811827956989247,724,730,718,Fulda Zentral,background,urban,2172
+DEBW084,78,48.00151,7.83212,729,0.9798387096774194,744,731,713,"""Freiburg""",background,urban,2188
+DEBW122,79,47.98854,7.85987,726,0.9758064516129032,741,730,0,"""Freiburg Schwarzwaldstraße (V)""",traffic,urban,1471
+DEBW019,80,48.39684,9.97903,724,0.9731182795698925,726,731,710,"""Ulm""",background,urban,2167
+DEBB086,81,52.3497,13.4243,719,0.9663978494623656,744,743,744,Blankenfelde-Mahlow,background,suburban,2231
+DENI143,82,53.14284,8.21208,716,0.9623655913978495,740,711,0,"""Oldenburg Heiligengeistwall""",traffic,urban,1451
+DEBY077,83,49.8047,9.95642,711,0.9556451612903226,744,0,709,"""Würzburg/Kopfklinik""",background,suburban,1453

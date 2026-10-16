@@ -1,0 +1,40 @@
+{
+  "aq_clean_file": "/home/balazs/pm25_forecasting/cache/clean/aq_HR_2021-12-29_2026-09-03_10stations.parquet",
+  "start": "2022-01-01",
+  "end": "2026-09-01",
+  "data_start": "2021-12-29T22:00:00+00:00",
+  "data_end": "2026-09-03T01:00:00+00:00",
+  "country": "HR",
+  "eea_sources": {
+    "dataset_1": "up-to-date / E2a / unverified",
+    "dataset_2": "verified historical / E1a",
+    "overlap_policy": "prefer dataset=2 verified rows when both datasets contain the same station/species/hour",
+    "pm25_url_counts": {
+      "dataset_1": 10,
+      "dataset_2": 9
+    },
+    "all_pollutant_url_counts": {
+      "dataset_1": 56,
+      "dataset_2": 51
+    },
+    "station_service_e1a_supplement": {
+      "enabled": true,
+      "resolved_all_pollutant_urls": 0,
+      "resolved_pm25_urls": 0,
+      "endpoint": "https://air.discomap.eea.europa.eu/arcgis/rest/services/AirQuality/AirQualityDownloadServiceEUMonitoringStations/MapServer/0/query"
+    }
+  },
+  "eea_quality_control": {
+    "validity_policy": "keep only Validity == 1 when field is present",
+    "negative_values": "dropped",
+    "upper_value_cutoff": null,
+    "pm25_pm10_plausibility_qc": {
+      "enabled": true,
+      "ratio_max": 1.5,
+      "margin_ug_m3": 20.0,
+      "minimum_pm25_for_rule_ug_m3": 50.0,
+      "action": "set flagged PM2.5 to NaN; do not clip or replace"
+    },
+    "note": "No arbitrary absolute PM2.5 upper cutoff is applied. Cross-pollutant QC only removes gross PM2.5/PM10 inconsistencies."
+  }
+}

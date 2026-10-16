@@ -1,0 +1,8 @@
+numpy>=1.26
+pandas>=2.1
+pyarrow>=14
+tqdm>=4.66
+xarray>=2024.1
+cfgrib>=0.9.15
+eccodes>=2.40
+herbie-data>=2025.5

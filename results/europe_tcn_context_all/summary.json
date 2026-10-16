@@ -1,0 +1,43 @@
+{
+  "model": "tcn",
+  "context_mode": "all",
+  "channels": 64,
+  "levels": 4,
+  "kernel_size": 3,
+  "receptive_field_steps": 61,
+  "parameters": 218233,
+  "static_context_dim": 23,
+  "calendar_context_dim": 29,
+  "best_epoch": 10,
+  "best_val_mae": 3.5595836639404297,
+  "test": {
+    "mae": 2.3528499603271484,
+    "rmse": 3.8009989261627197,
+    "median_absolute_error": 1.645622968673706,
+    "n": 668766
+  },
+  "train_seconds": 1398.0548304770055,
+  "device": "cuda",
+  "config": {
+    "dataset_dir": "datasets/europe_previous_runs_context",
+    "out_dir": "results/europe_tcn_context_all",
+    "train_frac": 0.7,
+    "val_frac": 0.15,
+    "epochs": 120,
+    "batch_size": 128,
+    "channels": 64,
+    "levels": 4,
+    "kernel_size": 3,
+    "station_emb_dim": 8,
+    "dropout": 0.15,
+    "context_mode": "all",
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "grad_clip": 1.0,
+    "patience": 15,
+    "num_workers": 0,
+    "loss": "huber",
+    "huber_delta": 1.0,
+    "seed": 42
+  }
+}

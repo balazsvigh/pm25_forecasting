@@ -1,0 +1,17 @@
+{
+  "aq_clean_file": "/home/balazs/pm25_forecasting/cache/clean/aq_DE_2021-12-29_2026-09-03_100stations_merged_yearly.parquet",
+  "start": "2022-01-01",
+  "end": "2026-09-01",
+  "data_start": "2021-12-29T22:00:00+00:00",
+  "data_end": "2026-09-03T01:00:00+00:00",
+  "country": "DE",
+  "construction": "Merged from calendar-year collect-aq runs to avoid incomplete EEA E1a URL responses on long multi-year requests.",
+  "chunk_clean_files": [
+    "/home/balazs/pm25_forecasting/cache/clean/aq_DE_2021-12-29_2023-01-02_88stations.parquet",
+    "/home/balazs/pm25_forecasting/cache/clean/aq_DE_2022-12-29_2024-01-02_97stations.parquet",
+    "/home/balazs/pm25_forecasting/cache/clean/aq_DE_2023-12-29_2025-01-02_100stations.parquet",
+    "/home/balazs/pm25_forecasting/cache/clean/aq_DE_2024-12-29_2026-01-02_100stations.parquet",
+    "/home/balazs/pm25_forecasting/cache/clean/aq_DE_2025-12-29_2026-09-03_100stations.parquet"
+  ],
+  "station_count": 100
+}

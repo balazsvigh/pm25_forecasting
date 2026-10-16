@@ -1,0 +1,31 @@
+{
+  "history_features": [
+    "pm2_5",
+    "pm10",
+    "no2",
+    "o3",
+    "temperature_2m",
+    "relative_humidity_2m",
+    "pressure_msl",
+    "precipitation",
+    "wind_u_10m",
+    "wind_v_10m"
+  ],
+  "future_weather_features": [
+    "temperature_2m_fc",
+    "relative_humidity_2m_fc",
+    "pressure_msl_fc",
+    "precipitation_fc",
+    "wind_u_10m_fc",
+    "wind_v_10m_fc"
+  ],
+  "history_hours": 48,
+  "horizon_hours": 24,
+  "decision_hour_utc": 8,
+  "weather_run_hour_utc": 0,
+  "sample_frequency": "daily",
+  "target": "next 24 hourly measured PM2.5 values",
+  "aq_source": "EEA direct /ParquetFile/urls",
+  "weather_history_source": "Open-Meteo ERA5",
+  "weather_forecast_source": "Open-Meteo archived ECMWF Single Runs, batched coordinates"
+}

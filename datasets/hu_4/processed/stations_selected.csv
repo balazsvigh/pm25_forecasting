@@ -1,0 +1,5 @@
+station_id,station_idx,lat,lon,pm2_5_hours,pm2_5_coverage,pm10_hours,no2_hours,o3_hours,station_name,station_type,area_type,covariate_hours
+HU0024A,0,47.68528,17.63944,14523,0.9969110378912686,14523,14503,0,"""Gyor Szent Istvan""",traffic,urban,29026
+HU0044A,1,48.47389,21.21168,14519,0.9966364634816035,14518,0,14407,"""Hernadszurdok""",background,rural,28925
+HU0029A,2,46.08028,18.21112,14509,0.995950027457441,14509,13915,14504,"""Pecs Boszorkany""",background,suburban,42928
+HU0039A,3,47.79,18.74612,14405,0.9888110928061504,14404,13750,14386,"""Esztergom""",background,urban,42540

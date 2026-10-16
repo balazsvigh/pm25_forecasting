@@ -1,0 +1,91 @@
+{
+  "history": {
+    "pm2_5": {
+      "mean": 12.731813430786133,
+      "std": 12.087347030639648,
+      "observed_train_values": 14240194
+    },
+    "pm10": {
+      "mean": 18.100872039794922,
+      "std": 15.120709419250488,
+      "observed_train_values": 12996730
+    },
+    "no2": {
+      "mean": 16.832656860351562,
+      "std": 13.718230247497559,
+      "observed_train_values": 11183392
+    },
+    "o3": {
+      "mean": 51.52901077270508,
+      "std": 29.43698501586914,
+      "observed_train_values": 6573896
+    },
+    "temperature_2m": {
+      "mean": 10.919756889343262,
+      "std": 8.487142562866211,
+      "observed_train_values": 14868864
+    },
+    "relative_humidity_2m": {
+      "mean": 75.3316879272461,
+      "std": 17.537919998168945,
+      "observed_train_values": 14868864
+    },
+    "pressure_msl": {
+      "mean": 1016.9549560546875,
+      "std": 9.299395561218262,
+      "observed_train_values": 14868864
+    },
+    "precipitation": {
+      "mean": 0.09451138973236084,
+      "std": 0.3372228443622589,
+      "observed_train_values": 14868864
+    },
+    "wind_u_10m": {
+      "mean": 2.107407569885254,
+      "std": 9.228010177612305,
+      "observed_train_values": 14868864
+    },
+    "wind_v_10m": {
+      "mean": 1.0915496349334717,
+      "std": 8.053998947143555,
+      "observed_train_values": 14868864
+    }
+  },
+  "forecast": {
+    "temperature_2m_fc": {
+      "mean": 10.880200386047363,
+      "std": 8.345942497253418,
+      "observed_train_values": 7291293
+    },
+    "relative_humidity_2m_fc": {
+      "mean": 74.91376495361328,
+      "std": 17.288497924804688,
+      "observed_train_values": 3013437
+    },
+    "pressure_msl_fc": {
+      "mean": 1017.5711059570312,
+      "std": 9.453581809997559,
+      "observed_train_values": 3013437
+    },
+    "precipitation_fc": {
+      "mean": 0.08160831779241562,
+      "std": 0.5518977046012878,
+      "observed_train_values": 3013437
+    },
+    "wind_u_10m_fc": {
+      "mean": 1.145943284034729,
+      "std": 7.672023296356201,
+      "observed_train_values": 3013437
+    },
+    "wind_v_10m_fc": {
+      "mean": 0.8341811299324036,
+      "std": 6.756656169891357,
+      "observed_train_values": 3013437
+    }
+  },
+  "static_context": {
+    "mean": [],
+    "std": [],
+    "enabled": false
+  }
+}

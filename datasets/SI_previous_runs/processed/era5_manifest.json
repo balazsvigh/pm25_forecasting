@@ -1,0 +1,20 @@
+{
+  "SI0001A": "/home/balazs/pm25_forecasting/cache/era5/SI0001A_2024-12-29_2026-09-03.parquet",
+  "SI0008R": "/home/balazs/pm25_forecasting/cache/era5/SI0008R_2024-12-29_2026-09-03.parquet",
+  "SI0002A": "/home/balazs/pm25_forecasting/cache/era5/SI0002A_2024-12-29_2026-09-03.parquet",
+  "SI0076A": "/home/balazs/pm25_forecasting/cache/era5/SI0076A_2024-12-29_2026-09-03.parquet",
+  "SI0059A": "/home/balazs/pm25_forecasting/cache/era5/SI0059A_2024-12-29_2026-09-03.parquet",
+  "SI0077A": "/home/balazs/pm25_forecasting/cache/era5/SI0077A_2024-12-29_2026-09-03.parquet",
+  "SI0061A": "/home/balazs/pm25_forecasting/cache/era5/SI0061A_2024-12-29_2026-09-03.parquet",
+  "SI0072A": "/home/balazs/pm25_forecasting/cache/era5/SI0072A_2024-12-29_2026-09-03.parquet",
+  "SI0003A": "/home/balazs/pm25_forecasting/cache/era5/SI0003A_2024-12-29_2026-09-03.parquet",
+  "SI0034A": "/home/balazs/pm25_forecasting/cache/era5/SI0034A_2024-12-29_2026-09-03.parquet",
+  "SI0036A": "/home/balazs/pm25_forecasting/cache/era5/SI0036A_2024-12-29_2026-09-03.parquet",
+  "SI0074A": "/home/balazs/pm25_forecasting/cache/era5/SI0074A_2024-12-29_2026-09-03.parquet",
+  "SI0037A": "/home/balazs/pm25_forecasting/cache/era5/SI0037A_2024-12-29_2026-09-03.parquet",
+  "SI0033A": "/home/balazs/pm25_forecasting/cache/era5/SI0033A_2024-12-29_2026-09-03.parquet",
+  "SI0073A": "/home/balazs/pm25_forecasting/cache/era5/SI0073A_2024-12-29_2026-09-03.parquet",
+  "SI0038A": "/home/balazs/pm25_forecasting/cache/era5/SI0038A_2024-12-29_2026-09-03.parquet",
+  "SI0071A": "/home/balazs/pm25_forecasting/cache/era5/SI0071A_2024-12-29_2026-09-03.parquet",
+  "SI0075A": "/home/balazs/pm25_forecasting/cache/era5/SI0075A_2024-12-29_2026-09-03.parquet"
+}

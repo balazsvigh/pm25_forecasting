@@ -1,0 +1,32 @@
+{
+  "best_epoch": 30,
+  "best_val_mae": 3.4132001399993896,
+  "test": {
+    "mae": 2.579448938369751,
+    "rmse": 3.9864070415496826,
+    "median_absolute_error": 1.743743896484375,
+    "n": 24247
+  },
+  "train_seconds": 59.897579075000976,
+  "device": "cuda",
+  "config": {
+    "dataset_dir": "datasets/hu_previous_runs",
+    "out_dir": "results/gru",
+    "train_frac": 0.7,
+    "val_frac": 0.15,
+    "epochs": 120,
+    "batch_size": 128,
+    "hidden_size": 96,
+    "num_layers": 2,
+    "station_emb_dim": 8,
+    "dropout": 0.15,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "grad_clip": 1.0,
+    "patience": 15,
+    "num_workers": 0,
+    "loss": "huber",
+    "huber_delta": 1.0,
+    "seed": 42
+  }
+}

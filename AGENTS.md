@@ -1,0 +1,481 @@
+# AGENTS.md — PM2.5 Forecasting Research Project
+
+> **Project memory and engineering contract for Codex.** Last consolidated: 2026-10-08. This file reconstructs the extensive ChatGPT collaboration and user-provided terminal outputs. **Historical logs are not a substitute for inspecting the repository.** Where facts are uncertain or scripts were generated in conversation but not verified on disk, this is explicitly noted. Do not invent missing results.
+
+## 0. Mission, boundaries and immediate priorities
+
+Build and rigorously evaluate a European multi-station **next-24-hour hourly PM2.5 forecasting system**. At **08:00 UTC every day**, predict PM2.5 for **09:00 UTC through 08:00 UTC the following day**, using the preceding 48 hours of observed air quality and weather, available weather forecasts, and optionally station/static and future-calendar context. Model usefulness must be judged beyond global MAE: specifically assess elevated pollution, rapid post-issue rises, physical plausibility, spatial consistency, uncertainty, and whether events were foreseeable at issuance time.
+
+The project began with approximately 2025–2026 data and expanded to country-level datasets spanning nominally **2022–2026**. Not every station or country has complete coverage of those years. The **current combined expanded dataset** is `datasets_2022_2026/europe_previous_runs_context/processed/` with **461,194 samples**; the original combined context dataset is `datasets/europe_previous_runs_context/processed/` with **187,500 samples**. Do not conflate them or their results.
+
+Immediate research priorities:
+1. Finish/verify the four expanded-data TCN context experiments (`none`, `static`, `calendar`, `all`); preserve separate outputs and logs.
+2. Run comparable diagnostics on identical test examples for all models.
+3. Investigate *causes* of post-08:00 PM2.5 rises across the full severity range, not just extreme spikes.
+4. Enrich events with **observed future PM10, NO2, O3**, actual meteorology, neighboring stations, and eventually independent fire/smoke evidence; distinguish correlation/signatures from attribution.
+5. Audit train/validation/test temporal boundaries, seasonal shift, missingness, leakage, QC, station selection, and baseline comparability before optimizing architecture.
+6. Keep processing memory bounded on WSL/laptop; avoid duplicating massive tensors.
+
+## 1. Working environment and repository
+
+Historical working directory: `/home/balazs/pm25_forecasting` (WSL/Linux). User commonly activates `source .venv_pm25/bin/activate`. Verify `which python`, `python -c 'import torch; print(torch.__version__, torch.cuda.is_available())'`, and GPU architecture before training. Machine has an **NVIDIA GeForce MX350, compute capability 6.1**. A PyTorch build that supports only sm_70+ fails with `CUDA error: no kernel image is available for execution on the device`. A compatible earlier environment had **PyTorch 2.5.1+cu118 / CUDA 11.8** and successfully executed MX350 matrix multiplication. **Do not assume every `python` is the virtualenv interpreter.** No guaranteed dedicated server or cloud GPU.
+
+Important observed scripts (inspect actual implementations and CLI help):
+- `train_pm25_tcn.py` — TCN training, four context modes, evaluation, checkpoints, prediction NPZ.
+- `train_pm25_gru.py` — GRU training, same forecasting task.
+- `train_pm25_baselines.py` — baseline experiments including XGBoost.
+- `train_pm25_baselines_context_lowram.py` — low-RAM baseline variant.
+- `build_multicountry_dataset.py` — combines country processed datasets.
+- `add_pm25_context_features.py` — adds station and future-calendar context.
+- `filter_pm25_stations.py` — station selection/filtering.
+- `inspect_europe_dataset.py` — dataset inspection.
+- `diagnose_pm25_models.py` — model-level diagnostic evaluator.
+- `diagnose_pm25_onsets.py` — post-issue onset diagnostics.
+- `diagnose_pm25_event_causes.py` — broad rise severity, weather signatures and model failure diagnostics; it was supplied as a generated file in prior conversation, **verify that it is present in the repository**.
+
+Other acquisition/preparation scripts may exist; discover with `find . -maxdepth 3 -type f`, `rg`, `--help` and git history. Do not fabricate script names or flags.
+
+## 2. Forecast definition and temporal semantics
+
+- Forecast issue/decision time: **08:00 UTC**, every day, per station.
+- Forecast target: **24 hourly observed PM2.5 values**, starting at 09:00 UTC, ending at 08:00 UTC next day.
+- Historical input: **48 hourly steps** ending at or before the 08:00 issue time (verify precise indexing in code).
+- Future weather: **24 hourly forecast steps** from Open-Meteo Previous Runs; configuration reports `forecast_model=best_match`, `fixed_weather_lead_hours=24`, `previous_day=1`. Verify issuance/availability semantics carefully: no weather information produced after the forecast issue may enter model inputs.
+- Timestamp columns include `t0` (decision time) and `target_start`. `t0` was empirically checked on 28,354 old test examples: **every issue hour was 08**.
+- All displayed issue/onset hours are **UTC**, not local time; local clock/seasonal interpretation requires explicit timezone conversion. For forecast horizon indexing, hour 1 = 09:00 UTC, hour 14 = 22:00 UTC. Beware off-by-one errors.
+- Masks are first-class: do not replace unobserved values with zero without retaining/using missingness masks.
+- Avoid leakage from future measured pollutants, reanalysis weather, future target masks, target-derived features, and globally fitted scalers.
+
+## 3. Data sources and acquisition history
+
+### 3.1 EEA air quality
+
+Source: European Environment Agency air-quality downloads, accessed through `https://eeadmz1-downloads-api-appservice.azurewebsites.net/ParquetFile/urls` (POST JSON). A historically tested request used fields `countries`, `cities`, `pollutants`, `dataset`, `aggregationType`, `dateTimeStart`, `dateTimeEnd`, `source`. The response was BOM-prefixed CSV-like text with header `ParquetFileUrl`, **not JSON**. It can return HTTP 200 with no URLs. A successful URL query **does not mean the returned Parquet contains the requested historical year**.
+
+Concrete HU tests for 2022 PM2.5:
+- `dataset=1, aggregationType=hour`: 13 URLs, including `https://eeadmz1batchservice02.blob.core.windows.net/airquality-p/HU/SPO-HU0057A_06001_100.parquet`.
+- `dataset=2, aggregationType=day`: 17 URLs from `airquality-p-e1a`.
+- `dataset=1, day`; `dataset=2, hour`; both `var` combinations: 0 URLs in that test.
+- Downloaded HU hourly Parquet for `HU0057A`: **14,398 rows**, `AggType=hour`, first rows from **2025-01-01**, **zero 2022 rows** despite querying for 2022.
+- Early combined HU cache `cache/clean/aq_HU_2021-12-29_2026-09-03_13stations.parquet` had 461,158 total rows, but actual observed PM2.5 was sparse in 2022–2024: **4,395 / 4,103 / 4,057** valid hourly observations across 13 stations, versus **103,225 in 2025** and **71,110 in partial 2026**. Individual station-years often had ~300–360 values rather than ~8,760; these were not full hourly series. This made HU historical data inappropriate for the desired consistent expanded study.
+- The user explicitly decided **not to require Hungary** in the expanded dataset: *use what is actually available from EEA*. Never silently fill missing years, and do not imply nominal date ranges equal coverage.
+- Expanded data provenance from one country `feature_names.json`: `aq_source = "EEA dataset=2 verified/E1a + dataset=1 UTD/E2a / ParquetFile/urls"`. Older combined data metadata reported `EEA dataset=1 / ParquetFile/urls`.
+- Quality control: **retain only EEA `Validity == 1`**, remove negative PM2.5, **no unconditional upper cutoff**. PM2.5/PM10 plausibility QC: if PM2.5 >= 50 µg/m³ and PM2.5 exceeds `1.5 * PM10 + 20 µg/m³`, flag PM2.5 as NaN. Verify exact implementation and log how many observations are dropped. High values may be genuine fires/dust episodes; do not remove merely because extreme.
+- Raw EEA tables may contain `Start`, `End`, `Value`, `AggType`; verify station IDs, pollutant codes, timestamps and units. Check duplicate measurements, DST/UTC, validity, station metadata and aggregation semantics.
+
+### 3.2 Weather
+
+- Historical weather: **Open-Meteo ERA5**.
+- Future weather: **Open-Meteo Previous Runs fixed-lead forecasts**; original pipeline described as `best_match`, lead 24h.
+- Future forecast missingness must be inspected; one DE example had `future_weather_missing_fraction = 0.833333` (five of six future weather features missing on average, depending on mask definition), while the old combined dataset's first rows had `0.0`. This is a significant distribution/coverage difference to investigate.
+- Weather forecast is not the same as subsequently observed meteorology. **For event cause diagnosis, use actual post-issue meteorology as retrospective evidence only**, not as input to the 08:00 forecast.
+
+## 4. Per-country processed dataset schema
+
+Example: `datasets_2022_2026/DE_previous_runs/processed/`.
+
+Observed DE dataset `samples_all_stations.npz`:
+```
+X_hist             (162912, 48, 10) float32
+X_hist_mask        (162912, 48, 10) float32
+X_weather_fc       (162912, 24, 6)  float32
+X_weather_fc_mask  (162912, 24, 6)  float32
+y                  (162912, 24)     float32
+y_mask             (162912, 24)     float32
+station_idx        (162912,)        int32
+t0                 (162912,)        datetime64[us]
+target_start       (162912,)        datetime64[us]
+```
+
+`sample_index.csv` per country has 8 fields: `station_id`, `decision_time_utc`, `target_start_utc`, `target_end_utc`, `history_missing_fraction_raw`, `future_weather_missing_fraction`, `target_valid_hours`, `target_missing_hours`. Sample DE start `2023-08-24T08:00:00+00:00`; not every country begins in 2022. The example DE record had 23/24 valid target hours.
+
+History features, exact order:
+```
+pm2_5, pm10, no2, o3,
+temperature_2m, relative_humidity_2m, pressure_msl,
+precipitation, wind_u_10m, wind_v_10m
+```
+Future weather features, exact order:
+```
+temperature_2m_fc, relative_humidity_2m_fc, pressure_msl_fc,
+precipitation_fc, wind_u_10m_fc, wind_v_10m_fc
+```
+
+`history_hours=48`, `horizon_hours=24`, `short_gap_interp_hours=2`. History: interpolate only short **internal** gaps; long gaps stay NaN, original-observation mask preserved. Future weather: no interpolation, missing remains NaN with mask. Target: no interpolation; `y_mask` used for masked training/evaluation. Stations retained even if optional covariates (PM10, NO2, O3) are entirely unavailable.
+
+## 5. Combined multi-country datasets
+
+### 5.1 Original combined context dataset
+
+`datasets/europe_previous_runs_context/processed/` contained:
+`context_feature_names.json`, `context_metadata.json`, `feature_names.json`, `multicountry_metadata.json`, `sample_index.csv`, `samples_all_stations.npz`, `stations.csv`.
+
+Observed NPZ shapes:
+```
+X_hist              (187500,48,10)
+X_hist_mask         (187500,48,10)
+X_weather_fc        (187500,24,6)
+X_weather_fc_mask   (187500,24,6)
+y                   (187500,24)
+y_mask              (187500,24)
+station_idx         (187500,)
+station_idx_global  (187500,)
+country_idx         (187500,)
+t0                  (187500,)
+target_start        (187500,)
+X_static_context    (187500,23)
+X_calendar_fc       (187500,24,29)
+```
+Metadata reported **9 countries** `HU, PL, RO, SI, SK, CZ, DE, AT, HR`, **311 stations**. Do not assume these remain the countries/stations in expanded data. Country index mappings must be read from metadata, not assumed alphabetic.
+
+Old static features (23): `latitude`, `longitude`; country one-hot `at, cz, de, hr, hu, pl, ro, si, sk, unknown`; station-type one-hot `background, industrial, traffic, unknown`; area-type one-hot `rural, rural_nearcity, rural_regional, rural_remote, suburban, unknown, urban`.
+
+Calendar features (29): `hour_sin`, `hour_cos`, `dow_sin`, `dow_cos`, weekday one-hots Monday–Sunday, `is_weekend`, `is_sunday`, `month_sin`, `month_cos`, month one-hots January–December, `doy_sin`, `doy_cos`. Derive from **target timestamps** known at issue time, never from observed future pollution.
+
+### 5.2 Expanded combined context dataset — current
+
+`datasets_2022_2026/europe_previous_runs_context/processed/samples_all_stations.npz` was verified to contain:
+```
+X_hist              (461194,48,10)
+X_hist_mask         (461194,48,10)
+X_weather_fc        (461194,24,6)
+X_weather_fc_mask   (461194,24,6)
+y                   (461194,24)
+y_mask              (461194,24)
+station_idx         (461194,)
+station_idx_global  (461194,)
+country_idx         (461194,)
+t0                  (461194,)
+target_start        (461194,)
+X_static_context    (461194,22)
+X_calendar_fc       (461194,24,29)
+```
+The 22 vs 23 static dimensions are expected if HU country indicator is absent, but **verify expanded `context_feature_names.json` before asserting the exact reason**. Expanded combined train/validation/test sample counts reported by TCN: **309,768 / 75,051 / 76,375**. Old counts: **130,903 / 28,243 / 28,354**.
+
+**Important path gotcha:** `--dataset-dir` takes the parent `datasets/.../europe_previous_runs_context`, while the actual NPZ lives inside `processed/`. A previous attempt to open `datasets/europe_previous_runs_context/samples_all_stations.npz` failed with FileNotFoundError; correct path includes `/processed/`.
+
+### 5.3 Combining datasets
+
+Use `build_multicountry_dataset.py` and `add_pm25_context_features.py` only after inspecting their actual argument interfaces. The exact invocation was not preserved in the available conversation. Validate every output array has equal sample count, station indices are globally consistent, sample_index rows align exactly with NPZ rows, and country mappings/static context are correct. Never simply concatenate country-local `station_idx` without remapping. Process country-by-country or chunk-by-chunk to prevent OOM. Persist metadata, source provenance and reproducibility parameters.
+
+## 6. Modeling history and results
+
+**All metrics are µg/m³ for PM2.5 where appropriate.** These are reported test results from user-provided logs, not rerun by Codex. Comparisons across old and expanded datasets are **not controlled apples-to-apples comparisons** because time windows, stations, seasonality, target distributions and possibly missingness differ. Comparisons within the same split are more meaningful. Check model output directories before treating them as final.
+
+### 6.1 Original dataset — GRU
+
+`train_pm25_gru.py`, representative settings: `--epochs 120 --batch-size 128 --hidden-size 96 --num-layers 2 --dropout 0.15 --lr 0.001`. Early stopping and LR reductions occurred.
+
+| Mode | Parameters | Best epoch | Test MAE | Test RMSE | Median AE |
+|---|---:|---:|---:|---:|---:|
+| calendar | 214,073 | 13 | 2.335455 | 3.868111 | 1.543755 |
+| static | 210,137 | 11 | **2.242562** | **3.717896** | **1.494651** |
+
+Note: both historical commands pointed at `results/europe_gru_context_calendar`, even though second run used `--context-mode static`; **output directory collision / overwriting risk**. Later diagnostics labeled a run `gru_static` at that path. Verify saved config/checkpoint, not directory name alone. Train losses continued decreasing while validation plateaued or worsened; early stopping selected earlier epochs.
+
+### 6.2 Original dataset — TCN
+
+`train_pm25_tcn.py` representative settings: `--channels 64 --levels 4 --kernel-size 3 --dropout 0.15 --batch-size 128 --epochs 120 --lr 0.001`. Logged TCN receptive field **61 steps** (verify derivation in implementation); 48-hour history. Four intended context modes: `none`, `static`, `calendar`, `all`.
+
+| Mode | Parameters | Best epoch | Test MAE | Test RMSE | Median AE |
+|---|---:|---:|---:|---:|---:|
+| none | 209,337 | 17 | 2.247988 | 3.748340 | 1.499015 |
+| static | 210,809 | 12 | 2.266069 | **3.711140** | 1.554379 |
+
+A TCN no-context run's terminal closed. Its result directory originally had only `best_model.pt`, `scalers.json`, `split.json`, not complete test prediction artifacts. A subsequent run reproduced/evaluated it. **Do not assume `best_model.pt` alone provides the predictions**; ensure evaluator can reconstruct or generate them safely. Some scripts may load checkpoint with `torch.load(..., weights_only=False)` and emit security FutureWarning; only load trusted project checkpoints, prefer safe loading when compatible.
+
+### 6.3 Original dataset — XGBoost baseline and diagnostics
+
+Baseline diagnostic run `results/europe_baselines_context_all` was labeled `xgboost` with prediction array `pred_xgboost`. Global original-data test comparison (each **668,766 valid hourly target labels**, same test sample alignment):
+
+| Model | MAE | RMSE | Median AE | Bias (pred−true) | Underprediction rate |
+|---|---:|---:|---:|---:|---:|
+| XGBoost | 2.3943 | 3.7768 | 1.6941 | +0.3342 | 0.3965 |
+| GRU static | **2.2426** | 3.7179 | **1.4947** | −0.2071 | 0.4766 |
+| TCN static | 2.2661 | **3.7111** | 1.5544 | +0.0536 | 0.4208 |
+| TCN none | 2.2480 | 3.7483 | 1.4990 | −0.3276 | 0.4733 |
+
+A global MAE near 2.25 does **not** imply useful peak prediction. Analyze conditional errors and threshold event detection.
+
+Original test true-hourly PM2.5 exceedance counts: ≥15: **60,823**; ≥25: **7,537**; ≥35: **1,447**; ≥50: **272**. Example recall at ≥25: XGBoost **0.1651**, GRU static **0.2212**, TCN static **0.1396**, TCN none **0.1191**. At ≥35 recall was at most ~0.054 for XGBoost, ~0.019 for GRU, ~0.012 for TCNs. At ≥50 GRU recall **0**, TCN static **0.0037**, TCN none **0.0074**, XGBoost **0.0441**. High-value underprediction was severe. Do not interpret high precision alone as success when recall is near zero.
+
+### 6.4 Expanded dataset — TCN
+
+Expanded 2022–2026 training command:
+```bash
+cd ~/pm25_forecasting
+source .venv_pm25/bin/activate
+python train_pm25_tcn.py \
+  --dataset-dir datasets_2022_2026/europe_previous_runs_context \
+  --out-dir results/europe_2022_2026_tcn_static \
+  --context-mode static \
+  --epochs 120 --batch-size 128 --channels 64 --levels 4 \
+  --kernel-size 3 --dropout 0.15 --lr 0.001
+```
+Reported complete results:
+
+| Mode | Best epoch | Test MAE | Test RMSE | Median AE | Status |
+|---|---:|---:|---:|---:|---|
+| none | 31 | 4.0161 | 7.5905 | **2.1012** | complete (from prior analysis of training log) |
+| static | 21 | **3.9781** | **7.5187** | 2.1280 | complete |
+| calendar | — | — | — | — | was running when last discussed |
+| all | — | — | — | — | was queued when last discussed |
+
+The static-context improvement vs none is small (~0.95% MAE and RMSE). Median AE is slightly better for none. Expanded static model had best validation MAE around **2.857**, but test MAE **3.978**: investigate split/time/season/station shift and label distribution before attributing gap to model capacity. Expanded dataset is much harder than the old test distribution, but cause of change is **not proven**. Do not invent calendar/all results; inspect logs/files.
+
+Suggested sequential launcher `train_all_tcn_contexts.sh`:
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$HOME/pm25_forecasting"
+source .venv_pm25/bin/activate
+mkdir -p results
+for MODE in none static calendar all; do
+  OUT="results/europe_2022_2026_tcn_${MODE}"
+  echo "START $MODE $(date)"
+  /usr/bin/time -v python train_pm25_tcn.py \
+    --dataset-dir datasets_2022_2026/europe_previous_runs_context \
+    --out-dir "$OUT" --context-mode "$MODE" \
+    --epochs 120 --batch-size 128 --channels 64 --levels 4 \
+    --kernel-size 3 --dropout 0.15 --lr 0.001 \
+    2>&1 | tee "${OUT}_training.log"
+  echo "FINISH $MODE $(date)"
+done
+```
+Runs strictly sequentially; `pipefail` stops on failure; preserve distinct output directories and logs. If training is interrupted, do not silently overwrite an existing best checkpoint; inspect resume semantics.
+
+## 7. Resource failures and solutions
+
+### 7.1 CPU RAM / OOM
+
+The first expanded TCN attempt was killed with shell message `Killed`. `/usr/bin/time -v` reported **signal 9**, peak RSS **6,946,148 kB (~6.6 GiB)** after ~26s, suggesting system/WSL memory limit or OOM killer. Do not claim GPU VRAM was the cause without evidence. A subsequent memory-reworked script got to model forward with RSS **3,267,232 kB (~3.1 GiB)**; this supports that the RAM reduction worked at least through initialization, not necessarily that the full training completed. Avoid materializing multiple float64 copies, eager full-dataset tensors on GPU, repeated train/val/test copies, large DataFrame intermediates, and per-worker dataset replication. Consider lazy memory-mapped or chunked access, appropriate float32, explicit garbage collection only when useful, small DataLoader workers, and profiling peak RSS. Note: compressed NPZ cannot be directly memory-mapped in the same way as `.npy`; a memory-conscious format migration may help but preserve schema and reproducibility.
+
+### 7.2 CUDA architecture mismatch
+
+With the wrong Python/PyTorch (outside venv), CUDA initialization warned: MX350 sm_61 unsupported by installed torch, supported architectures sm_70 through sm_120; forward pass crashed at `torch.cat` with `torch.AcceleratorError: CUDA error: no kernel image is available for execution on the device`. The user confirmed **they were not in the venv**. First response should be to activate `.venv_pm25` and verify torch CUDA architecture, **not rewrite the model**. Compatible older test: PyTorch `2.5.1+cu118`, CUDA `11.8`, GPU `NVIDIA GeForce MX350`, actual GPU matrix multiplication succeeded.
+
+### 7.3 Other operational lessons
+
+- Long jobs can lose terminal output; log with `tee`, preferably also machine-readable metrics/history and resolved run config.
+- Keep separate `out-dir` per model and mode; avoid accidental overwrite.
+- Do not confuse train/validation sample count with **valid hourly label count**. A test with 28,354 daily samples can have 668,766 valid hourly labels due to missing targets.
+- Report seeds, hardware, runtime, early-stopping selection metric, optimizer/scheduler, best epoch, and training state.
+- FutureWarning about unsafe `torch.load` is not the cause of training failure; treat checkpoint trust separately.
+
+## 8. Diagnostics: what was built and learned
+
+### 8.1 `diagnose_pm25_models.py`
+
+Original command:
+```bash
+python diagnose_pm25_models.py \
+  --dataset-dir datasets/europe_previous_runs_context \
+  --run xgboost=results/europe_baselines_context_all \
+  --run gru_static=results/europe_gru_context_calendar \
+  --run tcn_static=results/europe_tcn_context_static \
+  --run tcn_none=results/europe_tcn_context_none \
+  --out-dir results/pm25_model_diagnostics
+```
+It aligned 28,354 test samples per model, evaluated 668,766 valid labels, global metrics and threshold event metrics. Inspect current implementation for plotting, per-hour, per-country, and output file details. Never compare models unless `t0`, station IDs, test indices and target masks are identically aligned.
+
+### 8.2 `diagnose_pm25_onsets.py`
+
+Question: are high PM2.5 misses driven by pollution increases **after** the 08:00 issue, or by high pollution already visible at 08:00? A historical run aligned four models on the old dataset. Among true high *target-hour* observations, post-issue onset fractions were:
+
+| Threshold (µg/m³) | True target hours | Post-issue onset fraction | Mean issue PM2.5 | Mean issue→target change |
+|---|---:|---:|---:|---:|
+| 15 | 60,823 | 47.54% | 15.6682 | +4.2253 |
+| 25 | 7,537 | 79.57% | 18.6955 | +13.3332 |
+| 35 | 1,447 | 89.50% | 20.1185 | +27.1109 |
+| 50 | 272 | 88.60% | 21.9964 | +57.6631 |
+
+Median first threshold crossing was 1, 6, 7, 11 forecast hours respectively. Another historical episode-level analysis reportedly found **83.2% of distinct ≥25 episodes** and **90.8% of ≥35/≥50 episodes** began after 08:00. **Episode counts and target-hour counts have different denominators**: never merge these fractions or claim they are identical. Examples previously noted: `DESL012` ~9.12→298.65, `CZ0SROR` ~9.2→219.6; these require raw-source QC before causal interpretation.
+
+At ≥25, GRU static for pre-existing high events: 1,540 target hours, MAE **11.5404**, persistence MAE **7.8285**, event recall **0.4214**; post-issue onset: 5,997 target hours, MAE **14.4891**, persistence MAE **16.3626**, recall **0.1698**. This shows **even some already-high cases are handled worse than persistence**, whereas models can beat persistence on newly rising cases while still substantially underpredicting them. The comparison is conditional on observed future targets, not a deployment-time event classifier.
+
+**Crucial conceptual distinction:** “post-issue onset” does not automatically mean “unpredictable.” Atmospheric precursors and forecast meteorology may contain predictive signals. Conversely, unexpected fires/local sources cannot be inferred from future measurements at issue time. Separate hindsight classification from operational forecastability.
+
+### 8.3 `diagnose_pm25_event_causes.py` — expanded dataset
+
+Historical command:
+```bash
+python diagnose_pm25_event_causes.py \
+  --dataset-dir datasets_2022_2026/europe_previous_runs_context \
+  --run tcn_static=results/europe_2022_2026_tcn_static \
+  --out-dir results/europe_2022_2026_event_causes
+```
+Output: aligned **76,375/76,375** static TCN test predictions; processed **461,194** total daily samples; **449,624 usable** for rise extraction; **286,493 rises (63.7%)** under a broad event definition. The prior script was described as using an increase of at least **3 µg/m³ and 25%** relative to 08:00; **verify exact code, NaN behavior and event logic**. The denominator is usable station-days, not unique atmospheric episodes. Do not call all 3 µg/m³ increases anomalous.
+
+Full expanded dataset rise severity (all usable station-days, not just test):
+
+| Rise bin µg/m³ | Count | Median rise | Mean rise | Median peak | Median onset horizon h | Median peak horizon h | Median issue PM2.5 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 3–5 | 54,696 | 3.987 | 3.925 | 10.786 | 12 | 15 | 6.870 |
+| 5–10 | 98,609 | 7.000 | 7.184 | 15.540 | 10 | 14 | 8.300 |
+| 10–15 | 53,028 | 12.000 | 12.174 | 21.970 | 10 | 14 | 9.730 |
+| 15–25 | 45,569 | 18.600 | 19.014 | 30.300 | 10 | 14 | 11.143 |
+| 25–40 | 20,688 | 30.190 | 30.938 | 45.113 | 11 | 14 | 13.800 |
+| 40+ | 13,903 | 54.757 | 65.268 | 77.000 | 11 | 14 | 17.554 |
+
+Reported median rise rates for these bins: **0.262, 0.494, 0.871, 1.363, 2.196, 4.164 µg/m³/h** respectively (verify exact rate definition). Typical peak horizon ~14 corresponds to **22:00 UTC**, consistent with potential evening/night meteorological mechanisms but **not proof of any cause**. Peak horizon can differ from onset horizon; event extraction must be audited for baseline choice, threshold crossing, and missing hours.
+
+Heuristic signature counts from that run:
+
+| Signature | Count | Median rise | Median peak |
+|---|---:|---:|---:|
+| unclassified | 187,136 | 9.400 | 19.972 |
+| humidity_rise | 67,443 | 9.000 | 18.400 |
+| precipitation_present | 44,509 | 8.000 | 16.100 |
+| low_wind | 10,306 | 11.000 | 22.200 |
+| humid_stagnant | 7,310 | 12.718 | 25.100 |
+
+**Counts may overlap** if signature flags are non-exclusive: verify before summing or treating them as mutually exclusive classes. Precipitation presence is not a demonstrated cause of a PM2.5 increase; humidity may affect hygroscopic growth/optical sensors or atmospheric mixing, and low wind may indicate stagnation. These are weak correlates, not causal labels. An unclassified majority means no robust mechanism was identified.
+
+Expanded static TCN **test-set model error conditional on observed rise magnitude**:
+
+| Rise bin | Test station-days | Mean hourly MAE within sample | Median sample MAE | Bias | Median underprediction at observed peak | Fraction peak underpredicted by ≥10 |
+|---|---:|---:|---:|---:|---:|---:|
+| 3–5 | 9,248 | 1.844 | 1.572 | +0.284 | 2.627 | 0.007 |
+| 5–10 | 15,459 | 2.862 | 2.388 | −0.480 | 5.388 | 0.109 |
+| 10–15 | 8,346 | 4.373 | 3.686 | −1.536 | 9.797 | 0.481 |
+| 15–25 | 7,568 | 6.315 | 5.351 | −3.088 | 15.420 | 0.806 |
+| 25–40 | 3,560 | 9.300 | 7.838 | −5.593 | 24.519 | 0.931 |
+| 40+ | 2,345 | 16.520 | 13.234 | −12.767 | 46.090 | 0.981 |
+
+This is a **strong conditional failure pattern**, not proof that the model is uniformly poor. Selection by observed peak creates retrospective conditioning; when diagnosing deployment value, also report false alarms, calibration, and metrics on all forecast cases.
+
+Reported outputs included `events.csv`, `severity_summary.csv`, `signature_summary.csv`, `onset_hour_summary.csv`, `model_by_rise_bin.csv`, `model_event_metrics.csv`, `country_summary.csv`, `station_summary.csv`, `top_events.csv`, and plots; verify filenames against actual code and files. `events.csv` is intended as one row per station-day/forecast issue with rise and covariate descriptors.
+
+## 9. The critical unsolved scientific problem: what causes the rises?
+
+The project must go beyond asking whether TCN predicts spikes. The user wants **empirical explanation** of both moderate and extreme post-08:00 increases: fires? fog/humidity? combustion? traffic? boundary-layer collapse? transport? dust? precipitation-related artifacts? industrial sources? instrument/QC errors? Do not assert one explanation without evidence.
+
+Current processed NPZ contains future **PM2.5 targets** and future **weather forecasts**, but **does not contain actual future PM10/NO2/O3 observations**. The history has PM10/NO2/O3 only before issue time. Therefore the present `diagnose_pm25_event_causes.py` cannot robustly distinguish smoke, traffic/combustion, dust, or humidity artifacts. This limitation must be prominently disclosed.
+
+### 9.1 Next-stage retrospective event enrichment
+
+Build a reproducible, bounded-memory extractor that:
+1. Reads existing `events.csv` and maps each station/date/time to raw or cleaned **EEA PM2.5, PM10, NO2, O3** observed hourly trajectories covering 08:00 through next-day 08:00 (optionally 24h before and after).
+2. Reuses existing local downloaded EEA cache first. **Discover actual cache locations and schema** before downloading anything. Do not issue one network request per event; batch by country/station/date, cache downloads and retry safely.
+3. Aligns all pollutant series by UTC, checks EEA validity, aggregation, units, gaps, and station identity. Missing pollutant values remain missing; never assume zero or absence of emissions.
+4. Joins **actual** post-issue weather (humidity, temperature, wind speed/direction, precipitation, pressure), explicitly tagged as *retrospective observations/reanalysis*, and retains forecast weather separately for predictability studies.
+5. Computes at baseline, onset, peak, and event end: PM2.5/PM10 ratio (only when valid and denominator positive), changes in PM10/NO2/O3, humidity and wind changes, wind components/direction, precipitation, event duration, peak rise, rise rate, repeated night patterns, and missingness/QC flags.
+6. Calculates spatial coherence among geographically close stations using metadata coordinates and time windows; compare neighboring station trajectories and possible propagation. Define spatial/time thresholds explicitly and evaluate sensitivity. Do not infer a plume trajectory from sparse stations without corroboration.
+7. Stratifies all rises: 3–5, 5–10, 10–15, 15–25, 25–40, 40+, with station-specific/seasonal percentile anomaly measures as an additional lens. A 5 µg/m³ rise from 3 differs from 5 on a 40 baseline.
+8. Produces auditable per-event plots and summaries, event clusters/signature categories with **uncertainty/unknown** class, and tables by country, station, season, UTC/local hour, pollutant ratios, QC, and spatial coherence.
+9. For fire attribution, optionally cross-reference independent satellite hotspots/fire radiative power, smoke plumes, and wind transport with correct dates/locations; do not label an event as fire-caused solely because PM2.5 rose.
+10. Builds reproducible controls: non-event station-days matched by station, season, hour, baseline and meteorology. Quantify associations and confounding, not just cherry-picked top events.
+
+### 9.2 Scientific cautions
+
+- Evening/night increases may reflect boundary-layer collapse or domestic heating; local 22:00 can differ by timezone and daylight-saving season.
+- High relative humidity can cause particle hygroscopic growth or optical PM sensor bias, but EEA station instruments vary; **verify instrument type** before attributing humidity artifacts.
+- PM2.5 and PM10 co-rise is not uniquely smoke or dust; NO2/O3 are imperfect combustion/photochemical indicators.
+- Some extremely large values may be genuine wildfire/industrial events or faulty measurements; audit raw QC, adjacent hours, PM10 consistency, neighboring stations, and sensor metadata.
+- Do not equate post-08:00 increase with “a fire started at 10:00.” Earlier discussion explicitly noted an unforeseen fire after issuance would be fundamentally difficult to forecast, but the observed median peak is much later and the causes are unknown.
+- Separate **causal diagnosis using future observations** from **operational forecasting using only issue-time information**. No hindsight features in training.
+
+## 10. Evaluation framework Codex should implement/maintain
+
+At minimum, for each model and the same aligned test subset:
+- Global masked MAE, RMSE, median AE, signed bias, MAE distribution and tail quantiles; counts of valid station-days and hourly labels.
+- Hour-of-horizon metrics (1–24), UTC hour and season/month; country, station, station type, area type.
+- Error by true concentration bins and observed rise bins; report count, bias, underprediction ≥5/≥10, peak error and peak timing.
+- Threshold event precision, recall, F1, false alarms, missed-event severity and lead-time; thresholds 15, 25, 35, 50 µg/m³ plus sensitivity analysis. Report both hourly and **distinct-episode** definitions separately.
+- Compare **last-observed persistence**, diurnal/seasonal persistence, simple autoregressive/linear baselines, XGBoost, GRU and TCN. Persistence must use the value actually available at 08:00, not later observations.
+- Pre-existing-high vs post-issue onset comparisons and rise magnitude. Event-onset definition must be explicit and resistant to missing observations.
+- Distribution shift checks: train/val/test season and year coverage, station overlap, country mix, valid-label fraction, concentration tails, future weather missingness, and missing AQ covariates.
+- Confidence intervals via station/day/episode-aware bootstrap rather than treating 24 adjacent hourly targets as independent. Use robust paired model comparisons.
+- Predictive uncertainty and calibration if probabilistic forecasting is added; do not interpret deterministic predictions as calibrated risk.
+- Per-station and per-event time-series visualizations, including input history, target, predictions, forecast meteorology and retrospectively observed explanatory covariates.
+
+**Leakage warning:** If splitting by sample index after mixing countries/dates, inspect whether train/validation/test boundaries are truly chronological. Daily windows overlap in their 48h histories and 24h targets; ensure no target leakage across split boundaries. Station-level generalization is a separate experiment from future-time generalization; label them clearly. Fit all scalers/encoders on training only. Test must remain untouched for hyperparameter selection.
+
+## 11. Concrete commands and inspections
+
+Inspect expanded NPZ safely (loading a large compressed NPZ can allocate memory; access keys sequentially):
+```bash
+cd ~/pm25_forecasting
+source .venv_pm25/bin/activate
+python - <<'PY'
+import numpy as np
+p='datasets_2022_2026/europe_previous_runs_context/processed/samples_all_stations.npz'
+with np.load(p, allow_pickle=False) as z:
+    for k in z.files:
+        a=z[k]
+        print(f'{k:25s} {a.shape} {a.dtype}')
+PY
+```
+Inspect country index and metadata:
+```bash
+python - <<'PY'
+import json, pathlib
+p=pathlib.Path('datasets_2022_2026/europe_previous_runs_context/processed')
+for n in ['feature_names.json','context_feature_names.json','context_metadata.json','multicountry_metadata.json']:
+    q=p/n
+    if q.exists():
+        print('\n',q)
+        print(json.dumps(json.loads(q.read_text()),indent=2)[:10000])
+PY
+```
+Verify time of issue from model predictions:
+```bash
+python - <<'PY'
+import numpy as np, pandas as pd
+p='results/europe_tcn_context_none/test_predictions.npz'
+with np.load(p,allow_pickle=False) as z:
+    print(z.files)
+    t=pd.to_datetime(z['t0_test'])
+    print(pd.Series(t.hour).value_counts().sort_index())
+PY
+```
+For a completed expanded static run, use the cause diagnostic command in §8.3. After all four expanded runs complete, rerun the diagnostic with separate `--run` entries if the script supports repeated flags (historically supported): `tcn_none`, `tcn_static`, `tcn_calendar`, `tcn_all`. Verify output files exist first.
+
+## 12. Codex engineering protocol
+
+1. **Read this file and inspect the repository** before changing anything. Start with `git status`, `git log -5 --oneline`, `find`, `rg`, CLI `--help`, dataset metadata and current results. Treat this file as historical research memory, not a guaranteed snapshot of current code.
+2. **Do not rewrite a working pipeline unnecessarily.** Propose small, testable patches; identify exact changed files and why.
+3. Preserve array names/shapes/dtypes, feature order, time conventions, masks, station/global ID mapping, scaler metadata, prediction alignment and output compatibility unless a versioned migration is agreed.
+4. Memory-aware by default. The expanded dataset is ~461k daily samples with substantial dense 48×10 and 24×6 tensors. Avoid duplicate arrays and huge joins. Add progress reporting and resume/checkpoint support for long processing.
+5. Every new CLI should have `--help`, sensible defaults, configurable paths, validation, deterministic behavior when practical, actionable error messages, and bounded memory. Never hard-code a single country, station, or fixed 2025 date range.
+6. Make run outputs immutable/uniquely named; record command, resolved config, code revision, dataset metadata/hash or manifest, seed, metrics, and prediction indices. Never overwrite a different context-mode run in the same output directory.
+7. Distinguish **train/validation/test** and **all-data retrospective event analysis**. For cause analysis, use all eligible historical station-days if scientifically appropriate; for model error comparisons, restrict to exact held-out test indices and masks.
+8. Avoid downloading already cached data. Check licenses/terms and provenance of EEA/Open-Meteo/external fire data.
+9. Include unit tests for: time horizon off-by-one; mask and NaN handling; per-country station-index remapping; duplicate station/timestamp handling; rise-bin boundaries; 08:00 baseline availability; onset vs peak detection; all four context modes; prediction alignment; and memory-safe small synthetic runs.
+10. If a change touches scientific definitions, document them and ideally provide before/after statistics. Never silently change QC thresholds or evaluation denominators.
+11. Do not claim causation based on correlations or heuristic labels. Clearly distinguish **observed**, **inferred**, **hypothesized**, and **unverified**.
+12. If requested to implement an entire feature, deliver a complete runnable script or coherent patch, not scattered copy-paste fragments. The user has explicitly asked for complete scripts in previous interactions.
+13. Provide exact shell commands to run/test, with virtualenv activation, inputs, outputs and expected artifacts. The user prefers direct actionable commands over generic suggestions.
+14. Long-running training or large downloads should not be launched automatically without explicit approval; small smoke tests and dry runs are encouraged.
+15. If evidence is missing, say what is missing and inspect code/logs rather than inventing an explanation or experiment result.
+
+## 13. Known unresolved questions and audit checklist
+
+- What are the exact expanded dataset countries/stations and coverage by year? HU was intentionally deprioritized; inspect actual metadata.
+- Are EEA hourly series genuinely hourly throughout 2022–2024 or sparse/aggregated in some countries? Validate with observed-value counts, not filename date ranges.
+- Are 2022–2026 labels and weather forecasts temporally aligned without look-ahead leakage? What does Previous Runs `fixed_weather_lead_hours=24` actually guarantee for an 08:00 issue?
+- Why do some DE samples have future weather missing fraction 0.833333? Is it source availability, column mapping, or data processing?
+- Is the expanded val→test gap caused by different seasons, dates, countries, station coverage, data quality or model overfitting?
+- What exactly are the 22 expanded static features? Verify context feature names and station metadata.
+- Do `calendar` and `all` expanded runs have finished metrics? Do not infer them from earlier run status.
+- Is the TCN receptive-field claim of 61 consistent with 48-step inputs and padding/cropping? Check for unwanted look-ahead.
+- Are very high measured PM2.5 peaks credible? Check raw EEA validity, PM10, neighbors, instrumentation, and sensor changes.
+- How much of rise severity can be forecast from 08:00 meteorology vs only explained retrospectively?
+- Are rises dominated by regular evening cycles, regional transport, local emissions, humidity effects, or isolated anomalies? Quantify with actual future covariates and spatial controls.
+- How do simple persistence/diurnal baselines compare on **pre-existing high pollution**, where some learned models performed worse?
+- Does static context truly help at matched seeds/uncertainty, or is <1% difference noise?
+- Are original GRU static artifacts mislabeled/overwritten because of shared output directory?
+- Are there selection biases from retained stations, target valid hours, optional pollutant availability, and data coverage across years?
+
+## 14. Recommended immediate Codex first session
+
+Ask Codex:
+
+> Read `AGENTS.md` and inspect the current repository without modifying files. Inventory all data preparation, EEA/Open-Meteo acquisition, modeling, evaluation and event-diagnostic scripts; enumerate CLI arguments and exact input/output schemas; inspect expanded 2022–2026 dataset metadata and all four TCN result directories. Compare actual repository state with this document, flag inaccuracies and missing files, and produce a prioritized plan to build a memory-efficient, provenance-preserving second-stage EEA PM10/NO2/O3 + observed-weather + spatial-coherence event enrichment pipeline. Do not launch full training or network downloads. First propose tests and a small single-country/single-month smoke run.
+
+---
+
+## 15. Interpretation and provenance notes
+
+This document combines **explicit terminal outputs**, **prior discussion of scripts/commands**, and **research recommendations**. Exact numeric tables in §§3–8 are historical user-provided results; recommendations in §§9–14 are plans, not completed experiments. In particular, the raw-AQ cause attribution stage and fire-source verification **have not been shown completed**. The earlier conversation generated scripts, but not all generated files were demonstrated to be present in the user's local repository. Always check. Keep this AGENTS.md updated as verified work progresses, adding dates, commit hashes, dataset manifests and links to run summaries.
+

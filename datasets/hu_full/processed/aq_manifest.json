@@ -1,0 +1,8 @@
+{
+  "aq_clean_file": "/home/balazs/pm25_forecasting/cache/clean/aq_HU_2024-12-31_2026-09-03_13stations.parquet",
+  "start": "2025-01-03",
+  "end": "2026-09-01",
+  "data_start": "2024-12-31T22:00:00+00:00",
+  "data_end": "2026-09-03T01:00:00+00:00",
+  "country": "HU"
+}

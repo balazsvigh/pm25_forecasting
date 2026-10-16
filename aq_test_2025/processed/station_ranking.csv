@@ -1,0 +1,13 @@
+station_id,lat,lon,pm2_5_hours,pm2_5_coverage,pm10_hours,no2_hours,o3_hours,station_name,station_type,area_type,covariate_hours
+HU0026A,48.24722,20.6164,2112,1.0,2112,2111,2112,"""Kazincbarcika""",background,urban,6335
+HU0029A,46.08028,18.21112,2112,1.0,2112,2048,2112,"""Pecs Boszorkany""",background,suburban,6272
+HU0030A,46.07111,18.22529,2112,1.0,2112,2112,0,"""Pecs Szabadsag""",traffic,urban,4224
+HU0033A,46.97611,18.93611,2100,0.9943181818181818,2100,2100,2100,"""Dunaujvaros""",industrial,urban,6300
+HU0024A,47.68528,17.63944,2093,0.9910037878787878,2093,2093,0,"""Gyor Szent Istvan""",traffic,urban,4186
+HU0025A,47.67611,17.64974,2076,0.9829545454545454,2080,2079,2080,"""Gyor Ifjusag""",background,urban,6239
+HU0039A,47.79,18.74612,2076,0.9829545454545454,2076,2026,2076,"""Esztergom""",background,urban,6178
+HU0044A,48.47389,21.21168,2075,0.9824810606060606,2075,0,2075,"""Hernadszurdok""",background,rural,4150
+HU0022A,47.43083,19.18418,2056,0.9734848484848485,2039,2056,2056,"""Budapest Gilice""",background,suburban,6151
+HU0034A,47.09111,17.90112,2055,0.9730113636363636,2055,2055,2055,"""Veszprem""",background,suburban,6165
+HU0057A,46.26661,20.15305,1959,0.9275568181818182,1959,1959,0,"""Szeged2""",background,urban,3918
+HU0017A,47.86667,19.93333,1943,0.9199810606060606,1943,0,0,"""Nyirjes""",background,rural,1943

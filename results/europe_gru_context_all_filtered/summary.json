@@ -1,0 +1,36 @@
+{
+  "context_mode": "all",
+  "static_context_dim": 23,
+  "calendar_context_dim": 29,
+  "best_epoch": 4,
+  "best_val_mae": 3.538665533065796,
+  "test": {
+    "mae": 2.3735973834991455,
+    "rmse": 3.83024525642395,
+    "median_absolute_error": 1.6737291812896729,
+    "n": 596808
+  },
+  "train_seconds": 715.1871007770096,
+  "device": "cuda",
+  "config": {
+    "dataset_dir": "datasets/europe_previous_runs_context_filtered",
+    "out_dir": "results/europe_gru_context_all_filtered",
+    "train_frac": 0.7,
+    "val_frac": 0.15,
+    "epochs": 120,
+    "batch_size": 128,
+    "hidden_size": 96,
+    "num_layers": 2,
+    "station_emb_dim": 8,
+    "dropout": 0.15,
+    "context_mode": "all",
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "grad_clip": 1.0,
+    "patience": 15,
+    "num_workers": 0,
+    "loss": "huber",
+    "huber_delta": 1.0,
+    "seed": 42
+  }
+}

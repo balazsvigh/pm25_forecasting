@@ -1,0 +1,7 @@
+{
+  "source": "Open-Meteo Previous Runs API",
+  "previous_day": 1,
+  "fixed_lead_hours": 24,
+  "forecast_model": "best_match",
+  "chunk_days": 120
+}

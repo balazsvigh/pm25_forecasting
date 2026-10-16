@@ -1,0 +1,21 @@
+{
+  "aq_clean_file": "/home/balazs/pm25_forecasting/cache/clean/aq_PL_2024-12-29_2026-09-03_50stations.parquet",
+  "start": "2025-01-01",
+  "end": "2026-09-01",
+  "data_start": "2024-12-29T22:00:00+00:00",
+  "data_end": "2026-09-03T01:00:00+00:00",
+  "country": "PL",
+  "eea_quality_control": {
+    "validity_policy": "keep only Validity == 1 when field is present",
+    "negative_values": "dropped",
+    "upper_value_cutoff": null,
+    "pm25_pm10_plausibility_qc": {
+      "enabled": true,
+      "ratio_max": 1.5,
+      "margin_ug_m3": 20.0,
+      "minimum_pm25_for_rule_ug_m3": 50.0,
+      "action": "set flagged PM2.5 to NaN; do not clip or replace"
+    },
+    "note": "No arbitrary absolute PM2.5 upper cutoff is applied. Cross-pollutant QC only removes gross PM2.5/PM10 inconsistencies."
+  }
+}

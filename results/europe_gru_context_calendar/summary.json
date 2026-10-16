@@ -1,0 +1,36 @@
+{
+  "context_mode": "static",
+  "static_context_dim": 23,
+  "calendar_context_dim": 0,
+  "best_epoch": 11,
+  "best_val_mae": 3.5150420665740967,
+  "test": {
+    "mae": 2.2425620555877686,
+    "rmse": 3.717895746231079,
+    "median_absolute_error": 1.4946513175964355,
+    "n": 668766
+  },
+  "train_seconds": 994.6947532689956,
+  "device": "cuda",
+  "config": {
+    "dataset_dir": "datasets/europe_previous_runs_context",
+    "out_dir": "results/europe_gru_context_calendar",
+    "train_frac": 0.7,
+    "val_frac": 0.15,
+    "epochs": 120,
+    "batch_size": 128,
+    "hidden_size": 96,
+    "num_layers": 2,
+    "station_emb_dim": 8,
+    "dropout": 0.15,
+    "context_mode": "static",
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "grad_clip": 1.0,
+    "patience": 15,
+    "num_workers": 0,
+    "loss": "huber",
+    "huber_delta": 1.0,
+    "seed": 42
+  }
+}
