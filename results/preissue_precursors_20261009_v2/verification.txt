@@ -1,0 +1,1 @@
+11 tests passed: six precursor tests, three replication tests and two uncertainty tests. Counts, unique rows, within-station/month baseline-only controls, feature validity and missingness, warning/common-cohort denominators, cluster support and interval ordering verified. Figure visually inspected. Original inputs were read only.

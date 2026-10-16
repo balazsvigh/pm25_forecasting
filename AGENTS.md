@@ -895,3 +895,64 @@ preserved. The earlier §21 note that the 2026 replication was not run is now
 superseded. A future neighbor-input experiment must use only observations
 available at/before 08 UTC and require a separately authorized training run.
 
+## 23. Verified pre-issue precursor diagnostic — 2026-10-09
+
+Implemented/run `diagnose_pm25_precursors.py`; reproduction and limitations:
+`PREISSUE_PRECURSORS.md`. Canonical outputs:
+`results/preissue_precursors_20261009_v2/report.md` and CSVs/figure.
+12 PL/DE/CZ January/July2025 and2026 cases; 22,191 station-days, 13,324 rises,
+10,795 matched event/control pairs, 180 stations. January2025 train and
+July2025 validation processed first; unchanged definitions applied to2026
+confirmation. The2026 outcomes were previously inspected, so do not describe
+this as a pristine untouched test or future fitted-model generalization.
+No fitting/model inference/training/downloads. Inputs and earlier outputs read
+only. Initial failed output folder preserved; v2 is the completed run.
+
+Definitions saved before extraction. AQ: 3-hour medians ending-lag minus the
+3-hour median ending-lag-6; >=2 original finite observations in each window.
+Lags0/1/3h, neighbors25/50/100km, >=2 usable same-country neighbors from the
+combined station selection. Reads raw cleaned AQ month-by-month in Arrow
+batches, including neighbor days missing usable source events. Neighborhood
+mean change and fraction rising >=3 and>=25% of earlier median (floor1).
+Forecast features: fixed mean leads19–24 minus1–6, >=4 finite each; precipitation
+sum only with24/24. No future measured pollution, ERA5, observed peak timing,
+or retrospective neighborhood labels enter features/matching. Reporting and
+forecast release/delivery timestamps are absent: observation-cutoff delay
+sensitivity does not certify real-time availability. Forecast timing remains
+provisional fixed-lead metadata; raw/source QC inherited, wind units uncertain.
+
+Controls rematched without ERA5: same station/month, nearest lag1 PM2.5 recent
+median within±5, earliest date tie, replacement. Regression-to-the-mean and
+selection/confounding remain; this does not prove incremental information
+beyond full local history. 500 crossed station/3-day-block matched intervals,
+fixed matching, >=5 stations and blocks, unadjusted multiple comparisons.
+
+Both primary lag1/50km neighbor mean-change and rising-fraction matched
+intervals include zero in **all12 cases**; local PM2.5 morning-change intervals
+also span zero throughout. Fixed neighbor-majority warning catches4.8–18.8%
+of2026 rises among available days, false-alarm rates5.0–23.0%. Signal coverage
+PL41.6–42.1%, CZ67.7–72.3%, DE76.5–76.9%; missing neighborhoods remain unknown.
+On identical available local/neighbor days, neighbor precision divided by
+rise prevalence is0.52–1.07. High precision can reflect high event prevalence.
+These are station-day rises, not hourly concentration exceedances. Point rule
+metrics have no confidence intervals. Full severity/delay/distance sensitivity
+is exported, with common-cohort comparisons separate from all-available rates.
+
+An isolated primary forecast-RH association: PL/January2026 event-minus-control
++3.89pp, unadjusted approximate95%CI[+0.75,+6.83]; not replicated evidence across
+development/countries. Do not choose a feature solely from inspected test.
+No consistent early neighborhood warning under these definitions; no evidence
+yet to justify neighbor-input training. This does not imply inherent
+unpredictability or exclude other windows/transport mechanisms. Future studies
+must establish incremental development-data value and real-time availability.
+
+Outputs: frozen definitions, per-case features/counts/splits, distributions and
+missingness, matched pairs, associations by six rise bins, warning confusion
+counts/precision/recall/false alarms for rise>=3/5/10/15/25/40, common-cohort
+prevalence/lift, provenance, report and inspected primary figure. Main run3:34,
+peak RSS595,812KiB (~582MiB), short additional common-cohort postprocessing.
+11 tests passed (6 precursor,3 replication,2 uncertainty); checks verified
+unique rows, counts, station/month matching, feature missingness, warning/common
+cohort denominators, bootstrap support and interval ordering. Future AQ
+perturbation and observation-delay exclusion explicitly tested.
+

@@ -1,0 +1,31 @@
+{
+  "observation_lags_hours": [
+    0,
+    1,
+    3
+  ],
+  "neighbor_radii_km": [
+    25,
+    50,
+    100
+  ],
+  "min_neighbors": 2,
+  "window": "three-hour medians, >=2 observations each; recent ends -lag, early ends -lag-6",
+  "matching": "same station/month; lag1 recent PM25 median caliper5; closest then earliest date; replacement; no weather matching",
+  "primary_features": [
+    "local_pm2_5_delta_lag1",
+    "local_pm10_delta_lag1",
+    "local_no2_delta_lag1",
+    "local_o3_delta_lag1",
+    "neighbor_mean_delta_50km_lag1",
+    "neighbor_rising_fraction_50km_lag1",
+    "forecast_temperature_2m_delta",
+    "forecast_relative_humidity_2m_delta",
+    "forecast_precipitation_total"
+  ],
+  "forecast": "mean lead19..24 minus lead1..6, >=4 observed forecasts each; precipitation sum requires24/24",
+  "fixed_warnings": "neighbor rising fraction >=.5 with >=2 usable neighbors; neighbor/local trend rise>=3 and >=25% of early median, floored at1",
+  "uncertainty": "500 crossed station/3-day UTC blocks; matched event/control weights; fixed matching, min5 stations and blocks",
+  "test_status": "2026 previously inspected; fixed-definition temporal confirmation, not untouched test",
+  "limits": "These are selected station-day associations, not fitted prediction skill or causal attribution. The 2026 data have already been inspected in earlier diagnostics; confirmation is temporal replication, not a pristine untouched test. Fixed definitions are recorded before extracting any 2026 precursor results. Multiple exploratory features/bins have unadjusted intervals; no feature selection, tuning or training is performed. Temporal observation cutoffs do not certify delivery by issuance: reporting/revision latency is unknown. Forecast caches use previous_day1 fixed-lead metadata, but do not retain release/delivery timestamps; forecast availability remains provisional. ERA5 and future measured pollution never enter features or matching. Source event labels retain their three-hour 06\u201308 baseline and retrospective future peak. Matching on the pre-issue baseline can induce regression-to-the-mean; association does not imply additional skill beyond local history. Same-country, selected-station neighborhoods omit cross-border and unavailable stations. Clean-cache QC is inherited; independent validity/instrument verification is unresolved. Missing signals are unknown, never zero. January and July are two-month comparisons, not full annual seasonality."
+}
