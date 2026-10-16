@@ -1,0 +1,38 @@
+{
+  "common_labels": 1808096,
+  "test_samples": 76375,
+  "missing_persistence_samples": 34,
+  "stale_persistence_samples": 1002,
+  "paired_mae_full_minus_temperature_only": -0.27625914279121555,
+  "date_cluster_bootstrap_ci95": [
+    -0.32986686262236276,
+    -0.22910352193848954
+  ],
+  "bootstrap_replicates": 1000,
+  "caveat": "Date-cluster interval does not capture training-seed variability or long multi-day dependence. Single-seed comparison.",
+  "smoke_only": false,
+  "provenance": [
+    {
+      "path": "/home/balazs/pm25_forecasting/datasets_experiments/weather_complete_20261008/processed/cohort_manifest.json",
+      "bytes": 2363,
+      "mtime_ns": 1791488619405410194,
+      "sha256": "fa501535bd98859e52dc6f8444f35d12cd3a1def240d7b2efc23cf717f59ef2b"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/compare_pm25_weather_inputs.py",
+      "bytes": 7132,
+      "mtime_ns": 1791488593867389230,
+      "sha256": "227342dd4b0b99a27e955fb8eafd03e8d24fdd24543134aaaa1fefe7379a5c83"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/weather_comparison_20261008/full/test_predictions.npz",
+      "bytes": 11551765,
+      "mtime_ns": 1791495463261755815
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/weather_comparison_20261008/temperature_only/test_predictions.npz",
+      "bytes": 11545961,
+      "mtime_ns": 1791493361500971062
+    }
+  ]
+}

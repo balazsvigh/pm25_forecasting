@@ -637,3 +637,44 @@ final report: `comparison/report.md` inside that root.
 Original full expanded datasets and result directories were not changed.
 Operational forecast availability/publication-delay auditing remains pending.
 
+## 19. Verified completed weather-input comparison — 2026-10-08
+
+User ran the prepared GPU launcher. Read both saved summaries and comparison
+outputs in `results/weather_comparison_20261008/`. Both modes completed on CUDA;
+best epochs temperature-only 16, full 13; validation MAE 3.084592 / 2.904679.
+Original prepared cohort and split remained identical between modes.
+
+Common 1,808,096 hourly labels (76,375 test station-days):
+- Temperature-only: MAE 4.412042, RMSE 8.510532, median AE 2.304112,
+  bias -1.115686.
+- Full forecast weather: MAE 4.135783, RMSE 7.890084, median AE 2.132873,
+  bias -1.454960.
+- Persistence: MAE 5.438450, RMSE 9.719987, median AE 2.984326,
+  bias +0.549482.
+
+Full weather lowers MAE by 0.276259 (~6.26%) and RMSE by ~7.29% versus
+forecast-temperature-only. Paired issue-date bootstrap 95% interval for
+MAE(full)-MAE(temperature-only): [-0.329867, -0.229104] µg/m³. This is a
+single-seed result; date resampling does not capture training-seed variation
+or long multi-day episode dependence. Overall signed bias is more negative
+with full weather despite lower absolute error; improved MAE does not mean
+improved aggregate bias.
+
+At >=25, full versus temperature-only hourly precision 0.7773 / 0.7391,
+recall 0.5126 / 0.5047. On future exceedance hours with issue baseline <25,
+recall improves 0.2084 -> 0.2471; high-hour MAE 15.3052 -> 14.6396.
+Full still misses ~75% of these retrospectively defined crossing hours.
+Already-high baseline/true-high hour MAE: full 14.4333 vs persistence 11.9625.
+For true values >=50, full MAE 30.8091 vs persistence 27.5451, indicating
+remaining conditional failure despite better full-weather global scores.
+
+Original expanded static TCN common-label MAE was 3.978172 (section 16),
+lower than the restricted full-weather cohort model's 4.135783 (~3.96% gap).
+The evaluation examples are matched; training periods/sample counts differ.
+This does not establish a causal benefit of older data or of missing inputs,
+but provides no evidence that discarding older incomplete-weather history
+improves the benchmark. Retain original expanded static model as the current
+best evaluated static TCN of these experiments. Extra forecast variables
+help within the restricted cohort; availability defects remain worth auditing,
+and event enrichment is still needed to investigate rise mechanisms.
+
