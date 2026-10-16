@@ -1,0 +1,94 @@
+{
+  "alignment": "exact NPZ row order, station index, issue time, targets and masks verified",
+  "test_samples": 76375,
+  "target_labels": 1808661,
+  "common_labels": 1808096,
+  "missing_persistence_samples": 34,
+  "stale_persistence_samples": 1002,
+  "max_persistence_age_hours": 47.0,
+  "test_stations_unseen_in_train": [
+    "HR0045A"
+  ],
+  "temporal_boundaries": {
+    "train_start": "2022-01-01T08:00:00.000000",
+    "train_end": "2025-04-07T08:00:00.000000",
+    "val_start": "2025-04-08T08:00:00.000000",
+    "val_end": "2025-12-18T08:00:00.000000",
+    "test_start": "2025-12-19T08:00:00.000000",
+    "test_end": "2026-09-01T08:00:00.000000",
+    "train_samples": 309768,
+    "val_samples": 75051,
+    "test_samples": 76375
+  },
+  "previous_split_last_target_end": {
+    "train": "2025-04-08 08:00:00",
+    "val": "2025-12-19 08:00:00"
+  },
+  "provenance": [
+    {
+      "path": "/home/balazs/pm25_forecasting/datasets_2022_2026/europe_previous_runs_context/processed/samples_all_stations.npz",
+      "bytes": 617432769,
+      "mtime_ns": 1789505439474007415
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/datasets_2022_2026/europe_previous_runs_context/processed/sample_index.csv",
+      "bytes": 55741453,
+      "mtime_ns": 1789502347830743310
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/datasets_2022_2026/europe_previous_runs_context/processed/feature_names.json",
+      "bytes": 2985,
+      "mtime_ns": 1789505439532280964,
+      "sha256": "27137629de9794ee8f54c698939ffedde1a767f4d305aa451bb14675c846941c"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/audit_pm25_expanded.py",
+      "bytes": 19341,
+      "mtime_ns": 1791485463324937525,
+      "sha256": "cdff2d244d3698c326ea0ed0d28597a6f565a57c10b18b146b625db572b09450"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/europe_2022_2026_tcn_none/split.json",
+      "bytes": 348,
+      "mtime_ns": 1789507331624491351,
+      "sha256": "9fb6dd9f54486b64266cf1e2d60201ffcb94dc4157f8e9fc512635d3117b8fe1"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/europe_2022_2026_tcn_none/summary.json",
+      "bytes": 1025,
+      "mtime_ns": 1789522708333960961,
+      "sha256": "b4478a595d1a07d99c5513b86665246a743f1698ab569c3907f130ca8da008ef"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/europe_2022_2026_tcn_none/test_predictions.npz",
+      "bytes": 11556082,
+      "mtime_ns": 1789522708333331648
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/europe_2022_2026_tcn_static/split.json",
+      "bytes": 348,
+      "mtime_ns": 1789522720394252833,
+      "sha256": "9fb6dd9f54486b64266cf1e2d60201ffcb94dc4157f8e9fc512635d3117b8fe1"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/europe_2022_2026_tcn_static/summary.json",
+      "bytes": 1033,
+      "mtime_ns": 1789534426431730876,
+      "sha256": "a43dc7fa586e1379e311c5d9f406f4f475d4b0c90bfaaefe8675ae75414049c6"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/europe_2022_2026_tcn_static/test_predictions.npz",
+      "bytes": 11554883,
+      "mtime_ns": 1789534426428002381
+    }
+  ],
+  "command": [
+    "audit_pm25_expanded.py",
+    "--out-dir",
+    "results/europe_2022_2026_audit_20261008_v2"
+  ],
+  "versions": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3"
+  }
+}

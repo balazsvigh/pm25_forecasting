@@ -1,0 +1,111 @@
+PM2.5 expanded dataset audit
+
+{
+  "alignment": "exact NPZ row order, station index, issue time, targets and masks verified",
+  "test_samples": 76375,
+  "target_labels": 1808661,
+  "common_labels": 1808096,
+  "missing_persistence_samples": 34,
+  "stale_persistence_samples": 1002,
+  "max_persistence_age_hours": 47.0,
+  "test_stations_unseen_in_train": [
+    "HR0045A"
+  ],
+  "temporal_boundaries": {
+    "train_start": "2022-01-01T08:00:00.000000",
+    "train_end": "2025-04-07T08:00:00.000000",
+    "val_start": "2025-04-08T08:00:00.000000",
+    "val_end": "2025-12-18T08:00:00.000000",
+    "test_start": "2025-12-19T08:00:00.000000",
+    "test_end": "2026-09-01T08:00:00.000000",
+    "train_samples": 309768,
+    "val_samples": 75051,
+    "test_samples": 76375
+  },
+  "previous_split_last_target_end": {
+    "train": "2025-04-08 08:00:00",
+    "val": "2025-12-19 08:00:00"
+  },
+  "provenance": [
+    {
+      "path": "/home/balazs/pm25_forecasting/datasets_2022_2026/europe_previous_runs_context/processed/samples_all_stations.npz",
+      "bytes": 617432769,
+      "mtime_ns": 1789505439474007415
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/datasets_2022_2026/europe_previous_runs_context/processed/sample_index.csv",
+      "bytes": 55741453,
+      "mtime_ns": 1789502347830743310
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/datasets_2022_2026/europe_previous_runs_context/processed/feature_names.json",
+      "bytes": 2985,
+      "mtime_ns": 1789505439532280964,
+      "sha256": "27137629de9794ee8f54c698939ffedde1a767f4d305aa451bb14675c846941c"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/audit_pm25_expanded.py",
+      "bytes": 19341,
+      "mtime_ns": 1791485463324937525,
+      "sha256": "cdff2d244d3698c326ea0ed0d28597a6f565a57c10b18b146b625db572b09450"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/europe_2022_2026_tcn_none/split.json",
+      "bytes": 348,
+      "mtime_ns": 1789507331624491351,
+      "sha256": "9fb6dd9f54486b64266cf1e2d60201ffcb94dc4157f8e9fc512635d3117b8fe1"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/europe_2022_2026_tcn_none/summary.json",
+      "bytes": 1025,
+      "mtime_ns": 1789522708333960961,
+      "sha256": "b4478a595d1a07d99c5513b86665246a743f1698ab569c3907f130ca8da008ef"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/europe_2022_2026_tcn_none/test_predictions.npz",
+      "bytes": 11556082,
+      "mtime_ns": 1789522708333331648
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/europe_2022_2026_tcn_static/split.json",
+      "bytes": 348,
+      "mtime_ns": 1789522720394252833,
+      "sha256": "9fb6dd9f54486b64266cf1e2d60201ffcb94dc4157f8e9fc512635d3117b8fe1"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/europe_2022_2026_tcn_static/summary.json",
+      "bytes": 1033,
+      "mtime_ns": 1789534426431730876,
+      "sha256": "a43dc7fa586e1379e311c5d9f406f4f475d4b0c90bfaaefe8675ae75414049c6"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/europe_2022_2026_tcn_static/test_predictions.npz",
+      "bytes": 11554883,
+      "mtime_ns": 1789534426428002381
+    }
+  ],
+  "command": [
+    "audit_pm25_expanded.py",
+    "--out-dir",
+    "results/europe_2022_2026_audit_20261008_v2"
+  ],
+  "versions": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3"
+  }
+}
+
+Global comparison (common hourly labels):
+      model dimension group       n      mae     rmse  median_ae      bias
+       none       all   all 1808096 4.016183 7.591108   2.101006 -1.017671
+     static       all   all 1808096 3.978172 7.519387   2.127902 -0.854603
+persistence       all   all 1808096 5.438450 9.719987   2.984326  0.549482
+
+Split concentration distributions:
+dimension group  valid_labels      mean     maximum  negative_labels     q0.5      q0.9     q0.95     q0.99     q0.999  ge15_count  ge15_fraction  ge25_count  ge25_fraction  ge35_count  ge35_fraction  ge50_count  ge50_fraction
+    split train       7136523 12.722435 1017.979980                0 9.280187 25.700001 34.500000 59.599998 108.800003     1947157       0.272844      760382       0.106548      345988       0.048481      126597       0.017739
+    split   val       1772522  9.398535  434.415985                0 7.447180 17.427500 22.608999 38.299999  74.099998      256895       0.144932       67450       0.038053       24054       0.013570        7029       0.003966
+    split  test       1808661 12.768107  969.000000                0 8.900000 26.407330 36.200001 63.799999 120.099998      473441       0.261763      202286       0.111843       98860       0.054659       37646       0.020814
+
+Definitions and limitations:
+Persistence: latest originally observed finite PM2.5 within the 48h history, ending at 08 UTC. Age is reported. All models use the intersection of valid target and finite prediction labels. High-event categories compare each target hour with the last-observed issue baseline; these are retrospective hourly crossings, not distinct episodes. Forecast missingness comes from forecast masks; historical masks describe original observations, whereas finite values may include short-gap interpolation. Source publication delays and weather run availability are not certified by this audit. Seasonal differences are descriptive, not a causal explanation of the validation/test gap. Target end at the next split issue time warrants an availability audit; overlapping observed histories alone do not imply leakage. Large NPZ identity uses size/mtime rather than a content hash; small metadata and script files use SHA256.

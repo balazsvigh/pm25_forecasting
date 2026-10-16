@@ -479,3 +479,62 @@ Ask Codex:
 
 This document combines **explicit terminal outputs**, **prior discussion of scripts/commands**, and **research recommendations**. Exact numeric tables in §§3–8 are historical user-provided results; recommendations in §§9–14 are plans, not completed experiments. In particular, the raw-AQ cause attribution stage and fire-source verification **have not been shown completed**. The earlier conversation generated scripts, but not all generated files were demonstrated to be present in the user's local repository. Always check. Keep this AGENTS.md updated as verified work progresses, adding dates, commit hashes, dataset manifests and links to run summaries.
 
+## 16. Verified expanded-dataset audit — 2026-10-08
+
+Implemented `audit_pm25_expanded.py`; four synthetic tests in
+`tests/test_audit_pm25_expanded.py` pass, including original-observation
+persistence, missing values, station misalignment rejection, an end-to-end
+small dataset and output overwrite rejection. No training or downloads.
+
+Canonical audit output: `results/europe_2022_2026_audit_20261008_v2/`.
+See `report.md`, `audit.json`, six CSV tables and `resource_usage.txt`.
+An initial audit directory is retained; all six result tables match exactly.
+Run used `.venv_pm25/bin/python`, 37.18 seconds and peak RSS 809,260 KiB
+(~790 MiB). Dense NPZ members are streamed into temporary mmap-backed files;
+chunked scans release mapped pages on Linux, and temporary files are cleaned.
+No git repository was available for recording a revision; input size/mtime
+and small-file SHA256 provenance are recorded instead.
+
+Verified split samples: 309,768 / 75,051 / 76,375; station counts:
+297 / 298 / 298. `HR0045A` occurs in validation/test but not training.
+None/static prediction issue times, station indices, targets and target masks
+match dataset test rows exactly. Of 1,808,661 valid test labels,
+1,808,096 are shared by both models and persistence. Persistence uses the
+last originally observed finite PM2.5 within the 48h history ending at 08 UTC;
+34 test station-days have no such observation and 1,002 use an earlier hour
+(maximum age 47h). Common-label MAE / RMSE:
+- TCN none: 4.016183 / 7.591108.
+- TCN static: 3.978172 / 7.519387.
+- Persistence: 5.438450 / 9.719987.
+
+True hourly concentration >=25 fractions: train 10.655%, validation 3.805%,
+test 11.184%; >=50 fractions: 1.774%, 0.397%, 2.081%. These descriptive
+shifts are consistent with a harder test distribution, not proof of the
+cause of the validation/test error gap. Valid target maxima by split:
+1,017.98 / 434.42 / 969.00 µg/m³, requiring raw-source plausibility checks.
+
+Forecast RH, pressure, precipitation and both wind components are entirely
+missing in processed 2022–2023 samples, partially missing in January 2024,
+and complete from February 2024 onward. Their aggregate training missingness
+is 59.467%, versus 0% in validation/test. Forecast temperature training
+missingness is 1.925%. The audit does not establish whether source coverage
+or acquisition/column mapping caused this discontinuity. Test historical
+O3 original-observation missingness is 79.806%.
+
+At >=25 on shared labels, static precision/recall are 0.7754/0.5771;
+persistence 0.5917/0.6113. Static recall on hourly future exceedances with
+last-observed baseline <25 is 0.2848. Conditional MAE on true high hours
+whose baseline was already >=25 is 12.7517 static versus 11.9625 persistence.
+These are retrospective hourly categories, not distinct-episode statistics.
+
+Split issue times are disjoint, but each preceding split's final target ends
+at the next split's first issue time. Publication-delay/availability semantics
+still need auditing; this observation does not alone prove leakage.
+
+Reproduce in a new directory (existing output directories are rejected):
+```bash
+source .venv_pm25/bin/activate
+python -m unittest discover -s tests -p 'test_audit_pm25_expanded.py'
+python audit_pm25_expanded.py --out-dir results/europe_2022_2026_audit_new
+```
+
