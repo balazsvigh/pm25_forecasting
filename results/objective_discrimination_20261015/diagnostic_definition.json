@@ -1,0 +1,22 @@
+{
+  "truth_threshold": 25,
+  "budgets": [
+    0.001,
+    0.005,
+    0.01,
+    0.02,
+    0.05,
+    0.1
+  ],
+  "extra_budget": "baseline native25 empirical FPR in each cohort",
+  "tie_policy": "deterministic score>=cutoff, keep all ties, no interpolation/randomization; maximum attainable recall under same FP-count ceiling",
+  "cohorts": [
+    "all",
+    "winter",
+    "spring",
+    "summer",
+    "autumn"
+  ],
+  "scores": "unscaled concentration forecasts and last originally observed history PM25; not probabilities",
+  "limits": "Retrospective in-sample validation ranking, with checkpoints already selected by these validation labels. Cohort-specific cutoffs chosen on the same data are descriptive/optimistic, not calibrated deployment thresholds. Original frozen point25 screen remains failed. Common labels for all3 models exclude missing persistence baselines. Single paired seed; no test evaluation. Conditional station/3-day-block CIs fix full-cohort selected cutoffs; cutoffs are NOT reselected and FPRs need not stay matched in resamples. No confidence intervals for AUC/AP or oracle matched-budget maxima. No calibration/model fitting or new weight/checkpoint search."
+}

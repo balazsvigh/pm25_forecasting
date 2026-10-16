@@ -1184,3 +1184,66 @@ counts; not representative independent episodes). Four unit tests passed;
 all partition/count/denominator/CI support and input-preservation checks passed.
 Plots inspected. Main1:40, peakRSS416,368KiB (~407MiB), shorttiming followup.
 
+## 28. Verified validation discrimination audit —2026-10-15
+
+User authorized matched false-alarm/precision–recall comparison with persistence.
+Implemented/run `audit_pm25_discrimination.py`; instructions
+`DISCRIMINATION_AUDIT.md`. Canonical
+`results/objective_discrimination_20261015/report.md`. No fitting, training,
+model inference, downloads or test evaluation. Original outputs and failed
+frozen screening gates unchanged; this is a separate descriptive diagnostic.
+
+Truth≥25, continuous concentration scores (not probabilities). Overall and
+UTC issue-month seasons. Identical common labels across baseline/weighted/
+persistence:2,452,608 hours,238,999 high,103,649 usable days. Original full
+validation2,454,686 hours:2,078 hours/120 days excluded for missing persistence.
+1,412 total validation days have a stale finite baseline (retained with age).
+Rechecked source y/mask/time/station alignment; reused independent Oct14 source-
+history-mask issue-baseline certification only after every certified input was
+verified unchanged. No future test predictions read.
+
+Exact tied-score curves; no random tie splitting/interpolation. Six fixed
+FPR ceilings0.1/0.5/1/2/5/10%, plus each cohort's empirical baseline native25
+FPcount ceiling. Choose maximum attainable recall at/below that integer ceiling;
+report achieved FPR and cutoff. Persistence can leave unused budget due to ties.
+These cohort-selected cutoffs are retrospective/optimistic, not deployed
+thresholds or changes to the physical true≥25 target. Validation already used
+for checkpoint selection; no pristine generalization claim.
+
+At pooled baseline-native ceiling2.049%:recall baseline57.67%,weighted55.82%,
+persistence38.92%. At fixed2%:57.23/55.33/38.51%. Weighted loses at all pooled
+0.1–2% ceilings; essentially ties5%, gains0.63pp at10%. Weighted diagnostic
+cutoff27.41 at baseline ceiling versus baseline~25; native25 recall gains do
+not imply better low-FPR identification. Do not adopt this cutoff operationally.
+
+Winter-native ceiling7.675%:baseline68.39%,weighted65.91%,persistence54.06%.
+Weighted worse at every examined winter ceiling. Spring/autumn mixed by budget.
+Summer point gains across examined ceilings; AP.2210→.2402, native-ceiling
+recall10.27→11.84% (persistence5.44%). Conditional summer recall CI spans zero.
+Both TCNs beat persistence at all examined matched budgets/cohorts.
+Overall AP.7308→.7240, AUC.9477→.9485; winter AP.8018→.7909.
+AP depends on prevalence (winter26.8%,summer0.9%); compare models within cohort.
+AUC alone conceals low-FPR and seasonal tradeoffs. Not a uniform score offset:
+57.0% of common forecasts raised, median+.166µg/m³, ranking changes unevenly.
+Retain baseline reference; no support for stronger global weighting/full rerun.
+
+500 crossed station/3-day block bootstrap draws at FIXED full-cohort selected
+cutoffs give conditional recall/FPR contrasts. At native pooled ceiling,
+weighted−baseline recall−1.85pp CI[−3.43,−0.14]. Cutoffs not reselected and FPRs
+not held matched within draws. These are NOT CIs for optimal matched-budget
+maxima, ROC AUC/AP, seed variability or test performance. Do not overstate.
+
+Artifacts:common coverage, ROC AUC/noninterpolatedAP/native25 confusion counts,
+105 exact matched-budget operating points/cutoffs, recall differences, score
+shifts, conditional paired intervals, full compressed tied-score curve counts,
+inspected ROC/PR figures (plotting only thinned), frozen diagnostic definition,
+provenance and report. Five unit tests passed (hand-calculated tied AUC/AP,
+no tie splitting, additive-shift invariance, score/FP ceiling validation,
+paired bootstrap identity). Output checks verified all curve counts/endpoints/
+order/AP/AUC,105 actual TP/FP budget points, source/cohort sums, CI ordering,
+input preservation and unchanged failed screen.21.17s, peakRSS477,584KiB (~466MiB),
+short plot-margin refinement. Future direction:separate calibrated exceedance
+warnings from concentration point forecasts with chronological development
+calibration/evaluation separation; no probability fit or new training done here.
+
+
