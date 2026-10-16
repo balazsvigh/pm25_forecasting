@@ -1263,3 +1263,24 @@ caches, tensors, checkpoints, per-example outputs, environments and credential
 folders remain on disk and ignored; Git is not their backup. No source/model
 result or frozen protocol rewritten; no training, inference or downloads.
 README.md documents scope, research status and reproduction references.
+
+## 30. Ongoing Git workflow and future website —2026-10-16
+
+User preference:from now on, keep committing when needed. Commit completed,
+reviewable logical changes after relevant checks; do not wait for another commit
+request. Use descriptive messages and report the commit plus validation. Avoid
+committing unrelated user edits. Keep credentials and bulky generated artifacts
+ignored, preserve existing scientific results and frozen protocols, and do not
+push/publish without authorization. This preference does not authorize new full
+training, downloads, changing scientific acceptance gates or test-set tuning.
+Future commits record actual current edits, unlike the initial15-commit
+milestone reconstruction.
+
+The user anticipates a small website later; no site build, stack, hosting or
+publication is requested yet. Keep outputs suitable for a lightweight read-only
+historical forecast/results demo before claiming live operational forecasts.
+Current scientific reference remains unweighted staticTCN. Next research direction
+is a separately specified development-only exceedance-probability calibration
+study with chronological calibration/evaluation separation; no fitting launched
+by recording this preference. Real-time input availability and operational
+forecasting remain unresolved and must be explicit in a future site.

@@ -41,3 +41,8 @@ Important limitations:
 - AGENTS sections through27: feat(diagnostics): examine rescued highs and added false alarms
 - AGENTS sections through28: feat(diagnostics): compare discrimination at matched false-alarm budgets
 - AGENTS sections through29: docs: document reconstructed Git history and artifact boundaries
+
+The first15 commits are the milestone capture described above. Subsequent
+commits record ordinary current development. The user has requested that
+completed logical changes continue to be committed after relevant checks;
+pushing or publishing remains separate.
