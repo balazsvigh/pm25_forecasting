@@ -758,3 +758,87 @@ calipers. Full European seasonal replication, instrument/raw QC audits,
 station-specific seasonal anomaly measures and independent fire attribution
 are still future work; no retrospective fields were added to training inputs.
 
+## 21. Verified six-case seasonal enrichment replication — 2026-10-09
+
+Implemented `replicate_pm25_event_enrichment.py`,
+`pm25_replication_uncertainty.py`, `plot_pm25_event_replication.py` and
+`EVENT_REPLICATION.md`. Ran PL/DE/CZ January and July 2025 sequentially,
+using existing `enrich_pm25_events.py` and local caches only. No training or
+downloads. Original PL/January-2026 pilot/model/dataset artifacts preserved.
+
+Canonical report: `results/event_replication_202501_202507_20261009_v2/report.md`.
+Six immutable case outputs/logs are under
+`results/event_replication_202501_202507_20261009/cases/` and its parent.
+Initial run: 7:03.19, peak RSS 556,076 KiB (~543 MiB). Refined
+summary/inference run reused cases: 1:14.09, 543,968 KiB (~531 MiB).
+
+Case source-usable days / rises / control matches:
+- PL January: 1,550 / 1,166 / 634; July: 1,538 / 859 / 705.
+- DE January: 3,097 / 1,926 / 1,549; July: 3,100 / 1,051 / 983.
+- CZ January: 916 / 795 / 214; July: 923 / 757 / 237.
+Total 11,124 days, 6,554 rises, 4,322 matched rises, 180 unique stations.
+Prepared-country samples absent from source events by case: PL Jan/Jul 0/6,
+DE 3/0, CZ 14/7. Do not treat these selected rises as unique episodes.
+
+Replication spatial classification is stricter than the pilot summary:
+>=2 same-country neighbors, each with >=12 paired observed future hours,
+finite baseline/near-peak changes. Shared majority >=50% of usable neighbors
+have >=3 µg/m³ and >=25% rise within +/-2h of the local peak; partial support
+is >0 but <50%; no_neighbor_rise is exactly zero support with adequate
+neighbors, not proof of an isolated source. Insufficient neighborhoods stay
+unknown. Radii 25/50/100 km. At 50 km, shared-majority fractions of **all rises**:
+CZ Jan/Jul 0.591/0.524, DE 0.574/0.426, PL 0.360/0.270.
+Unknown fractions: CZ 0.287/0.259, DE 0.242/0.269, PL 0.570/0.587.
+No-neighbor-rise fractions: CZ 0.034/0.067, DE 0.062/0.146,
+PL 0.034/0.058. Sparse/selected stations and borders limit interpretation.
+
+All six matched PM10 mean event-minus-control changes are positive with
+95% intervals excluding zero. Means (Jan/Jul): PL 25.50/12.30,
+DE 13.88/12.42, CZ 19.20/12.28 µg/m³. NO2, O3 and RH evidence varies by
+country/month; DE has zero O3 pairs, not zero ozone. Causes remain unknown.
+Seasonal PM10 mean-change contrast (July minus January) is -13.20 in PL,
+95% CI [-21.70,-6.24]; DE/CZ contrasts have intervals spanning zero.
+DE NO2 contrast -8.68, CI [-15.93,-1.41]. These are two-month, selected
+association contrasts, not annual seasonality estimates or attribution.
+
+Uncertainty: 500 crossed station/3-day UTC-block bootstrap replicates,
+feature-specific available cases. Matched pairs share station and event/control
+block weights; shared blocks count once. Seasonal contrasts share station
+weights across months, with month-specific block draws. Fixed matching;
+no rematching. Omit intervals with <5 stations or <5 blocks or insufficient
+usable resamples. This approximate method does not remove confounding,
+represent model-seed variability, or fully capture long episodes.
+
+TCN predictions reconstructed using the trusted original expanded static
+checkpoint, saved scalers, unchanged architecture, CPU inference only.
+**January 2025 is training; July 2025 is validation, used for early stopping.**
+These are diagnostic reconstructions, not held-out results. Root diagnostic
+files carry model_split on every row; errors by severity/spatial group and
+joint severity × spatial strata are separate tables. Peak-underprediction
+and >=10 underprediction fractions have uncertainty estimates when supported.
+The two inference runs produced exactly identical predictions.
+
+Outputs include coverage, observed changes, spatial summaries, matched and
+seasonal associations, diagnostic predictions/errors, jointly stratified
+model errors, enriched rises with split/spatial labels, matched dates,
+provenance, resource usage, report and two inspected summary figures.
+Five tests passed in `tests/test_replicate_pm25_event_enrichment.py` and
+`tests/test_pm25_replication_uncertainty.py`. Output verification covered
+counts/unique rows, category denominators, unknown causes, split labels,
+interval ordering and prediction reproducibility.
+
+Reproduce (new output directory):
+```bash
+source .venv_pm25/bin/activate
+python replicate_pm25_event_enrichment.py --out-dir results/event_replication_new
+```
+Reuse completed immutable cases for a new summary:
+```bash
+python replicate_pm25_event_enrichment.py \
+  --reuse-case-root results/event_replication_202501_202507_20261009/cases \
+  --out-dir results/event_replication_summary_new
+```
+For independent model-error evaluation of the same month pair, January/July
+2026 lie in the current held-out test window; that replication has not been
+run here. Event sources, raw/instrument QC and fire evidence remain unresolved.
+

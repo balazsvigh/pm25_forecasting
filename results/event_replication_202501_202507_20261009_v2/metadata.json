@@ -1,0 +1,159 @@
+{
+  "cases": [
+    {
+      "case": "PL_202501",
+      "country": "PL",
+      "month": "2025-01",
+      "prepared_days": 1550,
+      "enriched_days": 1550,
+      "missing_source_days": 0,
+      "rises": 1166,
+      "stations": 50,
+      "matched_rises": 634
+    },
+    {
+      "case": "PL_202507",
+      "country": "PL",
+      "month": "2025-07",
+      "prepared_days": 1544,
+      "enriched_days": 1538,
+      "missing_source_days": 6,
+      "rises": 859,
+      "stations": 50,
+      "matched_rises": 705
+    },
+    {
+      "case": "DE_202501",
+      "country": "DE",
+      "month": "2025-01",
+      "prepared_days": 3100,
+      "enriched_days": 3097,
+      "missing_source_days": 3,
+      "rises": 1926,
+      "stations": 100,
+      "matched_rises": 1549
+    },
+    {
+      "case": "DE_202507",
+      "country": "DE",
+      "month": "2025-07",
+      "prepared_days": 3100,
+      "enriched_days": 3100,
+      "missing_source_days": 0,
+      "rises": 1051,
+      "stations": 100,
+      "matched_rises": 983
+    },
+    {
+      "case": "CZ_202501",
+      "country": "CZ",
+      "month": "2025-01",
+      "prepared_days": 930,
+      "enriched_days": 916,
+      "missing_source_days": 14,
+      "rises": 795,
+      "stations": 30,
+      "matched_rises": 214
+    },
+    {
+      "case": "CZ_202507",
+      "country": "CZ",
+      "month": "2025-07",
+      "prepared_days": 930,
+      "enriched_days": 923,
+      "missing_source_days": 7,
+      "rises": 757,
+      "stations": 30,
+      "matched_rises": 237
+    }
+  ],
+  "uncertainty": {
+    "method": "crossed station / UTC 3-day-block bootstrap (pigeonhole); matched pairs use event and control block weights once each, shared block once",
+    "replicates": 500,
+    "block_days": 3,
+    "min_clusters_per_dimension": 5,
+    "seed": 42
+  },
+  "spatial_definition": {
+    "minimum_usable_neighbors": 2,
+    "minimum_paired_hours_per_neighbor": 12,
+    "shared": ">=50% usable neighbors rise",
+    "no_neighbor_rise": "zero rises among >=minimum usable neighbors; not proof of an isolated source",
+    "partial": "some but <50% support",
+    "unknown": "insufficient usable same-country neighbors"
+  },
+  "model_limitation": "January 2025 training, July 2025 validation: reconstructed checkpoint predictions are not held-out evaluation. Validation influenced early stopping.",
+  "provenance": [
+    {
+      "path": "/home/balazs/pm25_forecasting/results/event_replication_202501_202507_20261009/cases/PL_202501/metadata.json",
+      "bytes": 26690,
+      "mtime_ns": 1791537770058539395,
+      "sha256": "0db5571a9164bad6b2e78315b42a133c93dd62e22a5ef4ae3d571585ff486489"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/event_replication_202501_202507_20261009/cases/PL_202507/metadata.json",
+      "bytes": 26689,
+      "mtime_ns": 1791537801756307333,
+      "sha256": "7b0efb990bbd949cea5c67532b573c1af6fdf9bbe4fb547f4711e7e5cd6a226a"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/event_replication_202501_202507_20261009/cases/DE_202501/metadata.json",
+      "bytes": 50598,
+      "mtime_ns": 1791537891571327058,
+      "sha256": "91eb27973aa28b7b2158500bc87e655f71481ee1cb713e1b3a1c88eeb0e767b9"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/event_replication_202501_202507_20261009/cases/DE_202507/metadata.json",
+      "bytes": 50597,
+      "mtime_ns": 1791538018168546916,
+      "sha256": "0d176984f5c8fca73dd6ed2094a71b33ec8ef8713adce45b02391c25aa532818"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/event_replication_202501_202507_20261009/cases/CZ_202501/metadata.json",
+      "bytes": 18048,
+      "mtime_ns": 1791538064319688780,
+      "sha256": "a9b0869617e464fcc138ba00a602e0793d89f431fc038ff7383ebfe3ce4c5009"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/event_replication_202501_202507_20261009/cases/CZ_202507/metadata.json",
+      "bytes": 18048,
+      "mtime_ns": 1791538090996069013,
+      "sha256": "88cece5eb7fad08217f83e7d5a9ca17e03dcb3afc92a893b170feb50afe08788"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/europe_2022_2026_tcn_static/best_model.pt",
+      "bytes": 870690,
+      "mtime_ns": 1789529533726254577,
+      "sha256": "f9220d62fed972e9bba47c7fb95236f9aeec2088614e4d22b47379b3d7f48e46"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/europe_2022_2026_tcn_static/summary.json",
+      "bytes": 1033,
+      "mtime_ns": 1789534426431730876,
+      "sha256": "a43dc7fa586e1379e311c5d9f406f4f475d4b0c90bfaaefe8675ae75414049c6"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/europe_2022_2026_tcn_static/scalers.json",
+      "bytes": 3358,
+      "mtime_ns": 1789522722052436611,
+      "sha256": "6e890dc6af9667d805a05cf524fda05c51fe271f3155e05ac33579b7963a5dcf"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/replicate_pm25_event_enrichment.py",
+      "bytes": 21429,
+      "mtime_ns": 1791538341847482791,
+      "sha256": "e4712dee268e3134f79c6f1f93b82126912cf27e1611548c1d7878ed769e341f"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/pm25_replication_uncertainty.py",
+      "bytes": 2018,
+      "mtime_ns": 1791537883003653777,
+      "sha256": "a02fb6f54f7e85b17ebe10122a3a75d631d9b9dda5f2e0626211056f068dd9f4"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/datasets_2022_2026/europe_previous_runs_context/processed/samples_all_stations.npz",
+      "bytes": 617432769,
+      "mtime_ns": 1789505439474007415
+    }
+  ]
+}
