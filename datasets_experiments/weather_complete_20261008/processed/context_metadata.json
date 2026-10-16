@@ -1,0 +1,61 @@
+{
+  "source_dataset": "/home/balazs/pm25_forecasting/datasets_2022_2026/europe_previous_runs",
+  "n_samples": 276747,
+  "forecast_horizon": 24,
+  "X_static_context_shape": [
+    276747,
+    22
+  ],
+  "X_calendar_fc_shape": [
+    276747,
+    24,
+    29
+  ],
+  "static_metadata": {
+    "latitude_column": "lat",
+    "longitude_column": "lon",
+    "country_column": "country",
+    "station_type_column": "station_type",
+    "area_type_column": "area_type",
+    "coordinate_fill": {
+      "latitude": 49.54654,
+      "longitude": 15.27053
+    },
+    "categories": {
+      "country": [
+        "at",
+        "cz",
+        "de",
+        "hr",
+        "pl",
+        "ro",
+        "si",
+        "sk",
+        "unknown"
+      ],
+      "station_type": [
+        "background",
+        "industrial",
+        "traffic",
+        "unknown"
+      ],
+      "area_type": [
+        "rural",
+        "rural_nearcity",
+        "rural_regional",
+        "rural_remote",
+        "suburban",
+        "unknown",
+        "urban"
+      ]
+    }
+  },
+  "calendar_definition": {
+    "timestamp_basis": "target_time = decision_time + horizon_h",
+    "day_of_week_convention": "Monday=0 ... Sunday=6",
+    "weekend": "Saturday or Sunday",
+    "seasonality": "month sin/cos + month one-hot + day-of-year sin/cos",
+    "target_leakage": false
+  },
+  "source_cohort": "/home/balazs/pm25_forecasting/datasets_2022_2026/europe_previous_runs_context"
+}

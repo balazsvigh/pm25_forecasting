@@ -1,0 +1,90 @@
+{
+  "countries": [
+    "PL",
+    "RO",
+    "SI",
+    "SK",
+    "CZ",
+    "DE",
+    "AT",
+    "HR"
+  ],
+  "country_to_idx": {
+    "PL": 0,
+    "RO": 1,
+    "SI": 2,
+    "SK": 3,
+    "CZ": 4,
+    "DE": 5,
+    "AT": 6,
+    "HR": 7
+  },
+  "n_countries": 8,
+  "n_stations": 298,
+  "n_samples": 96,
+  "observed_target_labels": 2218,
+  "source_datasets": {
+    "PL": "datasets_2022_2026/PL_previous_runs/processed",
+    "RO": "datasets_2022_2026/RO_previous_runs/processed",
+    "SI": "datasets_2022_2026/SI_previous_runs/processed",
+    "SK": "datasets_2022_2026/SK_previous_runs/processed",
+    "CZ": "datasets_2022_2026/CZ_previous_runs/processed",
+    "DE": "datasets_2022_2026/DE_previous_runs/processed",
+    "AT": "datasets_2022_2026/AT_previous_runs/processed",
+    "HR": "datasets_2022_2026/HR_previous_runs/processed"
+  },
+  "source_feature_metadata": {
+    "history_features": [
+      "pm2_5",
+      "pm10",
+      "no2",
+      "o3",
+      "temperature_2m",
+      "relative_humidity_2m",
+      "pressure_msl",
+      "precipitation",
+      "wind_u_10m",
+      "wind_v_10m"
+    ],
+    "future_weather_features": [
+      "temperature_2m_fc",
+      "relative_humidity_2m_fc",
+      "pressure_msl_fc",
+      "precipitation_fc",
+      "wind_u_10m_fc",
+      "wind_v_10m_fc"
+    ],
+    "history_hours": 48,
+    "horizon_hours": 24,
+    "short_gap_interp_hours": 2,
+    "missing_data_policy": {
+      "history": "interpolate only short internal gaps; long gaps remain NaN; X_hist_mask marks originally observed values",
+      "future_weather": "no interpolation; missing values remain NaN; X_weather_fc_mask marks availability",
+      "target_pm2_5": "no interpolation; missing labels remain NaN; y_mask is used for masked loss/evaluation",
+      "station_policy": "stations are retained even if entire optional covariates such as NO2/O3/PM10 are unavailable"
+    },
+    "decision_hour_utc": 8,
+    "previous_day": 1,
+    "sample_frequency": "daily",
+    "forecast_model": "best_match",
+    "fixed_weather_lead_hours": 24,
+    "target": "next 24 hourly measured PM2.5 values",
+    "aq_source": "EEA dataset=2 verified/E1a + dataset=1 UTD/E2a / ParquetFile/urls",
+    "aq_quality_control": {
+      "validity_policy": "keep only EEA Validity == 1",
+      "negative_values": "dropped",
+      "upper_cutoff": null,
+      "pm25_pm10_plausibility_qc": {
+        "enabled": true,
+        "ratio_max": 1.5,
+        "margin_ug_m3": 20.0,
+        "minimum_pm25_for_rule_ug_m3": 50.0,
+        "action": "flagged PM2.5 -> NaN"
+      }
+    },
+    "weather_history_source": "Open-Meteo ERA5",
+    "weather_forecast_source": "Open-Meteo Previous Runs fixed-lead forecasts"
+  },
+  "source_cohort": "/home/balazs/pm25_forecasting/datasets_2022_2026/europe_previous_runs_context",
+  "n_observed_stations": 80
+}

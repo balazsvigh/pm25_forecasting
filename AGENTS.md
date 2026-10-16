@@ -581,3 +581,59 @@ python -m unittest discover -s tests -p 'test_trace_pm25_weather_missingness.py'
 python trace_pm25_weather_missingness.py --out-dir results/weather_trace_new
 ```
 
+## 18. Prepared matched weather-input experiment — 2026-10-08
+
+User requested the comparison after the weather trace, then explicitly chose
+**prepare and smoke-test for GPU** because CUDA is unavailable in this session.
+Full training was not launched. Instructions: `WEATHER_COMPARISON.md`.
+
+Prepared shared immutable cohort:
+`datasets_experiments/weather_complete_20261008/processed/`.
+Issue dates >=2024-01-20, all 24x6 forecast cells finite and observed;
+276,747 samples = 125,321 train + 75,051 validation + 76,375 test.
+No completeness exclusions after the selected start date. Original validation
+and test date boundaries retained. Test timestamps, station indices, targets
+and masks match the original expanded static test predictions exactly.
+All 13 original NPZ array names/shapes (with reduced first dimension), feature
+order/dtypes and global station mappings preserved. Source row indices,
+updated cohort metadata and selection summary saved. Cohort preparation:
+88.66 seconds, peak RSS 241,732 KiB (~236 MiB), streaming and temporary mmap.
+
+Added `prepare_pm25_weather_comparison.py`,
+`compare_pm25_weather_inputs.py`, `run_pm25_weather_comparison.sh`.
+Patched `train_pm25_tcn.py` with backward-compatible default-full
+`--forecast-inputs {full,temperature_only}`, optional `--split-file`, and
+`--require-cuda`. Temperature-only disables only the five non-temperature
+future forecast channels and masks before scaler fitting; historical weather
+and AQ remain identical and the architecture has the same parameter count.
+Explicit cohort splits override fraction-based splitting; saved counts and
+exclusive assignment are checked. Eval-only rejects a differing forecast
+ablation when a saved summary is available.
+
+Full GPU launcher uses static context, original 64-channel/4-level/120-epoch
+settings, seed 42, sequential separate runs/logs, original early stopping.
+It verifies GPU execution and refuses CPU fallback, smoke datasets, and
+existing run roots. After training, the comparison validates exact targets,
+masks/timestamps/station indices and configs; reports common-label metrics,
+hourly thresholds, concentration/horizon/country/month groups and a paired
+issue-date bootstrap for MAE(full)-MAE(temperature-only). This is a single-seed
+comparison; date intervals do not capture seed variability or long episodes.
+
+Both one-epoch smoke variants completed on 96 rows (32 per split) with
+8 channels/2 levels and identical 5,529 parameters. Smoke comparison output:
+`results/weather_comparison_20261008_smoke/comparison/`.
+These smoke metrics are **not scientific results**. Eight tests passed
+(audit, trace and comparison helpers); CUDA guard rejected fallback without
+creating outputs. `tests/test_pm25_weather_comparison.py` covers ablation
+immutability, value/mask completeness and fixed-split count validation.
+
+Run on the user's GPU environment:
+```bash
+source .venv_pm25/bin/activate
+./run_pm25_weather_comparison.sh
+```
+Default new run root: `results/weather_comparison_20261008/`;
+final report: `comparison/report.md` inside that root.
+Original full expanded datasets and result directories were not changed.
+Operational forecast availability/publication-delay auditing remains pending.
+

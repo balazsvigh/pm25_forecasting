@@ -1,0 +1,103 @@
+{
+  "definition": "Issue dates >= start-date and all 24x6 forecast values finite and observed; same cohort for both arms",
+  "start_date": "2024-01-20",
+  "smoke_only": false,
+  "splits": [
+    {
+      "split": "train",
+      "eligible_by_date": 125321,
+      "full_weather_samples": 125321,
+      "excluded_missing_forecasts": 0,
+      "selected_samples": 125321
+    },
+    {
+      "split": "val",
+      "eligible_by_date": 75051,
+      "full_weather_samples": 75051,
+      "excluded_missing_forecasts": 0,
+      "selected_samples": 75051
+    },
+    {
+      "split": "test",
+      "eligible_by_date": 76375,
+      "full_weather_samples": 76375,
+      "excluded_missing_forecasts": 0,
+      "selected_samples": 76375
+    }
+  ],
+  "source": [
+    {
+      "path": "/home/balazs/pm25_forecasting/datasets_2022_2026/europe_previous_runs_context/processed/samples_all_stations.npz",
+      "bytes": 617432769,
+      "mtime_ns": 1789505439474007415
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/europe_2022_2026_tcn_static/split.json",
+      "bytes": 348,
+      "mtime_ns": 1789522720394252833,
+      "sha256": "9fb6dd9f54486b64266cf1e2d60201ffcb94dc4157f8e9fc512635d3117b8fe1"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/prepare_pm25_weather_comparison.py",
+      "bytes": 6823,
+      "mtime_ns": 1791488473440088654,
+      "sha256": "619c8f65a93469bb6b3d6bede472d901fcce140d715c9d356e3d4d5e545974d4"
+    }
+  ],
+  "arrays": {
+    "X_hist": [
+      276747,
+      48,
+      10
+    ],
+    "X_hist_mask": [
+      276747,
+      48,
+      10
+    ],
+    "X_weather_fc": [
+      276747,
+      24,
+      6
+    ],
+    "X_weather_fc_mask": [
+      276747,
+      24,
+      6
+    ],
+    "y": [
+      276747,
+      24
+    ],
+    "y_mask": [
+      276747,
+      24
+    ],
+    "station_idx": [
+      276747
+    ],
+    "station_idx_global": [
+      276747
+    ],
+    "country_idx": [
+      276747
+    ],
+    "t0": [
+      276747
+    ],
+    "target_start": [
+      276747
+    ],
+    "X_static_context": [
+      276747,
+      22
+    ],
+    "X_calendar_fc": [
+      276747,
+      24,
+      29
+    ]
+  },
+  "future_weather_ablation": "Temperature-only is applied at training runtime; histories and architecture unchanged",
+  "caveat": "Retrospective completeness filtering measures performance with available forecasts; not all-case operational coverage"
+}
