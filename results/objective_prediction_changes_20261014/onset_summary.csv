@@ -1,0 +1,11 @@
+season,cohort,station_days,baseline_recall_at_first_observed_high,baseline_predicted_crossings,baseline_median_timing_error_h,weighted_recall_at_first_observed_high,weighted_predicted_crossings,weighted_median_timing_error_h
+all,all_observed_first_crossings,16813,0.08957354428121096,4429,2.0,0.16731100933801224,6180,1.0
+all,complete_prefix_and_current_issue,15668,0.09222619351544549,4265,2.0,0.17053867755935664,5915,1.0
+winter,all_observed_first_crossings,6422,0.13609467455621302,2558,2.0,0.23637496107131734,3428,1.0
+winter,complete_prefix_and_current_issue,6154,0.13714657133571662,2481,2.0,0.23691907702307444,3307,1.0
+spring,all_observed_first_crossings,4274,0.06644829199812821,741,1.0,0.11441272812353767,1024,0.0
+spring,complete_prefix_and_current_issue,3967,0.06906982606503655,711,1.0,0.11822535921351147,978,0.0
+summer,all_observed_first_crossings,1731,0.017908723281340265,82,1.0,0.025996533795493933,90,0.0
+summer,complete_prefix_and_current_issue,1509,0.02054340622929092,80,1.0,0.0291583830351226,88,0.0
+autumn,all_observed_first_crossings,4386,0.07227542179662563,1048,1.0,0.17350661194710443,1638,1.0
+autumn,complete_prefix_and_current_issue,4038,0.07330361565131253,993,1.0,0.17360079247152055,1542,1.0

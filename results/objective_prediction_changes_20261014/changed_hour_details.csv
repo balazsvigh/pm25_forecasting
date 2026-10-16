@@ -1,0 +1,5 @@
+transition,hours,station_days,stations,true_median,baseline_pred_median,weighted_pred_median,issue_median,issue_known,already_high_hours,below_issue_hours,true_20_to25_hours,later_observed_high_hours
+lost_high,6077,2104,285,31.8,26.602016,23.49514,26.986454,6075,3634,2441,0,0
+new_false_alarm,29946,8013,293,17.84507,22.183477500000002,26.931459500000003,21.57317,29919,10385,19534,10644,4142
+removed_false_alarm,5577,2049,280,18.8,26.23918,23.197922,24.567616,5576,2685,2891,2328,647
+rescued_high,23399,7094,295,32.141,22.812,27.401814,22.4,23373,9246,14127,0,0

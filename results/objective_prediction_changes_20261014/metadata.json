@@ -1,0 +1,100 @@
+{
+  "source": "saved selected-checkpoint validation predictions only",
+  "thresholds": [
+    15,
+    25,
+    35,
+    50
+  ],
+  "primary_threshold": 25,
+  "replicates": 500,
+  "provenance": [
+    {
+      "path": "/home/balazs/pm25_forecasting/audit_pm25_prediction_changes.py",
+      "bytes": 18590,
+      "mtime_ns": 1791963897465937051,
+      "sha256": "820707c7172ecadb0120d874f56f853db5aa38c4e4161ba0969f1ca6223b84a4"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/objective_experiment_prepared_20261010/protocol.json",
+      "bytes": 2262,
+      "mtime_ns": 1791622943096104753,
+      "sha256": "071bfba5ae4ccb3513fe31c548dacea912c1ee2e5641bc3fd4013ae453f29f99"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/objective_experiment_prepared_20261010/split.json",
+      "bytes": 349,
+      "mtime_ns": 1791622741259473498,
+      "sha256": "1576dedf220eea9abb863045767a9b40d4b58b5f07feb9492c4148f46e2bff99"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/objective_experiment_runs_20261010/comparison/decision.json",
+      "bytes": 600,
+      "mtime_ns": 1791652674228357115,
+      "sha256": "9827a2f5cb4abe9e02a233b5d79c97bb76f0a5e92f5fc88dda1ae5a557bc7d46"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/objective_experiment_runs_20261010/baseline/summary.json",
+      "bytes": 1301,
+      "mtime_ns": 1791645246575595338,
+      "sha256": "ba83eedabcf1d11dd171f783fb9fbe89545db4a8522500eff8bcc3507c4c69de"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/objective_experiment_runs_20261010/baseline/split.json",
+      "bytes": 349,
+      "mtime_ns": 1791633072940141636,
+      "sha256": "1576dedf220eea9abb863045767a9b40d4b58b5f07feb9492c4148f46e2bff99"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/objective_experiment_runs_20261010/baseline/scalers.json",
+      "bytes": 3357,
+      "mtime_ns": 1791633075369386236,
+      "sha256": "f6a3236beca510c9fe579f9228fdd7c5c4bd82bee81ec24df10d639e06da2eb2"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/objective_experiment_runs_20261010/baseline/validation_predictions.npz",
+      "bytes": 16283672,
+      "mtime_ns": 1791645246489637937
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/objective_experiment_runs_20261010/weighted/summary.json",
+      "bytes": 1299,
+      "mtime_ns": 1791652658498425285,
+      "sha256": "e2d48a0c54bd071019b6df38b7f0e8261d3c4ba59e6af1cee44095fabfcae14e"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/objective_experiment_runs_20261010/weighted/split.json",
+      "bytes": 349,
+      "mtime_ns": 1791645296270581793,
+      "sha256": "1576dedf220eea9abb863045767a9b40d4b58b5f07feb9492c4148f46e2bff99"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/objective_experiment_runs_20261010/weighted/scalers.json",
+      "bytes": 3357,
+      "mtime_ns": 1791645299991242383,
+      "sha256": "f6a3236beca510c9fe579f9228fdd7c5c4bd82bee81ec24df10d639e06da2eb2"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/objective_experiment_runs_20261010/weighted/validation_predictions.npz",
+      "bytes": 16281495,
+      "mtime_ns": 1791652658430033273
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/datasets_2022_2026/europe_previous_runs_context/processed/samples_all_stations.npz",
+      "bytes": 617432769,
+      "mtime_ns": 1789505439474007415
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/datasets_2022_2026/europe_previous_runs_context/processed/sample_index.csv",
+      "bytes": 55741453,
+      "mtime_ns": 1789502347830743310
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/datasets_2022_2026/europe_previous_runs_context/processed/stations.csv",
+      "bytes": 36443,
+      "mtime_ns": 1789502346617464470,
+      "sha256": "2a842e3a57bc1526b06321be759603547c1c9051b452e7df68e2979a1aeea977"
+    }
+  ],
+  "limits": "Hourly targets and station-days are not independent episodes. Strata use observed future targets; not deployment classifiers. Crossed station/3-day block intervals are approximate, conditional on this single seed; no seed variability. Timing errors condition on predicted crossings. Later actual highs do not erase earlier false-alarm hours. Test predictions never read. Frozen protocol/gates unchanged."
+}

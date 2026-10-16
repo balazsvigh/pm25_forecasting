@@ -1,0 +1,5 @@
+category,dataset_row,station_id,country,season,t0,issue_pm25,issue_age_hours,true_high_hours,true_low_hours,both_correct_high,rescued_high,lost_high,both_missed_high,both_false_alarm,new_false_alarm,removed_false_alarm,both_correct_low,delta_tp,delta_fp,new_fp_already_high,rescued_below_issue
+"Rescued highs, below issue",281511,SK0025A,SK,winter,2025-01-02T08:00:00.000000,23.64699935913086,0.0,21,3,16,5,0,0,3,0,0,0,5,0,0,5
+"New false alarms, already high",281107,DEBW010,DE,winter,2025-01-01T08:00:00.000000,33.5,0.0,2,22,2,0,0,0,3,4,0,15,0,4,4,0
+"New false alarms, below issue",281078,SI0074A,SI,winter,2025-01-01T08:00:00.000000,19.030000686645508,0.0,6,18,5,1,0,0,3,6,0,9,1,6,0,1
+Lost highs,281921,RO0075A,RO,winter,2025-01-03T08:00:00.000000,26.598779678344727,0.0,8,16,0,0,4,4,0,0,0,16,-4,0,0,0

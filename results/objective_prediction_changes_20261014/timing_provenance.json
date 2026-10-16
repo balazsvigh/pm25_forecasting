@@ -1,0 +1,26 @@
+{
+  "provenance": [
+    {
+      "path": "/home/balazs/pm25_forecasting/summarize_pm25_alarm_timing.py",
+      "bytes": 3300,
+      "mtime_ns": 1791964174389985206,
+      "sha256": "5fca97360fab0365a166835520d13cf3169281665f7fd5fce85fb38fea58a7b1"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/objective_experiment_runs_20261010/baseline/validation_predictions.npz",
+      "bytes": 16283672,
+      "mtime_ns": 1791645246489637937
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/objective_prediction_changes_20261014/changed_hours_25.csv",
+      "bytes": 8101472,
+      "mtime_ns": 1791964052244989429
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/objective_prediction_changes_20261014/station_day_changes.csv",
+      "bytes": 10682619,
+      "mtime_ns": 1791964053996819367
+    }
+  ],
+  "limits": "Before/between/after refer only to observed high target hours in this24h window. Missing target intervals and out-of-window pollution can obscure event boundaries. Complete-horizon/fresh-issue sensitivity is separate. These are false-alarm hours, not episode counts."
+}

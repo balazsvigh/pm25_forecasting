@@ -1122,3 +1122,65 @@ User logs:PyTorch2.5.1+cu118/MX350(sm61), actualCUDA matrix probe passed;
 baseline3:23:20, peakRSS3,618,868KiB; weighted2:03:32, peakRSS3,577,116KiB;
 both exit0. Runtime difference alone does not imply weighting is faster.
 
+## 27. Verified paired prediction-change audit —2026-10-14
+
+User authorized examination of saved objective experiment validation predictions.
+Implemented/run `audit_pm25_prediction_changes.py`; added timing follow-up
+`summarize_pm25_alarm_timing.py`. Canonical:
+`results/objective_prediction_changes_20261014/report.md`;
+reproduction:`PREDICTION_CHANGE_AUDIT.md`. Original prediction/protocol/result
+files preserved. No training, model inference, downloads or test evaluation.
+
+Exact alignment checked for103,769 validation station-days,2,454,686 valid hours:
+source targets/masks/times/globalstation indices, CSV station mapping, matching
+arms/scalers/configs. Independently reconstructed issuePM25 and observation age
+using original history masks, excluding interpolation. Changed primary25-hour
+keys unique (64,999); all eight transitions partition every valid hour at
+15/25/35/50. Breakdowns by country, season, country×season,24leads, true-value
+bands, issue status/age and change from issue; denominators/counts reconciled.
+
+At≥25:rescued23,399, lost6,077, newfalse29,946, removedfalse5,577 hours.
+Net:+17,322 correctly detected high hours; +24,369 false alarms. Counts are
+hourly observations, not independent episodes/alerts.60.4% of rescued hours
+(14,127) follow issuePM25<25;9,246 already-high and26unknown. This is not all
+persistence, but rescue of later high hours does not establish onset prediction.
+
+Fresh issue plus complete prefix through first high:15,668 station-days;
+recall at first observed high rises9.22%→17.05%. Summer1,509 such days:
+2.05%→2.92%. All predictions issued08UTC; earlier predicted target crossings
+are timing forecasts, not earlier-issued warnings. Timing-error medians condition
+on a predicted crossing and must not obscure many days with no predicted high.
+
+New false alarms:10,385/34.7% issuealready≥25;19,534 issuebelow25;27unknown.
+Median actual17.85, baselinepred22.18, weightedpred26.93.64.5% occur below20,
+so not mostly tiny threshold errors. Hourly timing relative to observed high
+within the forecast horizon:afterlast10,713/35.8%; between8,050/26.9%;
+beforefirst4,142/13.8%; noobservedhigh7,041/23.5%. Fresh issue and full24-hour
+observation cohort27,576 new false alarms has nearly identical proportions.
+Missing/out-of-window highs can obscure boundaries; separated observed high
+hours are not necessarily one physical episode. Earlier false-alarm hours remain
+false alarms under the frozen hourly criterion even if a later high occurs.
+
+Winter contributes18,082/60.4% of allnew false alarms. Winter false-alarm rate
+netincrease3.76pp. Country point effects differ:DE recall−1.19pp/FAR+0.052pp;
+other countries recall improves with morefalse alarms. Do not interpret these
+as causal geography effects. Both model trajectories changed after training;
+weighting is consistent with broadened/high forecasts around pollution periods,
+not proven to encode a particular persistence/decay mechanism or cause.
+
+500 crossed station/3-day UTC-block bootstrap, min5support stations/blocks:
+pooled recallΔ+7.25pp95%CI[+5.56,+9.11]; FARΔ+1.10pp[+0.82,+1.41]. Approximate,
+unadjusted, conditional on one paired seed; no training-seed variability. The
+1pp budget falls within FARinterval; frozenpoint-estimate gate still fails.
+No relaxing gates/checkpoint picking/weight search or test scoring. Potential
+next development-only question:discrimination at matchedFAR versus mostly an
+upward forecast shift, separately from the failed frozen experiment.
+
+Artifacts:all-transition tables, primary changed hours, stationday counts,
+changed-hour details, onset timing/strict-cohort summaries, netchanges by group,
+paired uncertainty, timing decomposition and sensitivity, metadata/provenance,
+report and four illustrative panels (chosennear75th percentile changed-hour
+counts; not representative independent episodes). Four unit tests passed;
+all partition/count/denominator/CI support and input-preservation checks passed.
+Plots inspected. Main1:40, peakRSS416,368KiB (~407MiB), shorttiming followup.
+
