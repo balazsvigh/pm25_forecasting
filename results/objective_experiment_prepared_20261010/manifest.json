@@ -1,0 +1,65 @@
+{
+  "provenance": [
+    {
+      "path": "/home/balazs/pm25_forecasting/datasets_2022_2026/europe_previous_runs_context/processed/samples_all_stations.npz",
+      "bytes": 617432769,
+      "mtime_ns": 1789505439474007415
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/datasets_2022_2026/europe_previous_runs_context/processed/sample_index.csv",
+      "bytes": 55741453,
+      "mtime_ns": 1789502347830743310
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/europe_2022_2026_tcn_static/split.json",
+      "bytes": 348,
+      "mtime_ns": 1789522720394252833,
+      "sha256": "9fb6dd9f54486b64266cf1e2d60201ffcb94dc4157f8e9fc512635d3117b8fe1"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/prepare_pm25_objective_experiment.py",
+      "bytes": 8247,
+      "mtime_ns": 1791622942077094503,
+      "sha256": "93932bada09ae8ae0bb48cf2d683ed88431f979eb5787f57214d2b66bb028f37"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/train_pm25_tcn.py",
+      "bytes": 34782,
+      "mtime_ns": 1791622464808749431,
+      "sha256": "20a46d2f9e5a802ac0efa31652c37dc9353c7672ab63e4687612c2fc574646f1"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/pm25_objective_metrics.py",
+      "bytes": 2761,
+      "mtime_ns": 1791622723863505945,
+      "sha256": "df83d6ca0680ab9099db7f6c8f04895f3f98001a63049e7202e9198c3d7770ce"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/run_pm25_objective_experiment.sh",
+      "bytes": 2663,
+      "mtime_ns": 1791622655540215764,
+      "sha256": "e96308ee99d430f8959269bfe531d2b0eab33e75a6da72a7c186ce02a9c0f42a"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/compare_pm25_objective_experiment.py",
+      "bytes": 5957,
+      "mtime_ns": 1791623163405197073,
+      "sha256": "5962d33ba0ded577403a62c3f5fae5e29c2a8c69b939f6a565127c6ada90e26f"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/objective_experiment_prepared_20261010/protocol.json",
+      "bytes": 2262,
+      "mtime_ns": 1791622943096104753,
+      "sha256": "071bfba5ae4ccb3513fe31c548dacea912c1ee2e5641bc3fd4013ae453f29f99"
+    },
+    {
+      "path": "/home/balazs/pm25_forecasting/results/objective_experiment_prepared_20261010/split.json",
+      "bytes": 349,
+      "mtime_ns": 1791622741259473498,
+      "sha256": "1576dedf220eea9abb863045767a9b40d4b58b5f07feb9492c4148f46e2bff99"
+    }
+  ],
+  "smoke_only": false,
+  "prepared": true,
+  "protocol_finalization": "Detection-gain gate added before any training; no fitted-model outcome exists. Final manifests refreshed before readiness check."
+}

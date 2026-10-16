@@ -1,0 +1,37 @@
+{
+  "dataset": "datasets_2022_2026/europe_previous_runs_context",
+  "split": {
+    "train_start": "2022-01-01T08:00:00.000000",
+    "train_end": "2024-12-31T08:00:00.000000",
+    "val_start": "2025-01-01T08:00:00.000000",
+    "val_end": "2025-12-18T08:00:00.000000",
+    "test_start": "2025-12-19T08:00:00.000000",
+    "test_end": "2026-09-01T08:00:00.000000",
+    "train_samples": 281050,
+    "val_samples": 103769,
+    "test_samples": 76375
+  },
+  "arms": {
+    "baseline": 1.0,
+    "weighted": 2.0
+  },
+  "target_threshold": 25.0,
+  "huber_delta": 1.0,
+  "loss": "sum(valid target weights * Huber)/sum(valid target weights); weight2 at >=25, otherwise1",
+  "seed": 42,
+  "architecture": "static TCN channels64 levels4 kernel3 dropout.15; identical architecture, batches, inputs, optimizer and train-only scaler policy",
+  "selection": "unchanged global validation MAE, min improvement1e-4, patience15; no tail-based checkpoint picking",
+  "decision_gates": {
+    "pooled_high25_mae_relative_improvement_min": 0.1,
+    "global_mae_relative_increase_max": 0.05,
+    "false_alarm_rate25_absolute_increase_max": 0.01,
+    "winter_and_summer_recall25_no_decrease": true,
+    "pooled_recall25_absolute_gain_min": 0.05
+  },
+  "interpretation": "Development screening thresholds are proposed engineering tolerances, not scientifically established optimal values. Both arms must be retrained on the new split. No guarantee of success.",
+  "replication": "Single paired seed is exploratory; favorable results require another preregistered paired seed before a strong conclusion.",
+  "confirmation": "Development-only launcher never predicts test. 2026 has been repeatedly inspected and is not untouched; no confirmation access until development choices fixed and separately authorized.",
+  "availability": "Retrospective ERA5 history and forecast/EEA delivery timing remain operational limitations. Objective gains alone do not certify an operational forecast.",
+  "rise_definition": "Retrospective station-day peak rise >=max(3,.25*max(last originally observed issue PM25,1)); separate from earlier06\u201308 median event definition. Threshold onset means issue baseline<threshold and future target>=threshold.",
+  "no_training_or_downloads_during_preparation": true
+}

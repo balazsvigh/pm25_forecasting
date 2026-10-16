@@ -1011,3 +1011,75 @@ include winter/summer development validation, log tail errors/precision/recall/
 false alarms by epoch and freeze development choices before confirmation.
 No tuning on inspected2026 test; no new experiment launched here.
 
+## 25. Prepared controlled objective experiment —2026-10-10
+
+User authorized preparation, protocol, winter/summer split, per-epoch evaluation
+and GPU launcher with smoke checks. **No full training or downloads launched.**
+Canonical preparation:`results/objective_experiment_prepared_20261010/`;
+review/reproduction:`OBJECTIVE_EXPERIMENT.md`. Training launch remains separate.
+
+New chronological split:training2022-01-01 through2024-12-31 (281,050 samples);
+validation2025-01-01 through2025-12-18 (103,769); unchanged confirmation dates
+2025-12-19 through2026-09-01 (76,375). Development covers all four seasons,
+December partial. No target-hour overlap at split boundaries; historical input
+overlap is legitimate. Train-only scalers must be refitted. Both arms retrain
+on identical new cohorts; old best checkpoints are not matched controls.
+Train valid labels6,454,359,≥25=588,754/9.12%; validation2,454,686,
+≥25=239,078/9.74%. Only development labels summarized during preparation.
+
+Baseline staticTCN Huberδ1; weighted arm target≥25 weight2, otherwise1,
+normalized asΣwHuber/Σw over valid labels. Same full forecast inputs, architecture
+64channels/4levels/kernel3/dropout.15, batch128, optimizer and seed42. Unchanged
+global-MAE checkpoint selection/LR schedule isolates loss change. No target
+weighting in inference features or diagnostic metrics. Defaults preserve old
+loss behavior. `train_pm25_tcn.py` adds elevated loss arguments, optional
+per-epoch validation diagnostics, selected-validation predictions, development-
+only return before test inference, and explicit fresh-output rejection.
+
+`pm25_objective_metrics.py`:all/season/rise/nonrise scores; thresholds15/25/35/50
+conditional errors/bias, confusion counts/precision/recall/false alarms,
+post-issue high-hour recall, peak errors/≥10 underprediction. Issue baseline is
+last originally observed finite historyPM25, age saved. Retrospective rises
+use peak−baseline≥max(3,.25max(baseline,1)), separate from old06–08 median source
+events. Unknown baseline cases excluded from rise strata, missing counts retained;
+no future measurements become features. Seasons follow issue month inUTC.
+
+Frozen screening gates:pooled validation≥25 MAE improves≥10%; pooled≥25 recall
+increases≥5pp; global MAE worsens≤5%; non-event-hour false-alarm rate increases
+≤1pp; winter/summer≥25 recall each does not decline. These are proposed
+engineering tolerances, not optimal scientific constants. No search or test
+selection. Single paired seed exploratory; favorable results need another
+predeclared paired seed and uncertainty analysis. Inspected2026 test not pristine;
+confirmation requires frozen development choices and separate authorization.
+Operational ERA5/reporting/forecast availability remains unresolved.
+
+Files:`prepare_pm25_objective_experiment.py`,
+`compare_pm25_objective_experiment.py`, `run_pm25_objective_experiment.sh`.
+Launcher defaults to--check;--run explicitly starts sequentialGPU arms, requires
+actual CUDA matrix operation, refusesCPU fallback/existing outputs, validates
+frozen input/code manifests, and uses--development-only. Comparator checks
+source validation time/station/targets/masks exactly, objective/seed/inputs,
+identical training configs except output/weight, identical scalers, then scores
+predeclared gates. Never reads test predictions. No run root created here.
+
+12 tests passed:5 objective,4 audit regression,2 trainer-boundary integration,
+1 full comparison/corruption test. Full-architecture real16-sample train/val
+CPU forward, losses and diagnostics passed with0 optimizer steps; no real test
+rows selected. Eval-only development path tested using locally-created untrained
+fixture checkpoint plus synthetic masked confirmation row:exactly1 validation
+prediction, no optimizer/test prediction/history. Launcher readiness, forced-
+no-CUDA and existing-output guards verified. CUDA unavailable here; actual full
+GPU runs untested. Preparation2:07, peakRSS481,252KiB (~470MiB). Prior dataset,
+model results and audits preserved. Protocol finalized before any training.
+
+Review/check:
+```bash
+bash run_pm25_objective_experiment.sh --check
+```
+Explicit future GPU execution:
+```bash
+bash run_pm25_objective_experiment.sh --run \
+  results/objective_experiment_prepared_20261010 \
+  results/objective_experiment_runs_20261010
+```
+

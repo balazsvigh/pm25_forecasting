@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "device": "CPU",
+  "train_samples": 8,
+  "val_samples": 8,
+  "test_samples": 0,
+  "forward_shape": [
+    8,
+    24
+  ],
+  "losses": {
+    "baseline": 12.804447174072266,
+    "weighted": 15.788938522338867
+  },
+  "diagnostic_groups": 7,
+  "optimizer_steps": 0,
+  "checkpoint_loaded": false,
+  "scientific_performance": false,
+  "cuda_available": false
+}
