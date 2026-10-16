@@ -1,0 +1,16 @@
+{
+  "high25_mae_relative_gain": 0.07117959804504936,
+  "pooled_recall25_absolute_gain": 0.07245334158726435,
+  "global_mae_relative_cost": 0.014156542669221617,
+  "false_alarm_rate25_absolute_cost": 0.010998786788998773,
+  "gates": {
+    "high25_mae_gain": false,
+    "global_mae_cost": true,
+    "false_alarm_cost": false,
+    "pooled_recall_gain": true,
+    "winter_recall_no_decrease": true,
+    "summer_recall_no_decrease": true
+  },
+  "passed_all": false,
+  "interpretation": "Development screening, not statistical proof or test confirmation; another paired seed required for a strong claim."
+}

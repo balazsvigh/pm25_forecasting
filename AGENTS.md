@@ -1083,3 +1083,42 @@ bash run_pm25_objective_experiment.sh --run \
   results/objective_experiment_runs_20261010
 ```
 
+## 26. Verified user-completed objective experiment —2026-10-10
+
+User supplied successful GPU logs; local artifacts inspected at
+`results/objective_experiment_runs_20261010/`. Both arms completed33 epochs,
+selected18 by unchanged global validation MAE. Dataset split identical;
+103,769 validation samples,2,454,686 valid labels. Summaries explicitly
+`test_evaluated=false`, `test=null`. Comparator already performed exact source
+validation alignment, objective/seed/config/scaler controls. No further training,
+downloads or test evaluation launched by Codex while interpreting the result.
+
+Baseline/weighted validation:
+- globalMAE3.8067/3.8605 (weighted cost1.42%);
+- true≥25 MAE12.8275/11.9145 (gain7.12%);
+- ≥25 recall57.66%/64.90% (+7.25pp);
+- ≥25 precision75.24%/68.99%;
+- ≥25 non-event-hour false-alarm rate2.05%/3.15% (+1.100pp);
+- ≥25 post-issue high-hour recall26.83%/38.36%;
+- summer≥25 recall10.22%/13.73%;
+- winter≥25 recall68.38%/75.00%, false-alarm rate7.67%/11.43%.
+
+**Frozen screen fails two gates:**high25 MAE gain7.12%<10%; false-alarm increase
+1.100pp>1pp. GlobalMAE, pooled recall gain, winter/summer recall gates pass.
+Do not loosen criteria after seeing the outcome or report this as a successful
+weighted candidate. Loss weighting changes the detection/error tradeoff in
+one paired seed; reproducibility unknown. Summer still misses~86% of true high
+hours. No claim that weighting solves atmospheric forecastability or explains
+causes. No alternative checkpoint selection from newly inspected epoch metrics.
+
+Added `comparison/interpretation.md` alongside preserved original outputs.
+Next useful analysis:paired newly raised false alarms/rescued high hours on
+saved validation by season,country,horizon,true concentration and issue baseline;
+distinguish post-issue rises from already-high/declining pollution. Do not launch
+a weight search, another full run or test evaluation from the failed screen.
+Future experiment design should follow diagnosis rather than relaxing gates.
+
+User logs:PyTorch2.5.1+cu118/MX350(sm61), actualCUDA matrix probe passed;
+baseline3:23:20, peakRSS3,618,868KiB; weighted2:03:32, peakRSS3,577,116KiB;
+both exit0. Runtime difference alone does not imply weighting is faster.
+
