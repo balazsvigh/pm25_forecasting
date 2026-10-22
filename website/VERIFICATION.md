@@ -1,5 +1,22 @@
 # Website verification — 2026-10-22
 
+## Station-map correction
+
+Country-name labels replaced with individual station IDs; selected station name
+and ID shown beside a Zoom to station control. Satellite mode hides the coordinate
+grid. Added cursor-anchored wheel zoom, double-click and keyboard zoom, two-pointer
+pinch, drag panning and a local satellite view centred on the selected station.
+
+Five map browser check groups passed, including all eight station identities,
+real browser pointer coordinates, cursor anchoring, zoom/centering, simulated
+two-pointer pinch, drag and 390/800/1300-pixel layouts. Three projection/zoom unit
+tests, three Python packaging tests and all 33 historical browser check groups
+passed. Desktop satellite/station preview inspected. The same private Site was
+updated through the source helper and native deployment; no data/model changes.
+Authenticated production `/app.js` returned HTTP 200 and confirmed the new
+station labels and Zoom to station wiring. Temporary Site test access was
+passed through hidden stdin and never persisted.
+
 ## Satellite/live extension
 
 - Deployed privately through Sites; successful deployment recorded in

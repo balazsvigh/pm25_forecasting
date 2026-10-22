@@ -33,13 +33,14 @@
         </div>
         <div class="map-wrap">
           <svg id="station-map" viewBox="0 0 660 450" role="group" aria-labelledby="map-title map-description">
-            <title id="map-title">European satellite station map</title><desc id="map-description">Select a station marker or use the station selector. Drag to pan, use zoom buttons, or use the arrow keys when the map is focused. Satellite imagery is a historical geographic background, not current pollution.</desc>
+            <title id="map-title">European satellite station map</title><desc id="map-description">Markers identify individual monitoring stations. Drag to pan; scroll, pinch, double-click or use the plus and minus buttons to zoom. Arrow keys pan the focused map; plus and minus keys zoom. Select a marker for its station name and readings. Satellite imagery is a historical geographic background, not current pollution.</desc>
             <g id="map-tiles"></g><g id="map-grid"></g><g id="map-markers"></g>
           </svg>
           <div class="map-tools" aria-label="Map controls"><button type="button" id="zoom-in" aria-label="Zoom map in">+</button><button type="button" id="zoom-out" aria-label="Zoom map out">−</button><button type="button" id="reset-map">Fit stations</button></div>
           <div class="map-compass" aria-hidden="true">↑ N</div>
         </div>
-        <p class="map-caption"><span class="dot"></span> Select a station · drag to pan · no area pollution estimates</p>
+        <div class="map-selection"><div><strong id="map-selected-name"></strong><span id="map-selected-id"></span></div><button id="zoom-station" type="button">Zoom to station</button></div>
+        <p class="map-caption"><span class="dot"></span> Station markers · drag to pan · scroll or pinch to zoom</p>
         <p class="muted map-note" id="map-state" role="status">Loading satellite imagery…</p>
         <p class="map-attribution" id="map-attribution"><a href="https://cloudless.eox.at" target="_blank" rel="noopener noreferrer">EOxCloudless</a> by EOX IT Services GmbH · Contains modified Copernicus Sentinel data 2016 · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
       </section>

@@ -1451,3 +1451,29 @@ identical local Worker, not through an authenticated production browser.
 Local live launcher: `bash website/run_live.sh` (Node22+, pinned dependencies);
 `python3 website/build.py --serve` still provides the static historical view.
 Updated website/root docs and committed per standing preference.
+
+## 34. Station-labelled interactive satellite map —2026-10-22
+
+User clarified the map should be zoomable satellite imagery with individual
+stations, not country-name labels. Replaced map labels with station IDs and
+selected station name; added selected station ID/name strip and Zoom to station
+control that centres local satellite imagery on the monitoring site. Satellite
+mode hides the coordinate grid; country selection remains a filter only.
+
+Added cursor-anchored scroll-wheel zoom, double-click zoom, plus/minus keyboard
+zoom, two-pointer touch pinch and drag panning. Buttons and arrow-key pan retained.
+Pointer mapping uses SVG screen transforms to respect mobile letterboxing.
+Gesture previews transform existing layers and fetch new tiles on release;
+wheel updates coalesce. Station taps/keyboard selection remain synchronized.
+
+Five map browser check groups pass (all8 identities/no country map labels,
+wheel/keyboard anchor behavior, double-click/local centering, drag/two-pointer
+pinch and 390/800/1300px layouts). Three tile/zoom unit tests and3 Python packaging
+tests pass; all33 historical browser checks pass. Desktop screenshot inspected.
+No research/model/data changes or additional source collection.
+
+Updated the SAME existing private Site and retained its audience/project ID;
+latest deployment identifiers in `website/hosted/deployment.json`. Sanitized
+source and matching archive verified by Sites helper. Site-provided temporary
+test access stays in process/session memory only, never files or Git. Commit
+the completed correction per standing workflow.

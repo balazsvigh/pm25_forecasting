@@ -1,5 +1,5 @@
 import {countryName, displayName, dateLabel, timeLabel, numberLabel, mean, mercatorY, project, fitView, linePath, validateForecast} from './data.js';
-import {renderSatellite,wireMapNavigation} from './satellite.js';
+import {renderSatellite,wireMapNavigation,zoomView} from './satellite.js';
 import {selectLiveStation,setLiveMode} from './live-view.js';
 
 const $ = id => document.getElementById(id);
@@ -37,7 +37,10 @@ function refreshDates(date) {
 function renderMap(focusId) {
   const grid = $('map-grid'), markers = $('map-markers'); grid.replaceChildren(); markers.replaceChildren();
   const view = state.view;
-  renderSatellite(view,$('map-layer').value==='satellite');
+  const satellite=$('map-layer').value==='satellite';
+  renderSatellite(view,satellite);
+  grid.hidden=satellite;
+  grid.setAttribute('visibility',satellite?'hidden':'visible');
   for (let lon = -20; lon <= 50; lon += 2) {
     const x = project({longitude:lon, latitude:45}, view)[0];
     if (x < 12 || x > 648) continue;
@@ -48,7 +51,7 @@ function renderMap(focusId) {
     if (y < 30 || y > 400) continue;
     grid.append(svg('line',{x1:0,y1:y,x2:660,y2:y,class:'map-grid'}), svg('text',{x:8,y:y-5,class:'grid-label'}, `${lat}°N`));
   }
-  // Both grid and markers use the same geographic projection; labels are country names, not boundaries.
+  // Each marker is a monitoring station; country names belong only in the filters.
   filteredStations().forEach(station => {
     const [x,y] = project(station, view);
     if (x < 15 || x > 645 || y < 30 || y > 410) return;
@@ -58,15 +61,16 @@ function renderMap(focusId) {
     group.append(svg('circle',{r:22,class:'hit'}));
     if (selected) group.append(svg('circle',{r:19,class:'ring'}));
     group.append(svg('circle',{r:selected?8:6,class:'pin'}));
-    // Croatia and Slovenia are close; alternate label anchors so they remain distinct.
-    const left = station.country === 'HR' || station.country === 'DE';
-    group.append(svg('text',{x:left?-13:13,y:station.country === 'SI'?-7:4,'text-anchor':left?'end':'start'},countryName(station.country)));
+    const left = x>460 || (selected && x>330);
+    group.append(svg('text',{x:left?-13:13,y:4,'text-anchor':left?'end':'start'},selected?displayName(station):station.station_id));
     const select = keyboard => { $('station').value = station.station_id; changeStation(); if (keyboard) renderMap(station.station_id); };
     group.addEventListener('click',() => select(false));
     group.addEventListener('keydown',event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); select(true); } });
     markers.append(group);
     if (station.station_id === focusId) group.focus();
   });
+  $('map-selected-name').textContent=displayName(state.station);
+  $('map-selected-id').textContent=state.station.station_id;
   $('zoom-in').disabled = view.scale >= 12000; $('zoom-out').disabled = view.scale <= 12;
 }
 function changeStation() {
@@ -171,9 +175,10 @@ $('chart').addEventListener('pointermove',event => {
   const bounds = $('chart').getBoundingClientRect(), x = (event.clientX-bounds.left)/bounds.width*700;
   $('hour').value = String(Math.max(1,Math.min(24,Math.round((x-51)/625*23)+1))); inspectHour();
 });
-function zoom(factor) { state.view.scale = Math.max(12,Math.min(12000,state.view.scale*factor)); renderMap(); }
+function zoom(factor) { state.view=zoomView(state.view,factor); renderMap(); }
 $('zoom-in').addEventListener('click',()=>zoom(1.3)); $('zoom-out').addEventListener('click',()=>zoom(1/1.3));
 $('reset-map').addEventListener('click',()=> { state.view=fitView(filteredStations()); renderMap(); });
+$('zoom-station').addEventListener('click',()=> {state.view={lon:state.station.longitude,y:mercatorY(state.station.latitude),scale:Math.max(2300,state.view.scale)};renderMap();});
 $('retry').addEventListener('click',()=>state.manifest && state.station ? loadForecast() : boot());
 $('map-layer').addEventListener('change',()=>renderMap());
 $('show-live').addEventListener('click',()=>setLiveMode(true));$('show-history').addEventListener('click',()=>setLiveMode(false));

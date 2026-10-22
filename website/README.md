@@ -41,7 +41,12 @@ readiness, and `hosted/.openai/hosting.json` for the retained Sites project ID.
 - Choose an available issue date. Station/date selections persist in the URL
   so the current example can be bookmarked or shared on a future hosted copy.
 - Zoom the station coordinate map or use Fit stations to restore the view.
-  Drag to pan or use arrow keys on the focused map. Satellite mode loads EOX
+  Markers identify individual stations by ID, with the selected station's name
+  shown on the map and in the detail strip. Country names are not map labels.
+  Drag to pan; scroll, pinch or double-click to zoom. Use plus/minus buttons or
+  the plus/minus keys on the focused map; arrow keys pan. Zoom to station opens
+  local satellite detail centred on the selected monitoring site.
+  Satellite mode loads EOX
   2016 Sentinel-2 imagery, with its CC BY 4.0 attribution displayed. It is a
   geographic background, not live satellite imagery. Offline coordinates uses
   only the grid. Markers are station locations; no area pollution is inferred.
@@ -107,6 +112,11 @@ For the real live browser integration harness, run
 `node website/hosted/scripts/serve.mjs --checks` and open
 `http://127.0.0.1:8765/__checks__/live-browser-checks.html`. The harness is only
 served with that explicit development flag and is not in the hosted Worker.
+
+For map interaction checks, serve `website/` on port 8766 as above and open
+`http://127.0.0.1:8766/map-browser-checks.html`. These checks cover station labels,
+cursor-anchored wheel zoom, keyboard/double-click zoom, local station centering,
+dragging, two-pointer pinch, selection and responsive layouts.
 
 `website/hosted/scripts/build.mjs` embeds only the public static build and the
 bounded EEA reader into a self-contained Worker ESM. The Sites deployment source
