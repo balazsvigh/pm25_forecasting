@@ -1,31 +1,38 @@
 const NS='http://www.w3.org/2000/svg';
 // WMTS source and 2016 CC BY 4.0 license verified against EOX GetCapabilities.
-export function tileLayout(view) {
+export function tileLayout(view,layer='satellite') {
   const z=Math.max(1,Math.min(14,Math.floor(Math.log2(360*view.scale/256)))), count=2**z, width=360/count*view.scale;
   const centerX=(view.lon+180)/360*count, centerY=(180-view.y)/360*count;
   const tiles=[];
   for (let row=Math.max(0,Math.floor(centerY-225/width));row<=Math.min(count-1,Math.floor(centerY+225/width));row++) {
     for (let col=Math.floor(centerX-330/width);col<=Math.floor(centerX+330/width);col++) {
       const x=330+(col-centerX)*width,y=225+(row-centerY)*width, wrapped=((col%count)+count)%count;
-      tiles.push({x,y,width,z,row,col:wrapped,url:`https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/${z}/${row}/${wrapped}.jpg`});
+      tiles.push({x,y,width,z,row,col:wrapped,url:layer==='street'?`https://tile.openstreetmap.org/${z}/${wrapped}/${row}.png`:`https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/${z}/${row}/${wrapped}.jpg`});
     }
   }
   return tiles;
 }
-let generation=0;
-export function renderSatellite(view,enabled) {
-  const current=++generation, group=document.getElementById('map-tiles'), map=document.getElementById('station-map'), label=document.getElementById('map-state');
-  group.replaceChildren(); map.classList.toggle('satellite-map',enabled); document.getElementById('map-attribution').hidden=!enabled;
-  if (!enabled) {label.textContent='Offline coordinate map. Eight pilot stations, not the full monitoring network.';return;}
-  const tiles=tileLayout(view);let loaded=0,failed=0;
-  label.textContent='Loading satellite imagery · 2016 mosaic, not a live satellite feed.';
-  const report=()=> {if(current!==generation)return;label.textContent=failed?`Satellite tiles unavailable (${failed}). Station locations still work; choose Offline coordinates if needed.`:`Satellite background · 2016 imagery · ${loaded}/${tiles.length} tiles loaded. Station markers show locations only.`;};
-  for (const tile of tiles) {
+let generation=0,lastTiles='';
+export function renderBasemap(view,layer) {
+  const current=++generation,group=document.getElementById('map-tiles'),map=document.getElementById('station-map'),label=document.getElementById('map-state');
+  const satellite=layer==='satellite',enabled=layer!=='coordinates';
+  map.classList.toggle('satellite-map',satellite);map.classList.toggle('street-map',layer==='street');
+  document.getElementById('map-attribution').hidden=!satellite;document.getElementById('street-attribution').hidden=layer!=='street';
+  if(!enabled){lastTiles='';group.replaceChildren();label.textContent='Offline coordinates. Station values and navigation remain available.';return;}
+  const tiles=tileLayout(view,layer),key=layer+JSON.stringify(tiles);
+  // A data refresh or responsive marker redraw must not reload unchanged tiles.
+  if(key===lastTiles){generation--;return;}lastTiles=key;group.replaceChildren();
+  let loaded=0,failed=0;
+  const name=satellite?'Satellite · 2016 imagery':'Street map · OpenStreetMap';
+  label.textContent=`Loading ${name.toLowerCase()}…`;
+  const report=()=>{if(current!==generation)return;label.textContent=failed?`${name}: ${failed} tiles unavailable. Station data still works; Offline coordinates is available.`:`${name} · ${loaded}/${tiles.length} tiles loaded`;};
+  for(const tile of tiles){
     const img=document.createElementNS(NS,'image');
-    for (const [key,value] of Object.entries({x:tile.x,y:tile.y,width:tile.width+.2,height:tile.width+.2,href:tile.url,preserveAspectRatio:'none'})) img.setAttribute(key,value);
+    for(const [key,value]of Object.entries({x:tile.x,y:tile.y,width:tile.width+.2,height:tile.width+.2,href:tile.url,preserveAspectRatio:'none',referrerpolicy:'strict-origin-when-cross-origin'}))img.setAttribute(key,value);
     img.addEventListener('load',()=>{loaded++;report();});img.addEventListener('error',()=>{failed++;report();});group.append(img);
   }
 }
+export function renderSatellite(view,enabled){renderBasemap(view,enabled?'satellite':'coordinates');}
 // Keep the geographic point underneath the zoom anchor at the same screen position.
 export function zoomView(view,factor,anchor=[330,225]) {
   const scale=Math.max(12,Math.min(12000,view.scale*factor));
@@ -37,7 +44,7 @@ export function wireMapNavigation(state,renderMap) {
   const local=event=>{const point=map.createSVGPoint();point.x=event.clientX;point.y=event.clientY;const position=point.matrixTransform(map.getScreenCTM().inverse());return [position.x,position.y];};
   const middle=values=>values.length===1?values[0]:[(values[0][0]+values[1][0])/2,(values[0][1]+values[1][1])/2];
   const distance=values=>values.length<2?1:Math.max(1,Math.hypot(values[1][0]-values[0][0],values[1][1]-values[0][1]));
-  const clearPreview=()=>{for(const id of ['map-tiles','map-grid','map-markers'])document.getElementById(id).removeAttribute('transform');};
+  const clearPreview=()=>{for(const id of ['map-tiles','map-grid','map-shading','map-markers'])document.getElementById(id).removeAttribute('transform');};
   const resetGesture=()=>{const values=[...points.values()];gesture=values.length?{view:{...state.view},anchor:middle(values),distance:distance(values)}:null;};
   const queuePaint=()=>{if(paintPending)return;paintPending=true;setTimeout(()=>{paintPending=false;renderMap();},16);};
   map.addEventListener('pointerdown',event=>{
@@ -62,7 +69,7 @@ export function wireMapNavigation(state,renderMap) {
     // Preview the gesture as one transform; fetch new tiles only when it ends.
     const scale=view.scale/gesture.view.scale;
     const tx=330*(1-scale)+(gesture.view.lon-view.lon)*view.scale,ty=225*(1-scale)+(view.y-gesture.view.y)*view.scale;
-    for(const id of ['map-tiles','map-grid','map-markers'])document.getElementById(id).setAttribute('transform',`translate(${tx},${ty}) scale(${scale})`);
+    for(const id of ['map-tiles','map-grid','map-shading','map-markers'])document.getElementById(id).setAttribute('transform',`translate(${tx},${ty}) scale(${scale})`);
   });
   const end=event=>{
     if(!points.has(event.pointerId))return;

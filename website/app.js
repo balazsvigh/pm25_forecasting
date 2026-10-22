@@ -1,6 +1,7 @@
+import {clusterStations,summarizeReadings,zoomToGroup} from './map-clusters.js';
 import {selectProspectiveStation,setProspectiveMode} from './prospective-view.js';
 import {countryName, displayName, cityName, dateLabel, timeLabel, numberLabel, mean, mercatorY, project, fitView, linePath, validateForecast} from './data.js';
-import {renderSatellite,wireMapNavigation,zoomView} from './satellite.js';
+import {renderBasemap,wireMapNavigation,zoomView} from './satellite.js';
 import {selectLiveStation,setLiveMode} from './live-view.js';
 import {readingBand,BANDS} from './air-quality.js';
 import {refreshAll} from './station-feed.js';
@@ -8,7 +9,7 @@ import {refreshAll} from './station-feed.js';
 const $ = id => document.getElementById(id);
 const DATA = new URL('./data/', import.meta.url);
 const NS = 'http://www.w3.org/2000/svg';
-const state = {manifest:null, stations:[], station:null, data:null, view:null, request:0, cache:new Map(),readings:new Map(),liveAPI:false};
+const state = {manifest:null, stations:[], station:null, data:null, view:null, request:0, cache:new Map(),readings:new Map(),liveAPI:false,clusters:[],clusterMembers:[],mapRefreshing:false,mapRefreshQueued:false};
 function svg(tag, attrs={}, content) {
   const node = document.createElementNS(NS, tag);
   Object.entries(attrs).forEach(([key,value]) => node.setAttribute(key, value));
@@ -31,70 +32,84 @@ function refreshStations(id) {
   $('station').replaceChildren(...stations.map(s => option(s.station_id, `${cityName(s)} · ${displayName(s)}`)));
   state.station = stations.find(s => s.station_id === id) || stations[0];
   $('station').value = state.station.station_id;
+  const url=new URL(location.href);url.searchParams.set('station',state.station.station_id);history.replaceState(null,'',url);
 }
 function refreshDates(date) {
   const entries = state.manifest.forecasts.filter(e => e.station_id === state.station.station_id).sort((a,b) => a.issue_time_utc.localeCompare(b.issue_time_utc));
   $('issue-date').replaceChildren(...entries.map(e => option(e.issue_time_utc.slice(0,10), dateLabel(e.issue_time_utc))));
   if (date && entries.some(e => e.issue_time_utc.slice(0,10) === date)) $('issue-date').value = date;
 }
+let mapRefreshTimer;
+function selectStation(id,keyboard=false){
+  $('station').value=id;changeStation();if(keyboard)renderMap(id);
+}
+function openGroup(group){
+  state.clusterMembers=group.members;$('cluster-panel').hidden=false;paintGroupDetails();
+  state.view=zoomToGroup(group,state.view);renderMap(group.members[0].station_id);
+}
+function paintGroupDetails(){
+  if(!state.clusterMembers.length)return;
+  const summary=summarizeReadings(state.clusterMembers,state.readings),fmt=v=>v===null?'—':v.toFixed(1);
+  $('cluster-heading').textContent=`${summary.total} nearby stations`;
+  $('cluster-summary').textContent=`Mean ${fmt(summary.mean)} µg/m³ · Range ${fmt(summary.min)}–${fmt(summary.max)} · ${summary.valid}/${summary.total} recent reports`;
+  $('cluster-times').textContent=summary.oldest?`Measurement times: ${dateLabel(summary.oldest)} ${timeLabel(summary.oldest)}–${dateLabel(summary.newest)} ${timeLabel(summary.newest)} UTC. Station mean, not an area-wide estimate.`:'No reliable recent measurements in this group.';
+  const list=$('cluster-stations'),scroll=list.scrollTop,focused=list.contains(document.activeElement)?document.activeElement.dataset.memberId:null;
+  list.replaceChildren(...state.clusterMembers.map(station=>{
+    const row=document.createElement('button'),data=state.readings.get(station.station_id),band=readingBand(data);
+    row.type='button';row.dataset.memberId=station.station_id;row.className=`cluster-station aq-${band.key}`;
+    row.textContent=`${cityName(station)} · ${displayName(station)} · ${band.key==='unknown'?'No recent data':data.latest.pm25.toFixed(1)+' µg/m³'}`;
+    row.addEventListener('click',()=>{selectStation(station.station_id);$('cluster-panel').hidden=true;$('zoom-station').click();});return row;
+  }));
+  list.scrollTop=scroll;if(focused)[...list.children].find(n=>n.dataset.memberId===focused)?.focus({preventScroll:true});
+}
 function renderMap(focusId) {
-  const grid = $('map-grid'), markers = $('map-markers'); grid.replaceChildren(); markers.replaceChildren();
-  const view = state.view;
-  const satellite=$('map-layer').value==='satellite';
-  renderSatellite(view,satellite);
-  grid.hidden=satellite;
-  grid.setAttribute('visibility',satellite?'hidden':'visible');
-  for (let lon = -20; lon <= 50; lon += 2) {
-    const x = project({longitude:lon, latitude:45}, view)[0];
-    if (x < 12 || x > 648) continue;
-    grid.append(svg('line',{x1:x,y1:0,x2:x,y2:450,class:'map-grid'}), svg('text',{x:x+4,y:17,class:'grid-label'}, `${Math.abs(lon)}°${lon<0?'W':'E'}`));
+  if(!state.view||!state.station)return;
+  const grid=$('map-grid'),markers=$('map-markers'),view=state.view;grid.replaceChildren();markers.replaceChildren();
+  const layer=$('map-layer').value;renderBasemap(view,layer);
+  grid.setAttribute('visibility',layer==='coordinates'?'visible':'hidden');
+  if(layer==='coordinates'){
+    for(let lon=-20;lon<=50;lon+=2){const x=project({longitude:lon,latitude:45},view)[0];if(x>=12&&x<=648)grid.append(svg('line',{x1:x,y1:0,x2:x,y2:450,class:'map-grid'}),svg('text',{x:x+4,y:17,class:'grid-label'},`${Math.abs(lon)}°${lon<0?'W':'E'}`));}
+    for(let lat=28;lat<=70;lat+=2){const y=project({longitude:15,latitude:lat},view)[1];if(y>=30&&y<=400)grid.append(svg('line',{x1:0,y1:y,x2:660,y2:y,class:'map-grid'}),svg('text',{x:8,y:y-5,class:'grid-label'},`${lat}°N`));}
   }
-  for (let lat = 28; lat <= 70; lat += 2) {
-    const y = project({longitude:15, latitude:lat}, view)[1];
-    if (y < 30 || y > 400) continue;
-    grid.append(svg('line',{x1:0,y1:y,x2:660,y2:y,class:'map-grid'}), svg('text',{x:8,y:y-5,class:'grid-label'}, `${lat}°N`));
+  const units=1/($('station-map').getScreenCTM()?.a||1);state.markerUnits=units;
+  state.clusters=clusterStations(filteredStations(),view,units);
+  for(const cluster of state.clusters){
+    const single=cluster.members.length===1,selected=cluster.members.some(s=>s.station_id===state.station.station_id);
+    const group=svg('g',{class:'station-marker',transform:`translate(${cluster.x},${cluster.y}) scale(${units})`,role:'button',tabindex:0,'aria-pressed':String(selected),'data-members':cluster.key,...(single?{'data-station':cluster.members[0].station_id}:{'data-cluster':cluster.key})});
+    group.append(svg('title',{},''),svg('circle',{r:25,class:'hit'}));
+    if(selected)group.append(svg('circle',{r:24,class:'ring'}));
+    group.append(svg('circle',{r:19,class:'pin'}),svg('text',{x:0,y:1,'text-anchor':'middle','dominant-baseline':'middle',class:'marker-value'},'—'));
+    if(!single){group.append(svg('rect',{x:-18,y:13,width:36,height:15,rx:7,class:'support-badge'}),svg('text',{x:0,y:21,'text-anchor':'middle','dominant-baseline':'middle',class:'marker-support'},''));}
+    const activate=keyboard=>single?selectStation(cluster.members[0].station_id,keyboard):openGroup(cluster);
+    group.addEventListener('click',()=>activate(false));group.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();activate(true);}});
+    cluster.node=group;markers.append(group);if(focusId&&cluster.members.some(s=>s.station_id===focusId))group.focus();
   }
-  // Each marker is a monitoring station; country names belong only in the filters.
-  const labels=new Set();
-  filteredStations().forEach(station => {
-    const [x,y] = project(station, view);
-    if (x < 15 || x > 645 || y < 30 || y > 410) return;
-    const selected = station.station_id === state.station.station_id;
-    const group = svg('g', {class:'station-marker',transform:`translate(${x},${y})`,role:'button',tabindex:0,'aria-pressed':String(selected),'aria-label':`${cityName(station)}, ${displayName(station)}, select station`,'data-station':station.station_id});
-    group.append(svg('title',{},`${cityName(station)} · ${displayName(station)}`));
-    group.append(svg('circle',{r:22,class:'hit'}));
-    if (selected) group.append(svg('circle',{r:19,class:'ring'}));
-    group.append(svg('circle',{r:selected?8:6,class:'pin'}));
-    const left = x>460 || (selected && x>330);
-    const cell=`${Math.floor(x/95)}:${Math.floor(y/28)}`;
-    if(selected||state.stations.length<=24||!labels.has(cell)){group.append(svg('text',{x:left?-13:13,y:4,'text-anchor':left?'end':'start'},cityName(station)));labels.add(cell);}
-    const select = keyboard => { $('station').value = station.station_id; changeStation(); if (keyboard) renderMap(station.station_id); };
-    group.addEventListener('click',() => select(false));
-    group.addEventListener('keydown',event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); select(true); } });
-    markers.append(group);
-    if (station.station_id === focusId) group.focus();
-  });
-  $('map-selected-name').textContent=cityName(state.station);
-  $('map-selected-id').textContent=displayName(state.station);
-  paintReadings();
-  $('zoom-in').disabled = view.scale >= 12000; $('zoom-out').disabled = view.scale <= 12;
+  $('map-selected-name').textContent=cityName(state.station);$('map-selected-id').textContent=displayName(state.station);
+  paintReadings();$('zoom-in').disabled=view.scale>=12000;$('zoom-out').disabled=view.scale<=12;
+  clearTimeout(mapRefreshTimer);if(state.liveAPI)mapRefreshTimer=setTimeout(refreshMap,500);
 }
 function paintReadings(){
-  const now=Date.now();let recent=0;
-  for(const station of state.stations){
-    const data=state.readings.get(station.station_id),band=readingBand(data,now);
-    if(band.key!=='unknown')recent++;
-    const group=document.querySelector(`[data-station="${station.station_id}"]`);if(!group)continue;
-    group.setAttribute('class',`station-marker aq-${band.key}`);
-    group.dataset.band=band.key;
-    const value=data?.latest?.pm25;
-    const detail=`${cityName(station)} · ${displayName(station)} · ${band.label}${typeof value==='number'?` · PM2.5 ${value.toFixed(1)} µg/m³`:''}${data?.latest?.end_utc?` · ${dateLabel(data.latest.end_utc)} ${timeLabel(data.latest.end_utc)} UTC`:''}`;
-    group.querySelector('title').textContent=detail;group.setAttribute('aria-label',detail+' · Select station');
+  const now=Date.now(),recent=state.stations.filter(s=>readingBand(state.readings.get(s.station_id),now).key!=='unknown').length;
+  const shading=$('map-shading');shading.replaceChildren();
+  const defs=svg('defs');
+  for(const band of BANDS){const gradient=svg('radialGradient',{id:'shade-'+band.key});gradient.append(svg('stop',{offset:'0%','stop-color':band.colour,'stop-opacity':.42}),svg('stop',{offset:'65%','stop-color':band.colour,'stop-opacity':.17}),svg('stop',{offset:'100%','stop-color':band.colour,'stop-opacity':0}));defs.append(gradient);}shading.append(defs);
+  for(const cluster of state.clusters){
+    const summary=summarizeReadings(cluster.members,state.readings,now),group=cluster.node,single=cluster.members.length===1;
+    const name=single?`${cityName(cluster.members[0])} · ${displayName(cluster.members[0])}`:`Group of ${summary.total} stations`;
+    const value=summary.mean===null?'No recent data':`${single?'PM2.5':'Mean PM2.5'} ${summary.mean.toFixed(1)} µg/m³`;
+    const detail=`${name} · ${value} · ${summary.band.label} · ${summary.valid}/${summary.total} recent${summary.min!==null?` · Range ${summary.min.toFixed(1)}–${summary.max.toFixed(1)}`:''}${summary.oldest?` · Measured ${dateLabel(summary.oldest)} ${timeLabel(summary.oldest)} to ${dateLabel(summary.newest)} ${timeLabel(summary.newest)} UTC`:''}`;
+    group.setAttribute('class',`station-marker ${single?'station-single':'station-cluster'} aq-${summary.band.key}`);group.dataset.band=summary.band.key;
+    group.querySelector('.marker-value').textContent=summary.mean===null?'—':String(Math.round(summary.mean));
+    if(!single)group.querySelector('.marker-support').textContent=`${summary.valid}/${summary.total}`;
+    group.querySelector('title').textContent=detail;group.setAttribute('aria-label',detail+(single?' · Select station':' · Zoom and show stations'));
+    if($('map-shading-toggle').checked&&summary.mean!==null)shading.append(svg('circle',{cx:cluster.x,cy:cluster.y,r:60*state.markerUnits,fill:`url(#shade-${summary.band.key})`}));
   }
-  $('map-data-status').textContent=state.liveAPI?`Live PM2.5: ${recent}/${state.stations.length} configured stations with recent readings loaded. Refresh checks the selected station and up to 23 in the current country filter. Colours use each station’s latest hourly measurement; dates can differ. Grey means missing, stale or failed data.`:'Live colours require the hosted site or local live server. The historical-only server shows grey markers.';
+  paintGroupDetails();
+  $('map-data-status').textContent=state.liveAPI?`${recent}/${state.stations.length} configured stations have recent readings loaded. ${state.clusters.length} circles in this view; zoom or click a group to explore. Refresh checks the selected station and up to 23 nearby visible stations. Grey means missing, stale or failed data.`:'Live values require the hosted site or local live server. Grey circles mean no current readings; the historical chart is separate.';
 }
 async function refreshMap(){
   if(!state.liveAPI)return;
+  if(state.mapRefreshing){state.mapRefreshQueued=true;return;}state.mapRefreshing=true;
   $('refresh-map').disabled=true;
   try{
     try{
@@ -108,13 +123,15 @@ async function refreshMap(){
       }
       paintReadings();
     }catch{/* A summary outage must not prevent direct station refreshes. */}
-    await refreshAll([state.station,...filteredStations().filter(s=>s.station_id!==state.station.station_id)].slice(0,24));
-  }finally{$('refresh-map').disabled=false;paintReadings();}
+    const visible=filteredStations().filter(s=>{const [x,y]=project(s,state.view);return x>=0&&x<=660&&y>=0&&y<=450;}).sort((a,b)=>{const [ax,ay]=project(a,state.view),[bx,by]=project(b,state.view);return (ax-330)**2+(ay-225)**2-((bx-330)**2+(by-225)**2);});
+    await refreshAll([state.station,...visible.filter(s=>s.station_id!==state.station.station_id)].slice(0,24));
+  }finally{state.mapRefreshing=false;$('refresh-map').disabled=false;paintReadings();if(state.mapRefreshQueued){state.mapRefreshQueued=false;clearTimeout(mapRefreshTimer);mapRefreshTimer=setTimeout(refreshMap,500);}}
 }
 
 function changeStation() {
   const date = $('issue-date').value;
   state.station = state.stations.find(s => s.station_id === $('station').value);
+  const url=new URL(location.href);url.searchParams.set('station',state.station.station_id);history.replaceState(null,'',url);
   selectLiveStation(state.station); selectProspectiveStation(state.station);
   refreshDates(date); renderMap(); loadForecast();
 }
@@ -235,3 +252,6 @@ setInterval(()=>{paintReadings();},60000);
 setInterval(()=>{if(!document.hidden)refreshMap();},15*60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshMap();});
 boot();
+
+$('map-shading-toggle').addEventListener('change',paintReadings);$('close-cluster').addEventListener('click',()=>{$('cluster-panel').hidden=true;state.clusterMembers=[];});
+let lastMapWidth=0;new ResizeObserver(entries=>{const width=entries[0].contentRect.width;if(Math.abs(width-lastMapWidth)>1){lastMapWidth=width;if(state.view)renderMap();}}).observe($('station-map'));

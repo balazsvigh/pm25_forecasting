@@ -134,3 +134,14 @@ The hosted service now includes the298 trained-station catalogue and a separate
 and durable forecast/input snapshots. The static-only server keeps the original
 8-station historical demo. See [operational/README.md](../operational/README.md)
 for the live source/timing limitations, daily cloud client and verification.
+
+Map defaults to OpenStreetMap streets/borders/city labels. Nearby stations group
+at wider zooms; the main number is rounded PM2.5 inµg/m³, and the small badge is
+recent/total station support. Click a group to zoom and inspect its exact mean,
+range, timestamp span and individual stations. Satellite/offline layers remain
+available. Station shading is an optional visual halo, not a continuous pollution
+estimate. Missing/stale/error reports are excluded from group means, never zero.
+
+The next functional priorities, including independent network-wide measurement
+refresh, forecast-hour playback and operational monitoring, are in
+[FUNCTIONAL_ROADMAP.md](../FUNCTIONAL_ROADMAP.md).

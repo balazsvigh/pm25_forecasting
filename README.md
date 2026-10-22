@@ -45,9 +45,9 @@ unavailable historical revisions or backdate author/commit timestamps. See
 ## Live station network, experimental forecasts and prepared calibration
 
 The private hosted [PM2.5 Atlas website](https://pm25-atlas-live.almondslug8.chatgpt.site)
-includes a satellite station map, latest provisional EEA measurements, and a
-separate historical forecast explorer. City names label the map, and circles
-show the latest hourly PM2.5 band with a legend; missing/stale/error data is grey.
+includes a street map with numbered station groups, latest provisional EEA measurements, and a
+separate historical forecast explorer. City names/borders come from the basemap; circles show station values or group means
+with PM2.5 colours and recent/total support. Missing/stale/error data is grey.
 The catalogue covers all **298 trained stations**; current EEA PM2.5 files were
 found for228. A separate Experimental forecast tab runs the frozen TCN with
 live inputs and archives input/output snapshots in hosted R2. Forecasts are
@@ -73,3 +73,5 @@ exploratory calibration study; no probability fit has run. A small versioned
 historical fixture and frontend data contract are in
 [web_data/README.md](web_data/README.md). The website keeps unavailable
 probabilities explicit and historical results separate from live forecasts.
+
+See [functional priorities](FUNCTIONAL_ROADMAP.md) for network-wide measurement refresh, forecast-hour playback, monitoring and prospective validation.

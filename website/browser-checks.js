@@ -35,7 +35,7 @@ async function main() {
   await until(()=>frame.contentDocument?.getElementById('forecast-panel')?.getAttribute('aria-busy')==='false' && frame.contentDocument?.getElementById('hourly-rows')?.children.length===24,'initial forecast');
   const doc=frame.contentDocument, win=frame.contentWindow, get=id=>doc.getElementById(id);
   assert(get('error').hidden,'Initial load error');
-  assert(get('map-markers').children.length===catalog.stations.length,'Missing map markers');
+  assert([...get('map-markers').children].flatMap(n=>n.dataset.members.split('|')).length===catalog.stations.length,'Missing map markers');
   reports.push('PASS Initial load, geographic markers and historical notice');
   for (const item of manifest.forecasts) {
     const data=await (await fetch(`dist/data/${item.url}`)).json();
@@ -62,12 +62,13 @@ async function main() {
   await until(()=>get('forecast-panel').getAttribute('aria-busy')==='false','country selection');
   assert([...get('station').options].every(o=>o.value.startsWith('DE')) && get('map-markers').children.length===1,'Country filter failed');
   get('country').value='all'; get('country').dispatchEvent(new win.Event('change'));
+  get('station').value='PL0008A';get('station').dispatchEvent(new win.Event('change'));get('zoom-station').click();
   const marker=doc.querySelector('[data-station="PL0008A"]');
   marker.dispatchEvent(new win.KeyboardEvent('keydown',{key:'Enter',bubbles:true}));
   await until(()=>get('forecast-panel').getAttribute('aria-busy')==='false','map keyboard selection');
   assert(get('station').value==='PL0008A' && frame.contentWindow.location.search.includes('station=PL0008A'),'Map keyboard selection/URL failed');
-  const before=get('map-markers').firstElementChild.getAttribute('transform'); get('zoom-in').click();
-  assert(get('map-markers').firstElementChild.getAttribute('transform')!==before,'Zoom did not change map'); get('reset-map').click();
+  const before=get('map-tiles').firstElementChild.getAttribute('width'); get('zoom-in').click();
+  assert(get('map-tiles').firstElementChild.getAttribute('width')!==before,'Zoom did not change map'); get('reset-map').click();
   reports.push('PASS Country filter, keyboard marker selection, URL state and zoom/reset');
   for (const width of [390,800,1300]) {
     frame.width=String(width); await new Promise(resolve=>setTimeout(resolve,80));

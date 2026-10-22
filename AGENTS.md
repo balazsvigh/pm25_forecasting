@@ -1645,3 +1645,83 @@ identifiers in `website/hosted/deployment.json`. Source checkout remains separat
 at `/tmp/pm25-site-checkout`; research repository has no remote. Core serving
 commit7964a5e; commit completed interface/docs/evidence per standing preference.
 See `operational/README.md` for full reproduction, APIs and remaining validation.
+
+## 37. Street basemap, numbered groups and functional priorities —2026-10-23 local
+
+User asked what is missing functionally and proposed an IQAir-like coloured map,
+less station clutter at wide zoom, a street/civil basemap with borders/city names,
+numbered circles and nearby-station means. Implemented the map direction and
+wrote `FUNCTIONAL_ROADMAP.md` prioritizing remaining functionality. UTC date of
+this session's map verification/publication is2026-10-22, local Budapest23Oct.
+
+Street basemap is now default: official browser-fetched OpenStreetMap standard
+XYZ tiles, normal browser cache, origin referrer policy and visible OSM copyright
+link. Tile usage policy inspected at
+https://operations.osmfoundation.org/policies/tiles/ . Only visible tiles requested;
+no prefetch/offline download/proxy, and no new map-library dependency. City/place
+labels and borders are in the basemap; removed separate station-name map labels.
+EOX2016 satellite layer remains optional with its own attribution, and offline
+coordinates remain an explicit fallback. Source remains `website/satellite.js`,
+now exposing `renderBasemap`; tile geometry/gesture code retained. Unchanged tile
+layouts are reused across data/resize redraws rather than reloaded.
+
+`website/map-clusters.js` groups geographically projected station points by screen
+distance until centres are>=56 physical pixels apart; deterministic ID ordering,
+weighted geometric centroids, and groups depend on location/zoom rather than
+pollution values. Responsive SVG units keep badges readable on mobile. All298
+identities appear once at the network fit; representative test yields9 desktop
+or6 mobile circles. Zoom separates groups naturally; coincident sites remain
+accessible through group member buttons. No administrative-area averaging or
+untrained station insertion.
+
+Main circle number is **rounded PM2.5 concentration inµg/m³, not an AQI score**.
+For groups it is the arithmetic mean of recent valid reported concentrations.
+Small badge is recent/total station support. Means exclude missing, invalid,
+negative, future,>6h-old and source-error reports; measured0 remains valid.
+Mean colour uses existing EEA PM2.5 component bands. Tooltips/group panel show
+exact1-decimal mean, min/max, support and original measurement-time span. Latest
+reports can have different timestamps; this is explicitly disclosed and is not a
+population-weighted regional estimate. Selected group ring means the group
+contains the selected station, not that its average is that station's value.
+
+Click/Enter a group zooms to its bounds and opens a member list, including missing
+sites; choose a city/site button to select and centre that individual station.
+Group detail updates preserve list scroll/focus. Soft colour halos are optional
+and identified as station/group visualization, **not a continuous pollution
+surface**, interpolated concentration or inferred plume. A full-field map would
+need a separately evaluated spatial model or gridded source. Do not fill gaps or
+colour administrative areas as though station means establish conditions there.
+
+Map refresh now prioritizes selected station plus up to23 visible stations nearest
+the viewport centre. Pan/zoom/resize schedule bounded/coalesced refreshes; map
+requests stay3 concurrent, pending views coalesce, existing15min foreground checks
+remain. Older summary readings never overwrite newer/current-error states. Fixed
+share URLs for selections outside the8-station historical fixture, including
+country-filter changes. No forecast/model/input/scaler/schedule/prospective archive
+protocol was changed and no new TCN forecasts were generated in this map work.
+
+**Observed functional gap**: daily forecast input summaries from the first rollout
+aged past6h during this session, so most groups correctly became grey; foreground
+selected/visible stations still fetch recent observations. The daily forecast job
+is NOT independent hourly collection of every station. First priority in the
+roadmap is a separate network-wide measurement updater/storage, plus persistent
+heartbeat/status for unattended runs. Next: map Measurements/Forecast selector
+with synchronized+1..+24h playback, station/city search and shared view state,
+prospective accuracy/persistence monitoring, strict pre08input capture and source
+shift validation. First scheduled daily execution at23Oct08UTC is still future
+and unverified; keep that distinct from enabled registration and verified writer.
+
+Validation:4 new clustering/aggregation/street-tile tests pass, including all298
+identities, deterministic groups/separation, coincident sites, zoom, mobile,
+zeros and exclusion of stale/error/invalid reports.15 new full-network browser
+checks pass with development-only synthetic aggregate cases; separate actual
+R2 network summaries/current EEA reads used for desktop visual inspection. No
+synthetic reading persisted or packaged.5 updated map-navigation browser groups
+pass (street default, attribution, numbers, gestures, centre, satellite/offline,
+keyboard and390/800/1300px layouts). All33 historical browser groups still pass;
+updated assertions check group membership and tile-scale change rather than
+one DOM marker per station or movement of a deliberately centred station.
+3 packaging,3 geometry and3 air-quality tests also pass; Git whitespace clean.
+Same owner-private Site/project/audience updated with exact sanitized source and
+archive; latest native deployment identifiers in `website/hosted/deployment.json`.
+Commit completed map/docs per standing preference; no research data/model changes.

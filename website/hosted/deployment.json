@@ -1,20 +1,21 @@
 {
   "project_id": "appgprj_6ada067e4370819182618fcd33408cbf",
-  "deployment_id": "appgdep_6ada2d031a2081918993d7239de9da44",
-  "version_id": "appgprj_6ada067e4370819182618fcd33408cbf~appgver_fa176faf42fc81918cc09611cde3a87b",
-  "source_commit": "246960d2cd4b73fff8563db2d407077aedf17a80",
+  "deployment_id": "appgdep_6ada87ddbed481919080c30f4b283452",
+  "version_id": "appgprj_6ada067e4370819182618fcd33408cbf~appgver_66d50719921881919e73a5d6188e00c6",
+  "source_commit": "9de8e2b304a1b59fb9ad11de0b9f15e449efde8b",
   "status": "succeeded",
   "url": "https://pm25-atlas-live.almondslug8.chatgpt.site",
   "access": "owner-private",
-  "updated_at": "2026-10-22T15:34:43.356945+00:00",
+  "updated_at": "2026-10-22T22:02:20.256898+00:00",
   "runtime": "self-contained Worker ESM; frozen CPU TCN; R2 input/forecast archive",
   "data": "298 trained stations; 228 feeds discovered; 224 forecasts issued, 4 withheld; 228 durable readbacks",
   "production_api_probe": "Weather upload, frozen inference, immutable input/output readback verified on the hosted private Site",
-  "production_map_probe": "298-station catalogue and R2 network summaries verified",
+  "production_map_probe": "Street-map tiles/borders/place names, deterministic numeric station groups, mean/support/range drill-down and optional station colour halos; local real-data visual and browser checks passed",
   "automation_id": "Automation_744072ab7d7881919ae3433811ce464a",
   "automation_timezone": "Etc/UTC",
   "automation_time": "08:00",
   "first_scheduled_date": "2026-10-23",
   "automation_enabled": true,
-  "first_scheduled_execution_verified": false
+  "first_scheduled_execution_verified": false,
+  "map_version": "clustered-street-map-20261023"
 }

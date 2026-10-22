@@ -130,3 +130,28 @@ no target observations were mature at verification. Per-station evidence is in
 `operational/initial_rollout_20261022.csv`, with compact provenance in
 `operational/deployment_audit_20261022.json`. Daily task registration/linked
 readback confirms enabled08UTC schedule starting23Oct, not a completed future run.
+
+## Clustered street map —2026-10-23 local /22UTC
+
+Four new pure map tests pass: all298 identities represented once, deterministic
+screen-space grouping with non-overlapping centres, responsive decluttering,
+zoom/coincident sites, valid-only arithmetic means, observed zero, exclusion of
+stale/error/invalid values, support/range and OSM tile geometry/official URL.
+The representative298-station overview becomes9 desktop or6 mobile groups;
+actual counts depend on viewport and zoom.
+
+15 full-network browser checks pass, including rounded numeric circles, exact
+mean and recent/total support from development-only synthetic readings, optional
+shading, keyboard group drill-down, all member buttons, individual selection,
+share links and390/800/1300px overflow. Real archived cloud summaries/current
+EEA reads were used separately for the desktop preview; no test readings were
+persisted, packaged or sent to a production writer.
+
+Five updated navigation/layer browser groups pass (street default/attribution,
+station coverage, anchored zoom, pan/pinch, optional satellite, offline fallback,
+keyboard station choice and layouts). All33 historical browser groups and3
+Python packaging tests pass. Existing3 satellite geometry and3 air-quality tests
+pass. Desktop screenshot inspected: borders/cities render in street tiles,
+clusters replace the many-station clutter, stale groups remain grey. Only visible
+tiles are browser-requested with standard caching and origin referrer policy.
+No model/training/inference protocol or cloud schedule change.
