@@ -1,0 +1,168 @@
+{
+  "checked_at_utc": "2026-10-22T15:32:53.911733+00:00",
+  "model_version": "tcn-static-unweighted-dev-20261010-epoch18-439ae817eeea",
+  "mode": "rolling_experimental",
+  "configured_stations": 298,
+  "feed_discovered": 228,
+  "coverage": [
+    {
+      "country": "AT",
+      "configured": 30,
+      "feed_discovered": 0
+    },
+    {
+      "country": "CZ",
+      "configured": 30,
+      "feed_discovered": 0
+    },
+    {
+      "country": "DE",
+      "configured": 100,
+      "feed_discovered": 100
+    },
+    {
+      "country": "HR",
+      "configured": 10,
+      "feed_discovered": 0
+    },
+    {
+      "country": "PL",
+      "configured": 50,
+      "feed_discovered": 50
+    },
+    {
+      "country": "RO",
+      "configured": 30,
+      "feed_discovered": 30
+    },
+    {
+      "country": "SI",
+      "configured": 18,
+      "feed_discovered": 18
+    },
+    {
+      "country": "SK",
+      "configured": 30,
+      "feed_discovered": 30
+    }
+  ],
+  "counts": {
+    "issued": 224,
+    "withheld": 4
+  },
+  "reused": 2,
+  "immutable_readbacks_verified": 228,
+  "withheld": [
+    {
+      "station_id": "PL0150A",
+      "status": "withheld",
+      "reused": false,
+      "readback_verified": true,
+      "readiness": {
+        "ready": false,
+        "reasons": [
+          "Fewer than 36 valid PM2.5 history hours",
+          "Latest valid PM2.5 is more than 6 hours before reference"
+        ],
+        "pm25_history_hours": 0,
+        "pm25_age_at_reference_hours": null,
+        "weather_history_complete_hours": 48,
+        "forecast_weather_complete_hours": 24,
+        "optional_pollutant_hours": [
+          0,
+          48,
+          48
+        ],
+        "pm25_pm10_qc_removed": 0
+      },
+      "run_key": "forecasts/tcn-static-unweighted-dev-20261010-epoch18-439ae817eeea/PL0150A/rolling/2026-10-22T15:00:00.000Z.json"
+    },
+    {
+      "station_id": "PL0197A",
+      "status": "withheld",
+      "reused": false,
+      "readback_verified": true,
+      "readiness": {
+        "ready": false,
+        "reasons": [
+          "Fewer than 36 valid PM2.5 history hours",
+          "Latest valid PM2.5 is more than 6 hours before reference"
+        ],
+        "pm25_history_hours": 0,
+        "pm25_age_at_reference_hours": null,
+        "weather_history_complete_hours": 48,
+        "forecast_weather_complete_hours": 24,
+        "optional_pollutant_hours": [
+          0,
+          24,
+          0
+        ],
+        "pm25_pm10_qc_removed": 0
+      },
+      "run_key": "forecasts/tcn-static-unweighted-dev-20261010-epoch18-439ae817eeea/PL0197A/rolling/2026-10-22T15:00:00.000Z.json"
+    },
+    {
+      "station_id": "PL0788A",
+      "status": "withheld",
+      "reused": false,
+      "readback_verified": true,
+      "readiness": {
+        "ready": false,
+        "reasons": [
+          "Fewer than 36 valid PM2.5 history hours"
+        ],
+        "pm25_history_hours": 27,
+        "pm25_age_at_reference_hours": 0,
+        "weather_history_complete_hours": 48,
+        "forecast_weather_complete_hours": 24,
+        "optional_pollutant_hours": [
+          27,
+          0,
+          0
+        ],
+        "pm25_pm10_qc_removed": 0
+      },
+      "run_key": "forecasts/tcn-static-unweighted-dev-20261010-epoch18-439ae817eeea/PL0788A/rolling/2026-10-22T15:00:00.000Z.json"
+    },
+    {
+      "station_id": "SK0264A",
+      "status": "withheld",
+      "reused": false,
+      "readback_verified": true,
+      "readiness": {
+        "ready": false,
+        "reasons": [
+          "Fewer than 36 valid PM2.5 history hours"
+        ],
+        "pm25_history_hours": 24,
+        "pm25_age_at_reference_hours": 0,
+        "weather_history_complete_hours": 48,
+        "forecast_weather_complete_hours": 24,
+        "optional_pollutant_hours": [
+          24,
+          0,
+          0
+        ],
+        "pm25_pm10_qc_removed": 0
+      },
+      "run_key": "forecasts/tcn-static-unweighted-dev-20261010-epoch18-439ae817eeea/SK0264A/rolling/2026-10-22T15:00:00.000Z.json"
+    }
+  ],
+  "scientific_status": "Live source-shifted prospective experiment; targets have not matured; no prospective accuracy claim",
+  "parity": {
+    "normalized_oracle_hours": 96,
+    "max_abs_error_ug_m3": 1.9073486328125e-06,
+    "real_live_cases": 2,
+    "live_max_abs_error_ug_m3": 3.814697265625e-06,
+    "original_station_contexts_verified": 298
+  },
+  "daily_automation": {
+    "id": "Automation_744072ab7d7881919ae3433811ce464a",
+    "enabled": true,
+    "timezone": "Etc/UTC",
+    "time": "08:00",
+    "first_scheduled_date": "2026-10-23",
+    "first_execution_verified": false
+  },
+  "provider_delivery": "Hosted Open-Meteo returned429; verified bounded external-updater weather upload and browser-direct fallback. No Site token sent to provider."
+}

@@ -128,3 +128,9 @@ is an isolated repository containing that bundle plus the hosting manifest and
 build/validation scripts. Research checkpoints, tensors, caches, environments,
 credentials and the research Git history are never pushed to the Site repository.
 The main research repository remains local. See [VERIFICATION.md](VERIFICATION.md).
+
+The hosted service now includes the298 trained-station catalogue and a separate
+**Experimental forecast** tab, with frozen CPU inference, current input checks,
+and durable forecast/input snapshots. The static-only server keeps the original
+8-station historical demo. See [operational/README.md](../operational/README.md)
+for the live source/timing limitations, daily cloud client and verification.

@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore historical European station forecasts for PM2.5 and compare them with subsequently observed measurements.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data: https://tiles.maps.eox.at; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>PM2.5 Atlas · Historical forecast explorer</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://api.open-meteo.com; img-src 'self' data: https://tiles.maps.eox.at; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>PM2.5 Atlas · Live station network</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="app.js"></script>
@@ -17,10 +17,10 @@
     <a class="about-link" href="#about">About this research <span aria-hidden="true">↗</span></a>
   </header>
   <main>
-    <div class="notice"><span class="notice-dot" aria-hidden="true"></span><strong>Station data pilot + historical research</strong><span>Latest reported EEA measurements and archived model forecasts, shown separately.</span></div>
+    <div class="notice"><span class="notice-dot" aria-hidden="true"></span><strong>Live station network + experimental forecasts</strong><span>Reported EEA measurements, experimental TCN forecasts and the historical archive.</span></div>
     <section class="intro" aria-labelledby="page-title">
       <div><p class="eyebrow">EUROPEAN AIR QUALITY · STATION EXPLORER</p><h1 id="page-title">Air quality,<br>closer to the ground.</h1><p class="intro-copy">Find a station on the satellite map. Explore its latest reported measurements, or compare an archived forecast with the day that followed.</p></div>
-      <div class="scope"><strong id="station-count">—</strong><span>demo stations</span><strong id="forecast-count">—</strong><span>archived forecasts</span></div>
+      <div class="scope"><strong id="station-count">—</strong><span>configured stations</span><strong id="forecast-count">—</strong><span>archived forecasts</span></div>
     </section>
     <p id="status" class="status" role="status" aria-live="polite">Loading historical station catalog…</p>
     <div id="error" class="error" role="alert" hidden><p id="error-message"></p><button id="retry" type="button">Try again</button></div>
@@ -40,13 +40,13 @@
           <div class="map-compass" aria-hidden="true">↑ N</div>
         </div>
         <div class="map-selection"><div><strong id="map-selected-name"></strong><span id="map-selected-id"></span></div><button id="zoom-station" type="button">Zoom to station</button></div>
-        <div class="aq-map-summary"><div class="aq-legend-heading"><strong>Latest hourly PM2.5</strong><button id="refresh-map" type="button">Refresh all stations</button></div><div id="aq-legend" class="aq-legend" aria-label="PM2.5 colour legend"></div><p id="map-data-status" role="status" aria-live="polite">Loading live station readings…</p><p class="aq-method">Colours use the <a href="https://airindex.eea.europa.eu/AQI/?webgl=0" target="_blank" rel="noopener noreferrer">EEA PM2.5 concentration bands</a> in µg/m³. PM2.5 only; other pollutants are not included. Grey means no reliable recent reading. Map colours always show latest reports, independently of the historical chart date.</p></div>
+        <div class="aq-map-summary"><div class="aq-legend-heading"><strong>Latest hourly PM2.5</strong><button id="refresh-map" type="button">Refresh selected / country</button></div><div id="aq-legend" class="aq-legend" aria-label="PM2.5 colour legend"></div><p id="map-data-status" role="status" aria-live="polite">Loading live station readings…</p><p class="aq-method">Colours use the <a href="https://airindex.eea.europa.eu/AQI/?webgl=0" target="_blank" rel="noopener noreferrer">EEA PM2.5 concentration bands</a> in µg/m³. PM2.5 only; other pollutants are not included. Grey means no reliable recent reading. Map colours always show latest reports, independently of the historical chart date.</p></div>
         <p class="map-caption"><span class="dot"></span> Station markers · drag to pan · scroll or pinch to zoom</p>
         <p class="muted map-note" id="map-state" role="status">Loading satellite imagery…</p>
         <p class="map-attribution" id="map-attribution"><a href="https://cloudless.eox.at" target="_blank" rel="noopener noreferrer">EOxCloudless</a> by EOX IT Services GmbH · Contains modified Copernicus Sentinel data 2016 · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
       </section>
       <section class="panel forecast-panel" id="forecast-panel" aria-labelledby="forecast-heading" aria-busy="false">
-        <div class="view-tabs" role="group" aria-label="Data view"><button id="show-live" type="button" aria-pressed="false">Latest measurements</button><button id="show-history" type="button" aria-pressed="true">Historical forecasts</button></div>
+        <div class="view-tabs" role="group" aria-label="Data view"><button id="show-live" type="button" aria-pressed="false">Latest measurements</button><button id="show-forecast" type="button" aria-pressed="false">Experimental forecast</button><button id="show-history" type="button" aria-pressed="true">Historical forecasts</button></div>
         <section id="live-panel" class="live-panel" aria-labelledby="live-heading" hidden>
           <p class="eyebrow">LATEST REPORTED · EEA STATION DATA</p><h2 id="live-heading">Latest measurements</h2><p id="live-station" class="muted"></p>
           <div class="live-value"><strong id="live-value">—</strong><span>µg/m³ PM2.5</span><span id="live-badge" class="small-tag">Loading</span><span id="live-quality" class="small-tag aq-badge aq-unknown">PM2.5 band unavailable</span></div>
@@ -54,7 +54,16 @@
           <svg id="live-chart" viewBox="0 0 700 290" role="img" aria-labelledby="live-chart-title"><title id="live-chart-title">Last 48 hours of reported station PM2.5; gaps mean missing observations; all times UTC</title><g id="live-chart-content"></g></svg>
           <p class="muted">Hourly measurements are provisional and may arrive late. “Recent” means the last completed measurement ended within six hours. These values are not our model forecasts.</p>
           <details><summary>Hourly readings and source</summary><div class="table-scroll"><table><caption>Measurement interval end (UTC); PM2.5 in µg/m³</caption><thead><tr><th>Interval end (UTC)</th><th>PM2.5</th></tr></thead><tbody id="live-rows"></tbody></table></div><p><a id="live-source" href="https://www.eea.europa.eu/en/datahub/datahubitem-view/778ef9f5-6293-4846-badd-56a29c70880d" target="_blank" rel="noopener noreferrer">EEA official data source</a></p><p id="live-qc"></p></details>
-          <div class="live-forecast-note"><strong>Our live TCN forecast is not connected yet.</strong><p>Its recent weather and pollutant inputs need availability checks before the daily 08:00 UTC forecast can be issued reliably. Archived forecasts remain available in the historical tab.</p></div>
+          <div class="live-forecast-note"><strong>Try the frozen TCN in the Experimental forecast tab.</strong><p>Forecasts use live modelled weather and save their input snapshots. They are experimental; stations with insufficient inputs are withheld.</p></div>
+        </section>
+        <section id="prospective-panel" class="live-panel" aria-labelledby="prospective-heading" hidden>
+          <p class="eyebrow">PROSPECTIVE · FROZEN TCN · EXPERIMENTAL</p><h2 id="prospective-heading">Next 24 hours</h2>
+          <p id="prospective-status" role="status" aria-live="polite">No forecast loaded</p><p id="prospective-message"></p><p id="prospective-provenance" class="muted"></p>
+          <button id="generate-forecast" type="button">Generate / retrieve current-hour forecast</button>
+          <p class="muted">This action forecasts the next 24 whole hours from currently available data. It does not recreate a forecast issued earlier at 08:00. The daily experiment runs separately at 08:00 UTC and records collection delays.</p>
+          <svg id="prospective-chart" viewBox="0 0 700 290" role="img" aria-labelledby="prospective-chart-title"><title id="prospective-chart-title">Experimental future hourly PM2.5 concentration forecast, UTC</title><g id="prospective-chart-content"></g></svg>
+          <p id="prospective-readiness" class="muted"></p><p class="quality-note">Live weather differs from the ERA5 / fixed-lead weather used during training. Rolling issue hours also differ from the trained 08:00 issue hour. Independent prospective performance is unknown. Probabilities and uncertainty intervals are unavailable. Negative outputs remain visible and flagged.</p>
+          <details><summary>All 24 forecast hours</summary><div class="table-scroll"><table><caption>Future target time UTC; experimental PM2.5 in µg/m³</caption><thead><tr><th>Target UTC</th><th>Forecast</th></tr></thead><tbody id="prospective-rows"></tbody></table></div></details>
         </section>
         <div id="history-panel">
         <div class="panel-heading"><div><p class="eyebrow">02 / EXPLORE THE FORECAST</p><h2 id="forecast-heading">Station forecast</h2><p class="muted" id="station-meta"></p></div></div>
@@ -70,7 +79,7 @@
         </div>
       </section>
     </div>
-    <section id="about" class="about" aria-labelledby="about-heading"><div><p class="eyebrow">READING THIS DEMO</p><h2 id="about-heading">A research window,<br>with the gaps visible.</h2></div><div class="about-copy"><p>The unweighted static TCN forecasts 24 hourly PM2.5 concentrations using 48 hours of preceding observations, weather forecasts and station context. Each archived forecast was issued at 08:00 UTC, covering 09:00 UTC to 08:00 UTC the next day.</p><p>Observed values were measured after issue time and appear here only for retrospective comparison. Missing measurements remain gaps. Negative model outputs, when present, stay visible and flagged.</p><p>These 2025 examples come from periods used to select the model checkpoint. They do not establish independent test performance. Historical weather and unresolved data delivery timing also mean this is not yet an operational forecasting service.</p><p>Exceedance probabilities and uncertainty bands are unavailable. Concentration forecasts are not calibrated probabilities or health advice.</p><details><summary>Model and archive details</summary><dl><dt>Model version</dt><dd id="model-version">Loading…</dd><dt>Archive</dt><dd id="archive-details">Loading…</dd><dt>Map</dt><dd>Geographic station coordinates with a Mercator projection. Markers identify locations only; no pollution surface is inferred between stations.</dd><dt>Selection</dt><dd>One station per country with coverage on three fixed dates, selected by station ID and availability rather than forecast accuracy. The sample is for interface exploration.</dd></dl></details></div></section>
+    <section id="about" class="about" aria-labelledby="about-heading"><div><p class="eyebrow">READING THIS DEMO</p><h2 id="about-heading">A research window,<br>with the gaps visible.</h2></div><div class="about-copy"><p>The unweighted static TCN forecasts 24 hourly PM2.5 concentrations using 48 hours of preceding observations, weather forecasts and station context. Each archived forecast was issued at 08:00 UTC, covering 09:00 UTC to 08:00 UTC the next day.</p><p>Observed values were measured after issue time and appear here only for retrospective comparison. Missing measurements remain gaps. Negative model outputs, when present, stay visible and flagged.</p><p>These 2025 examples come from periods used to select the model checkpoint. They do not establish independent test performance. The live TCN uses a different weather source and is an experimental service pending prospective evaluation.</p><p>Exceedance probabilities and uncertainty bands are unavailable. Concentration forecasts are not calibrated probabilities or health advice.</p><details><summary>Model and archive details</summary><dl><dt>Model version</dt><dd id="model-version">Loading…</dd><dt>Archive</dt><dd id="archive-details">Loading…</dd><dt>Map</dt><dd>Geographic station coordinates with a Mercator projection. Markers identify locations only; no pollution surface is inferred between stations.</dd><dt>Selection</dt><dd>The live catalogue covers the 298 trained stations. The historical archive covers only eight stations on three fixed dates. Catalogue membership does not establish current input availability.</dd></dl></details></div></section>
   </main>
   <footer><span>PM2.5 Atlas <span class="muted">/ European forecasting research</span></span><span>EEA station data · Archived forecasts · All times UTC</span></footer>
   <noscript><p class="error">Enable JavaScript to select stations and plot the local historical JSON data.</p></noscript>

@@ -129,3 +129,18 @@ for the user-authorized live website.
 - [EEA download API schema](https://eeadmz1-downloads-api-appservice.azurewebsites.net/swagger/v1/swagger.json)
 - [EOX capabilities](https://tiles.maps.eox.at/wmts/1.0.0/WMTSCapabilities.xml) and [usage documentation](https://cloudless.eox.at/documentation/usage)
 - [Open-Meteo forecast documentation](https://open-meteo.com/en/docs)
+
+## 298-station experimental forecasting service (2026-10-22)
+
+The live catalogue now covers all298 trained stations, separately from the
+unchanged historical8-station fixture. Country discovery found current PM2.5
+files for228:DE100,PL50,RO30,SI18,SK30; none returned for configuredAT30,CZ30,HR10.
+These are file-discovery counts, not certified recent readings or issued forecasts.
+
+A frozen CPU TCN runtime runs on the hosted Worker, with real EEA pollutant and
+Open-Meteo live-weather inputs. The Experimental forecast tab reads durable
+results or generates/retrieves a current-hour run. Readiness gates can withhold
+it. Inputs and outputs are archived atomically in R2. Live weather and rolling
+issue hours differ from training; prospective performance is not yet established.
+Actual generation times remain explicit. See [operational contract](../operational/README.md)
+for reproducible export/parity checks, timing,QC,APIs,cloud runner and evaluation.

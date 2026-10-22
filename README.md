@@ -40,17 +40,21 @@ training and downloads are separate actions, never prerequisites for browsing.
 This repository was initialized locally on2026-10-16. Commits follow the recorded
 research milestones, using surviving current file snapshots. They do not recreate
 unavailable historical revisions or backdate author/commit timestamps. See
-[GIT_HISTORY.md](GIT_HISTORY.md). No remote is configured or publication performed.
+[GIT_HISTORY.md](GIT_HISTORY.md). The research repository remains local with no remote; Sites uses a separate sanitized source checkout.
 
-## Satellite website, live station pilot and prepared calibration
+## Live station network, experimental forecasts and prepared calibration
 
 The private hosted [PM2.5 Atlas website](https://pm25-atlas-live.almondslug8.chatgpt.site)
 includes a satellite station map, latest provisional EEA measurements, and a
 separate historical forecast explorer. City names label the map, and circles
 show the latest hourly PM2.5 band with a legend; missing/stale/error data is grey.
-Five of the eight demo stations had
-current hourly PM2.5 feeds at the initial audit; unavailable stations are explicit.
-Our TCN is not yet issuing live forecasts. See [live input readiness](website/LIVE_DATA.md).
+The catalogue covers all **298 trained stations**; current EEA PM2.5 files were
+found for228. A separate Experimental forecast tab runs the frozen TCN with
+live inputs and archives input/output snapshots in hosted R2. Forecasts are
+withheld when inputs fail readiness checks. A cloud task is enabled daily at
+08:00UTC; actual collection delays remain explicit. Live weather differs from
+training, so prospective skill is not established. See the
+[operational contract](operational/README.md) and [live data notes](website/LIVE_DATA.md).
 
 For local live browsing, use Node 22+ and the pinned dependencies described in
 [website/README.md](website/README.md), then `bash website/run_live.sh`.

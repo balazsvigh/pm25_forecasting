@@ -93,3 +93,40 @@ interface, not live availability or model performance.
 
 See [README.md](README.md) for reproducible local commands. Browser checks are
 development-only and excluded from the public build.
+
+## Live forecasting expansion —2026-10-22
+
+- All298 trained embedding identities and static-context vectors checked against
+  original expanded NPZ using bounded streamed mapping; checkpoint unchanged.
+- Frozen JavaScript CPU runtime vs PyTorch:4 normalized oracle cases/96 outputs,
+  max absolute difference1.91e-6µg/m³. Two real live-input cases independently
+  checked, max difference3.82e-6µg/m³. No training or scientific test evaluation.
+- Ten operational tests: input UTC/horizons/masks/zero/wind units, real v6 QC,
+  legacy interpolation behavior, gating, exact station/pollutant identity,
+  conflicting duplicates, country discovery coalescing, no backdating,
+  immutable snapshot/output readback/idempotency, matched persistence support,
+  fresh private weather delivery/location validation and cache ordering.
+- Existing6 reader,3 air-quality,3 satellite and3 Python packaging checks pass.
+- All33 historical browser groups still pass. New11 live network browser checks
+  pass:298 options, separate prospective panel, real24-hour forecast/plot,
+  generation timing, no archive leakage onto new stations,390/800/1300px layouts.
+  Same checks pass after adding direct browser weather delivery. Desktop inspected.
+- Native hosted deployment succeeded with R2 provisioned. Actual cloud weather
+  request returned429; fixed with fresh client-delivered snapshots, not missing
+  input substitution. Unattended-client smoke issued Cottbus/Katowice forecasts
+  and independently read back both immutable inputs/output bundles from R2.
+
+Country file discovery:228/298 configured stations (DE100,PL50,RO30,SI18,SK30;
+AT0/30,CZ0/30,HR0/10). Discovery does not establish freshness or readiness.
+All live forecasts remain explicitly experimental, source-shifted and without
+calibrated probabilities. Future daily schedule execution/performance requires
+later evidence, distinct from successful registration and this writer smoke test.
+
+The initial whole-network hosted rollout completed at2026-10-22T15:32:53Z:
+224 issued (DE100,PL47,RO30,SI18,SK29),4 withheld,0 request errors; all228
+immutable input/output bundles independently read back. Two of the224 issued
+runs reused the earlier hosted smoke. First targets16UTC22Oct, last15UTC23Oct;
+no target observations were mature at verification. Per-station evidence is in
+`operational/initial_rollout_20261022.csv`, with compact provenance in
+`operational/deployment_audit_20261022.json`. Daily task registration/linked
+readback confirms enabled08UTC schedule starting23Oct, not a completed future run.

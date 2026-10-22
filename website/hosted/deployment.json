@@ -1,14 +1,20 @@
 {
   "project_id": "appgprj_6ada067e4370819182618fcd33408cbf",
-  "deployment_id": "appgdep_6ada212d995881919226ef506da90d46",
-  "version_id": "appgprj_6ada067e4370819182618fcd33408cbf~appgver_764cf172e66c8191830f2a1e83ff6030",
-  "source_commit": "b3f45a3227a969c95e46be0e689479c13a17bd65",
+  "deployment_id": "appgdep_6ada2d031a2081918993d7239de9da44",
+  "version_id": "appgprj_6ada067e4370819182618fcd33408cbf~appgver_fa176faf42fc81918cc09611cde3a87b",
+  "source_commit": "246960d2cd4b73fff8563db2d407077aedf17a80",
   "status": "succeeded",
   "url": "https://pm25-atlas-live.almondslug8.chatgpt.site",
   "access": "owner-private",
-  "updated_at": "2026-10-22T14:44:11.540315+00:00",
-  "runtime": "self-contained Worker ESM",
-  "data": "EEA provisional station observations fetched on request; historical TCN forecasts remain separate",
-  "production_api_probe": "Authenticated production API HTTP 200: Cottbus interval end 2026-10-22T14:00Z, PM2.5 4.371349 µg/m³; test access was not persisted",
-  "production_map_probe": "Authenticated deployed /app.js HTTP 200; city labels and live readingBand colouring confirmed"
+  "updated_at": "2026-10-22T15:34:43.356945+00:00",
+  "runtime": "self-contained Worker ESM; frozen CPU TCN; R2 input/forecast archive",
+  "data": "298 trained stations; 228 feeds discovered; 224 forecasts issued, 4 withheld; 228 durable readbacks",
+  "production_api_probe": "Weather upload, frozen inference, immutable input/output readback verified on the hosted private Site",
+  "production_map_probe": "298-station catalogue and R2 network summaries verified",
+  "automation_id": "Automation_744072ab7d7881919ae3433811ce464a",
+  "automation_timezone": "Etc/UTC",
+  "automation_time": "08:00",
+  "first_scheduled_date": "2026-10-23",
+  "automation_enabled": true,
+  "first_scheduled_execution_verified": false
 }

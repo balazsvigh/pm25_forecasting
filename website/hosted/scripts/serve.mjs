@@ -2,8 +2,8 @@
 import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
 const {default:worker}=await import('../dist/server/index.js');
-const values=new Map();
-const previewBucket={async get(k){const v=values.get(k);return v?{etag:v,json:async()=>JSON.parse(v)}:null;},async put(k,v,o={}){if(o.onlyIf?.etagDoesNotMatch==='*'&&values.has(k))return null;if(o.onlyIf?.etagMatches&&values.get(k)!==o.onlyIf.etagMatches)return null;values.set(k,v);return {etag:v};},async list({prefix,limit=50}){return {objects:[...values.keys()].filter(k=>k.startsWith(prefix)).slice(0,limit).map(key=>({key})),truncated:false};}};
+const values=new Map(),metadata=new Map();
+const previewBucket={async get(k){const v=values.get(k);return v?{etag:v,json:async()=>JSON.parse(v)}:null;},async put(k,v,o={}){if(o.onlyIf?.etagDoesNotMatch==='*'&&values.has(k))return null;if(o.onlyIf?.etagMatches&&values.get(k)!==o.onlyIf.etagMatches)return null;values.set(k,v);metadata.set(k,o.customMetadata||{});return {etag:v};},async list({prefix,limit=50}){return {objects:[...values.keys()].filter(k=>k.startsWith(prefix)).slice(0,limit).map(key=>({key,customMetadata:metadata.get(key)||{}})),truncated:false};}};
 const port=Number(process.env.PM25_PORT||8765);
 createServer(async(req,res)=> {
   if(process.argv.includes('--checks') && ['/__checks__/live-browser-checks.html','/__checks__/live-browser-checks.js','/__checks__/network-browser-checks.html','/__checks__/network-browser-checks.js'].includes(req.url)) {

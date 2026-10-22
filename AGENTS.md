@@ -1517,3 +1517,131 @@ tests passed. Same private Site updated through matching sanitized source/archiv
 latest identifiers in `website/hosted/deployment.json`. Documented in LIVE_DATA.md
 and website verification. Preserve private access; 'live data' did not request
 making the Site public. Commit completed work per standing preference.
+
+## 36. Many-station live TCN experiment and cloud task —2026-10-22
+
+User clarified the end goal is a live service forecasting many stations and
+asked to do all feasible work toward it. Implemented and deployed frozen CPU
+TCN inference, real multi-pollutant/weather inputs, durable prospective records,
+a298-station website catalogue and a daily linked Sites cloud task. No training,
+calibration, checkpoint selection or scientific test-set re-evaluation occurred.
+Existing historical demo/results/source arrays/checkpoint remain unchanged.
+
+Actual trained network:298 stations (DE100,PL50,RO30,SI18,SK30,CZ30,AT30,HR10).
+`operational/export_runtime.py` reads the trusted unweighted epoch18 checkpoint
+at `results/objective_experiment_runs_20261010/baseline/best_model.pt`, preserving
+model version `tcn-static-unweighted-dev-20261010-epoch18-439ae817eeea` and frozen
+train scalers/embedding indices/static context. Exports backend-only serving
+weights/catalogue/oracle to ignored `website/hosted/runtime/`; reproducible, not
+committed as model files. The owner-private Site bundle embeds the small weights;
+no research Git/dataset/cache/checkpoint files were pushed. Public frontend
+catalogue omits embeddings/static vectors.22 stations lack a municipality row
+in local EEA metadata; their station names are explicit label fallbacks.
+
+`website/hosted/worker/tcn.js` implements the actual causal convolutions,
+GroupNorm(1), residuals, embedding/context projection and head on CPU.4 oracle
+cases/96 outputs match PyTorch within1.91e-6µg/m³; two actual live-input cases
+match within3.82e-6. `operational/verify_runtime.py` also checked all298 static
+vectors against streamed/mapped original expanded NPZ rows. Typical local
+oracle4-case total~150ms; no GPU or large tensor load needed to serve.
+
+Real inputs: EEA dataset1/UTD PM2.5,PM10,NO2,O3, exact station/codes6001/5/8/7,
+Validity1, hourly completed one-hour intervals with End timestamps, recognized
+µg/m³, finite/non-negative, conflicting duplicates missing. Country/species
+URL discovery shared/cached. Sequential bounded Parquet decoding:<=16 files,
+<=8MiB/file,<=50k rows/file,<=200k cumulative, reducing recent rows between files.
+No missing optional pollutant is treated as zero-observed.
+
+**Inspected code corrections to earlier shorthand:** v6 cross-pollutant QC is
+PM2.5>=50 AND>1.5×PM10 AND>PM10+20 (not>1.5×PM10+20). Legacy pandas interpolation
+`limit=2,limit_area=inside` can fill the first2 positions of a longer internal
+gap; serving matches this actual behavior and retains original masks. Training
+weather used default km/h wind components; serving explicitly requests kmh and
+uses u=-speed*sin(direction),v=-speed*cos(direction). Do not convert these frozen
+model inputs to m/s or silently alter preprocessing.
+
+Weather source is Open-Meteo **live Forecast API/modelled past**, past_days3,
+forecast_days2,UTC. It is NOT delayed ERA5 history or fixed-lead previous runs.
+All live predictions say source-shifted/experimental/operational=false; no old
+validation metrics or calibrated probabilities transferred. Initial readiness:
+>=36/48 observed PM2.5 hours, latest PM2.5<=6h before reference, >=42 complete
+history-weather hours, all24 future-weather hours. Optional pollutants masked.
+Negative predictions remain visible and flagged; no clipping.
+
+Hosted Open-Meteo requests actually returned429 from shared server egress.
+Verified solution: `operational/run_hosted.py` fetches weather externally in
+batches10 and uploads through authenticated private `POST /api/weather?station=ID`.
+Browser on-demand generation fetches provider weather directly with the same
+upload path; no Site credential goes to the provider. Validates fresh declared
+fetch age<=10min, coordinates, units, UTC/body size; timestamps/provenance retained.
+R2 cached delivered weather may be reused<=3h. If either path gets a quota/error,
+forecast fails explicitly. This is not a guarantee of unlimited provider access.
+
+Sites manifest now binds R2 as `BUCKET`. One immutable object per model/station/
+mode/reference stores forecast+complete input snapshot atomically; conditional
+writes make retries/concurrent isolates first-writer-wins. Latest pointers use
+ETag comparisons and never move backward. Withheld runs are retained too.
+APIs: /api/health,/api/stations,/api/coverage,/api/forecast(GET/POST),/api/archive,
+/api/run,/api/network,/api/weather,/api/evaluate,/api/automation,/api/runner.py.
+Owner-private Sites dispatch authenticates writers; browser writes check Origin.
+Do not make this Site public without adding writer authorization.
+
+Rolling forecasts reference the current whole hour and target+1..+24; actual
+collection/generation times are recorded. Rolling issue hour is another change
+from08UTC training. Daily experiment accepts08:00–08:45UTC only, targets09..next08,
+records late collection explicitly and never calls it an exact08as-of forecast.
+It refuses elapsed first targets. Exact08issuance still needs pre-issue input
+capture and verified on-time execution. Source-shifted skill needs prospective
+evaluation before promoting to a validated operational service.
+
+**Actual initial cloud rollout**, completed2026-10-22T15:32:53Z: current EEA PM2.5
+files found for228 (DE100,PL50,RO30,SI18,SK30); no files returned for configured
+AT/CZ/HR70stations. File discovery is not proof of current valid measurements.
+224 issued24-hour forecasts (DE100,PL47,RO30,SI18,SK29), including2 reused hosted
+smoke runs;4 withheld:PL0150A,PL0197A(old/missing PM2.5),PL0788A,SK0264A(insufficient
+PM2.5 hours).0 request errors. All228 immutable inputs/output bundles independently
+read back. Targets16UTC22Oct through15UTC23Oct were still future. Evidence:
+`operational/initial_rollout_20261022.csv`, `deployment_audit_20261022.json`.
+API/network has226 summary metadata records (222issued+4withheld); first2 smoke
+runs predate summary metadata but their forecasts are present/readable. They
+remain immutable; later runs naturally get metadata. Foreground direct reads
+also supply marker colours. All observations retain original times and grey>6h.
+
+Website adds separate Experimental forecast tab with real24h chart/table,
+readiness and honest timing/source notices. Map has298 choices/markers with
+city/site labels, crowded labels thinned; network summary avoids per-marker
+full-year downloads. Foreground refresh at most24 stations,3 concurrent requests;
+summary failure does not prevent direct reads, and older summaries cannot
+replace newer readings or clear current error states. Eight-station/24-forecast
+historical archive remains byte-identical; other stations show no archived demo
+rather than inheriting another station's chart. Local Node adapter has only an
+in-memory development store; hosted R2 is durable.
+
+`POST /api/evaluate?station=ID&days=2` (also3/4) appends matured daily-run evaluations
+using subsequently reported provisional targets, same QC and identical target
+support for TCN and last originally observed-history persistence. Reports MAE,
+RMSE,bias,n and missing pairs. No mature daily runs existed at initial verification;
+API correctly returned no_run. Further elevated/rise/false-alarm diagnostics can
+use retained snapshots/outputs; do not claim prospective skill before maturation.
+
+Linked cloud task `Automation_744072ab7d7881919ae3433811ce464a` is enabled daily
+08:00UTC, DTSTART2026-10-23; registration and linked get_site readback verified.
+Task retrieves published credential-free client/instructions, obtains supported
+Site service access fresh, batches weather, invokes hosted inference, checks
+exact immutable readback, evaluates daily forecasts from2days earlier and reports
+coverage/issued/withheld/errors. Writer path exercised before registration;
+first future scheduled execution/timeliness are NOT yet observed. Service/source
+credentials only passed via hidden stdin/process memory, never source/files/logs.
+Native schedule saved state does not prove future successful updates.
+
+Validation:10 operational tests,4-case runtime oracle,6 existing reader tests,
+3 air-quality,3 satellite,3 Python packaging tests;33 original historical browser
+groups and11 new real-network browser groups pass (including browser-direct
+weather, input upload, network summary,24h output and390/800/1300px layouts).
+Actual hosted R2 provisioning, writer/readback, production network summary,
+Bucharest forecast and no-mature-run evaluation state verified. Desktop inspected.
+Same existing owner-private Site/project/audience retained; final deployment
+identifiers in `website/hosted/deployment.json`. Source checkout remains separate
+at `/tmp/pm25-site-checkout`; research repository has no remote. Core serving
+commit7964a5e; commit completed interface/docs/evidence per standing preference.
+See `operational/README.md` for full reproduction, APIs and remaining validation.
