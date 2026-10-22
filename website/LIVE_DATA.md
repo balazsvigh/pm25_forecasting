@@ -1,5 +1,38 @@
 # Live station pilot and input readiness — 2026-10-22
 
+## Live map colours and city labels
+
+All eight markers now load current observations, not just the selected station.
+The map and selected panel share one request coordinator with up to three
+concurrent map requests, in-flight request deduplication and foreground refresh
+every 15 minutes. Refresh all stations is also available. Circle colours use
+each station's latest completed hourly measurement, so timestamps can differ;
+tooltips show the measurement time. In historical mode, the map remains clearly
+labelled as latest reported measurements rather than recolouring by historical
+targets or model forecasts.
+
+The [EEA hourly PM2.5 component bands](https://airindex.eea.europa.eu/AQI/?webgl=0)
+are applied with explicit continuous upper-inclusive boundaries to avoid gaps
+for decimal measurements: good ≤5, fair >5–15, moderate >15–50, poor >50–90,
+very poor >90–140, extremely poor >140 µg/m³. The UI uses a custom green-to-purple
+palette and an explicit legend. This is **PM2.5 only**, not the complete EEA index,
+which considers multiple pollutants. Missing, failed, future-dated, invalid and
+more-than-six-hour-old readings are grey; zero is a valid measurement. Colours
+age out every minute and are recomputed when readings refresh. Selected circles
+keep their measured category colour; the surrounding ring indicates selection.
+
+`places.json` stores reviewed city/site labels separately from the unchanged
+historical export. Cached `cache/eea/metadata.csv` has municipality values for
+all eight: Illmitz, Praha, Cottbus, Rijeka, Katowice, BUCURESTI, Celje and Ruzomberok.
+Display labels normalize Praha to Prague, BUCURESTI to Bucharest and Ruzomberok
+to Ružomberok. Station IDs remain internal keys, not primary user-facing labels.
+
+An authenticated production request verified a real Cottbus reading ending
+2026-10-22T14:00Z, PM2.5 4.371349 µg/m³. This dated probe is evidence that the
+hosted reader works, not a fixed fixture replayed to visitors. Existing Site
+privacy is retained; the website still needs account access. Live model forecasts
+remain a separate input-readiness task.
+
 The live view reads **EEA UTD/E2a station measurements**, not CAMS estimates or
 TCN forecasts. The historical tab still uses the original immutable export.
 Satellite imagery is a geographic **2016 mosaic**, not a live satellite feed or

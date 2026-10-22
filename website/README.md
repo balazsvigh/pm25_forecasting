@@ -41,8 +41,12 @@ readiness, and `hosted/.openai/hosting.json` for the retained Sites project ID.
 - Choose an available issue date. Station/date selections persist in the URL
   so the current example can be bookmarked or shared on a future hosted copy.
 - Zoom the station coordinate map or use Fit stations to restore the view.
-  Markers identify individual stations by ID, with the selected station's name
-  shown on the map and in the detail strip. Country names are not map labels.
+  Markers show city names, with a readable site name in the detail strip.
+  Labels were reviewed against cached EEA municipality metadata; station IDs
+  remain internal data/selection keys. Coloured circles show the latest reported
+  hourly PM2.5 band, with a legend including grey for missing, stale or failed
+  data. Selection never changes the quality colour. These are PM2.5 component
+  bands, not the full multi-pollutant index. Tooltips include values and times.
   Drag to pan; scroll, pinch or double-click to zoom. Use plus/minus buttons or
   the plus/minus keys on the focused map; arrow keys pan. Zoom to station opens
   local satellite detail centred on the selected monitoring site.

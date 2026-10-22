@@ -6,13 +6,14 @@ async function main(){
  await until(()=>frame.contentDocument?.getElementById('map-markers')?.children.length===8,'station markers');
  const doc=frame.contentDocument,win=frame.contentWindow,$=id=>doc.getElementById(id),map=$('station-map');
  const catalog=await(await fetch('dist/data/stations.json')).json();
+ const places=(await(await fetch('dist/places.json')).json()).stations;
  for(const station of catalog.stations){
   const marker=doc.querySelector(`[data-station="${station.station_id}"]`);assert(marker,'Missing station '+station.station_id);
-  const label=marker.querySelector('text').textContent;assert(label===station.station_id||label===station.name.replace(/^"(.*)"$/,'$1'),'Not a station label');
-  assert(marker.querySelector('title').textContent.includes(station.station_id),'Station tooltip missing identifier');
+  const label=marker.querySelector('text').textContent;assert(label===places[station.station_id].city,'Not a city label');
+  assert(marker.querySelector('title').textContent.includes(places[station.station_id].city),'Station tooltip missing city');
  }
  assert($('map-grid').getAttribute('visibility')==='hidden','Grid clutter still overlays satellite map');
- reports.push('PASS Eight individual station markers, station labels/tooltips, no country labels or satellite grid');
+ reports.push('PASS Eight city labels and human-readable site tooltips, no codes or satellite grid');
  const transform=()=>doc.querySelector(`[data-station="${$('station').value}"]`)?.getAttribute('transform');
  const level=()=>Number($('map-tiles').firstElementChild.getAttribute('href').match(/\/g\/(\d+)\//)[1]);
  const scale=()=>(Number($('map-tiles').firstElementChild.getAttribute('width'))-.2)*2**level()/360;
@@ -26,7 +27,7 @@ async function main(){
  reports.push('PASS Keyboard and wheel zoom; cursor stays over the same geographic point');
  $('reset-map').click();previous=level();map.dispatchEvent(new win.MouseEvent('dblclick',{clientX:rect.left+rect.width/2,clientY:rect.top+rect.height/2,bubbles:true,cancelable:true}));await until(()=>level()>previous,'double-click repaint');assert(level()>previous,'Double-click zoom failed');
  $('reset-map').click();$('zoom-station').click();assert(level()>=11,'Zoom-to-station did not reach local imagery');assert(transform()==='translate(330,225)','Zoom-to-station did not center selected station');
- assert($('map-selected-id').textContent===$('station').value,'Selected station ID missing');
+ assert($('map-selected-id').textContent===places[$('station').value].site_name,'Selected site label missing');
  reports.push('PASS Double-click zoom and local satellite detail centered on the selected station');
  $('reset-map').click();
  // Synthetic pointer events do not establish native pointer capture; stub only that platform hook.
@@ -38,8 +39,8 @@ async function main(){
  reports.push('PASS Drag panning, two-pointer pinch zoom and touch gesture ownership');
  $('reset-map').click();await new Promise(r=>setTimeout(r,400));
  const marker=doc.querySelector('[data-station="PL0008A"]');marker.dispatchEvent(new win.KeyboardEvent('keydown',{key:'Enter',bubbles:true}));
- assert($('station').value==='PL0008A'&&$('map-selected-id').textContent==='PL0008A','Station selection failed');
- assert($('map-selected-name').textContent==='SlKatowKato_kossu','Actual selected station name missing');
+ assert($('station').value==='PL0008A'&&$('map-selected-id').textContent==='Kossutha','Station selection failed');
+ assert($('map-selected-name').textContent==='Katowice','Actual selected city missing');
  for(const width of [390,800,1300]){frame.width=width;await pause();assert(doc.documentElement.scrollWidth<=doc.documentElement.clientWidth+1,'Map overflow at '+width);}
  reports.push('PASS Station selection and names remain synchronized; mobile/tablet/desktop layouts fit');
 }

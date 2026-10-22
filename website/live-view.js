@@ -1,4 +1,6 @@
-import {displayName,countryName,dateLabel,timeLabel,numberLabel,linePath} from './data.js';
+import {displayName,cityName,countryName,dateLabel,timeLabel,numberLabel,linePath} from './data.js';
+import {fetchReading} from './station-feed.js';
+import {readingBand} from './air-quality.js';
 const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
 let selected=null,request=0,active=false;
 function svg(tag,attrs={},text) {const node=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);if(text!==undefined)node.textContent=text;return node;}
@@ -18,13 +20,13 @@ export function liveStatus(data,now=Date.now()) {
 }
 async function refresh() {
   if(!selected||!active)return;const id=++request,station=selected;
-  $('live-station').textContent=`${displayName(station)} · ${countryName(station.country)} · ${station.station_id}`;
+  $('live-station').textContent=`${cityName(station)} · ${displayName(station)} · ${countryName(station.country)}`;
+  $('live-quality').textContent='PM2.5 band unavailable';$('live-quality').className='small-tag aq-badge aq-unknown';
   $('live-value').textContent='—';$('live-badge').textContent='Loading';$('live-message').textContent='Checking the latest EEA report…';$('live-fetched').textContent='';$('live-rows').replaceChildren();$('live-chart-content').replaceChildren();$('live-qc').textContent='';$('refresh-live').disabled=true;
   try {
-    const response=await fetch(`./api/live?station=${encodeURIComponent(station.station_id)}`,{cache:'no-store',signal:AbortSignal.timeout(65000)});
-    if(!response.ok)throw new Error('The live-data service is not available on this server. Use the hosted site or the local live server.');
-    const data=await response.json();if(id!==request)return;
-    if(data.kind!=='eea_provisional_station_observations'||data.station.station_id!==station.station_id)throw new Error('Unexpected live-data response.');
+    const data=await fetchReading(station,{force:true});if(id!==request)return;
+    if(data.status==='error'&&!data.latest)throw new Error(data.reason||'The live-data service could not be refreshed.');
+    const band=readingBand(data);$('live-quality').className=`small-tag aq-badge aq-${band.key}`;$('live-quality').textContent=band.key==='unknown'?'PM2.5 band unavailable':`${band.label} · PM2.5`;
     $('live-value').textContent=numberLabel(data.latest?.pm25??null);$('live-badge').textContent=liveStatus(data);
     const latest=data.latest;const age=latest?Math.max(0,(Date.now()-Date.parse(latest.end_utc))/3600000):null;
     $('live-message').textContent=latest?`Last completed measurement: ${dateLabel(latest.end_utc)} ${timeLabel(latest.end_utc)} UTC · ${age.toFixed(1)} hours old.${data.status==='error'?' Refresh failed; this is a retained older reading.':''}`:data.reason||'No valid recent measurements are available for this station.';

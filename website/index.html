@@ -40,6 +40,7 @@
           <div class="map-compass" aria-hidden="true">↑ N</div>
         </div>
         <div class="map-selection"><div><strong id="map-selected-name"></strong><span id="map-selected-id"></span></div><button id="zoom-station" type="button">Zoom to station</button></div>
+        <div class="aq-map-summary"><div class="aq-legend-heading"><strong>Latest hourly PM2.5</strong><button id="refresh-map" type="button">Refresh all stations</button></div><div id="aq-legend" class="aq-legend" aria-label="PM2.5 colour legend"></div><p id="map-data-status" role="status" aria-live="polite">Loading live station readings…</p><p class="aq-method">Colours use the <a href="https://airindex.eea.europa.eu/AQI/?webgl=0" target="_blank" rel="noopener noreferrer">EEA PM2.5 concentration bands</a> in µg/m³. PM2.5 only; other pollutants are not included. Grey means no reliable recent reading. Map colours always show latest reports, independently of the historical chart date.</p></div>
         <p class="map-caption"><span class="dot"></span> Station markers · drag to pan · scroll or pinch to zoom</p>
         <p class="muted map-note" id="map-state" role="status">Loading satellite imagery…</p>
         <p class="map-attribution" id="map-attribution"><a href="https://cloudless.eox.at" target="_blank" rel="noopener noreferrer">EOxCloudless</a> by EOX IT Services GmbH · Contains modified Copernicus Sentinel data 2016 · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
@@ -48,7 +49,7 @@
         <div class="view-tabs" role="group" aria-label="Data view"><button id="show-live" type="button" aria-pressed="false">Latest measurements</button><button id="show-history" type="button" aria-pressed="true">Historical forecasts</button></div>
         <section id="live-panel" class="live-panel" aria-labelledby="live-heading" hidden>
           <p class="eyebrow">LATEST REPORTED · EEA STATION DATA</p><h2 id="live-heading">Latest measurements</h2><p id="live-station" class="muted"></p>
-          <div class="live-value"><strong id="live-value">—</strong><span>µg/m³ PM2.5</span><span id="live-badge" class="small-tag">Loading</span></div>
+          <div class="live-value"><strong id="live-value">—</strong><span>µg/m³ PM2.5</span><span id="live-badge" class="small-tag">Loading</span><span id="live-quality" class="small-tag aq-badge aq-unknown">PM2.5 band unavailable</span></div>
           <p id="live-message" role="status" aria-live="polite"></p><p class="muted" id="live-fetched"></p><button type="button" id="refresh-live">Refresh readings</button>
           <svg id="live-chart" viewBox="0 0 700 290" role="img" aria-labelledby="live-chart-title"><title id="live-chart-title">Last 48 hours of reported station PM2.5; gaps mean missing observations; all times UTC</title><g id="live-chart-content"></g></svg>
           <p class="muted">Hourly measurements are provisional and may arrive late. “Recent” means the last completed measurement ended within six hours. These values are not our model forecasts.</p>

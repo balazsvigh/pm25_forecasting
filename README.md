@@ -46,7 +46,9 @@ unavailable historical revisions or backdate author/commit timestamps. See
 
 The private hosted [PM2.5 Atlas website](https://pm25-atlas-live.almondslug8.chatgpt.site)
 includes a satellite station map, latest provisional EEA measurements, and a
-separate historical forecast explorer. Five of the eight demo stations had
+separate historical forecast explorer. City names label the map, and circles
+show the latest hourly PM2.5 band with a legend; missing/stale/error data is grey.
+Five of the eight demo stations had
 current hourly PM2.5 feeds at the initial audit; unavailable stations are explicit.
 Our TCN is not yet issuing live forecasts. See [live input readiness](website/LIVE_DATA.md).
 

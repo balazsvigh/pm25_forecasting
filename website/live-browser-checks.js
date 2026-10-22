@@ -1,11 +1,13 @@
+import {readingBand,BANDS} from '/air-quality.js';
 const result=document.getElementById('result'),frame=document.getElementById('app'),reports=[];
 const assert=(ok,message)=>{if(!ok)throw new Error(message);};
 async function until(check,label){const deadline=Date.now()+65000;while(!check()){if(Date.now()>deadline)throw new Error('Timed out: '+label);await new Promise(r=>setTimeout(r,40));}}
 async function main(){
  await until(()=>frame.contentDocument?.getElementById('live-fetched')?.textContent.includes('Source checked'),'initial EEA live reading');
  const doc=frame.contentDocument,win=frame.contentWindow,$=id=>doc.getElementById(id);
+ const reported=new Map();doc.addEventListener('pm25-reading',event=>reported.set(event.detail.station.station_id,event.detail));
  assert(!$('live-panel').hidden && $('history-panel').hidden,'Live/historical views mixed');
- assert($('live-station').textContent.includes('DEBB044'),'Wrong initial live station');
+ assert($('live-station').textContent.includes('Cottbus'),'Wrong initial live station');
  reports.push('PASS Live is default; station identity, latest report and source timestamp displayed');
  await until(()=>$('map-state').textContent.includes('tiles loaded') || $('map-state').textContent.includes('unavailable'),'satellite tiles');
  assert($('map-tiles').children.length>0 && $('map-state').textContent.includes('tiles loaded'),'Satellite imagery did not load');
@@ -14,15 +16,37 @@ async function main(){
  $('map-layer').value='satellite';$('map-layer').dispatchEvent(new win.Event('change'));
  reports.push('PASS Real satellite tiles load, dated attribution visible, offline fallback works');
  for(const station of ['DEBB044','PL0008A','RO0065A','SI0001A','SK0008A','AT0ILL1','CZ0ALEG','HR0005A']){
-   const expected=await(await fetch(`/api/live?station=${station}`)).json();
-   assert(expected.status!=='error',`${station} upstream failure: ${expected.error_detail}`);
+   const city=JSON.parse(await(await fetch('/places.json')).text()).stations[station].city;
    $('station').value=station;$('station').dispatchEvent(new win.Event('change'));
-   await until(()=>$('live-station').textContent.includes(station) && !$('refresh-live').disabled,station);
-   assert($('live-value').textContent===(expected.latest?expected.latest.pm25.toFixed(1):'Missing'),'Live value differs from backend');
+   await until(()=>$('live-station').textContent.includes(city) && !$('refresh-live').disabled,station);
+   const expected=reported.get(station);assert(expected,'No live feed response for selected station');
+   assert($('live-value').textContent===(expected.latest?expected.latest.pm25.toFixed(1):expected.status==='error'?'—':'Missing'),'Live value differs from feed');
    assert($('live-rows').children.length===expected.hours.length,'Missing hourly table rows');
    if(!expected.latest)assert($('live-badge').textContent==='Unavailable','Missing source shown as live data');
+   const marker=doc.querySelector(`[data-station="${station}"]`);
+   assert(marker.querySelector('text').textContent===city,'City map label wrong');
+   assert(marker.dataset.band===readingBand(expected).key,'Marker colour differs from latest measurement');
+   assert(!marker.querySelector('text').textContent.includes(station),'Station code leaked into city label');
    reports.push(`PASS ${station}: backend/UI agreement, ${expected.status}, measurement count ${expected.hours.filter(h=>h.pm25!==null).length}`);
  }
+ assert($('aq-legend').children.length===7,'Incomplete colour legend');
+ const colourFixture=await(await fetch('/api/live?station=DEBB044')).json();
+ $('station').value='DEBB044';$('station').dispatchEvent(new win.Event('change'));
+ await until(()=>!$('refresh-live').disabled,'selected colour checks');
+ const values=[0,10,20,75,110,200],rgb=hex=>`rgb(${[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)).join(', ')})`;
+ for(let i=0;i<BANDS.length;i++){
+   const data=structuredClone(colourFixture);data.status='recent';data.latest.pm25=values[i];data.latest.end_utc=new Date(Date.now()-3600000).toISOString();
+   doc.dispatchEvent(new win.CustomEvent('pm25-reading',{detail:data}));
+   const marker=doc.querySelector('[data-station="DEBB044"]');
+   assert(marker.dataset.band===BANDS[i].key,'Wrong injected band');
+   assert(win.getComputedStyle(marker.querySelector('.pin')).fill===rgb(BANDS[i].colour),'Selected marker overrides measurement colour');
+ }
+ for(const change of [{latest:null},{status:'error'},{latest:{...colourFixture.latest,end_utc:new Date(Date.now()-20*3600000).toISOString()}}]){
+   doc.dispatchEvent(new win.CustomEvent('pm25-reading',{detail:{...colourFixture,...change}}));
+   assert(doc.querySelector('[data-station="DEBB044"]').dataset.band==='unknown','Missing/stale/error reading falsely coloured');
+ }
+ doc.dispatchEvent(new win.CustomEvent('pm25-reading',{detail:colourFixture}));
+ reports.push('PASS City labels and seven-item legend; all six actual CSS colours; selected/missing/stale/error handling');
  const original=win.fetch;
  const fixture=await(await fetch('/api/live?station=DEBB044')).json();
  const old=structuredClone(fixture);old.latest.end_utc=new Date(Date.now()-20*3600000).toISOString();old.status='recent';

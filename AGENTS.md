@@ -1477,3 +1477,43 @@ latest deployment identifiers in `website/hosted/deployment.json`. Sanitized
 source and matching archive verified by Sites helper. Site-provided temporary
 test access stays in process/session memory only, never files or Git. Commit
 the completed correction per standing workflow.
+
+## 35. Live city labels and measured-PM2.5 marker colours —2026-10-22
+
+User asked to go live with data, replace codes by city names and colour circles
+by air quality. City/site labels now come from reviewed existing local EEA
+municipality/station metadata, in separate `website/places.json`; original
+historical export remains unchanged. Cities:Illmitz,Prague,Cottbus,Rijeka,
+Katowice,Bucharest,Celje,Ružomberok. IDs remain internal API/selection keys only.
+
+`station-feed.js` shares/de-duplicates selected-panel/map requests. All8 markers
+load current EEA observations with at most3 concurrent map fetches, foreground
+15min refresh and Refresh all stations. Backend's existing10min source cache,
+QC/time limits remain unchanged. Map updates marker attributes without rebuilding
+satellite tiles, retaining focus/gestures. Latest reports can have different
+measurement times; tooltips include value/time, legend explicitly says latest
+hourly PM2.5 independently of historical chart date.
+
+`air-quality.js`: official EEA updated hourly PM2.5 component cutoffs5/15/50/90/140
+µg/m³, continuous upper-inclusive boundaries for decimals; custom six-colour
+green-to-purple palette and text legend. PM2.5 only, NOT full multi-pollutant AQI.
+Missing, stale>6h, invalid/future and source-error data grey; zero is valid.
+Minute ageing and foreground refresh clear misleading old colours. Selected
+marker retains category fill; surrounding ring identifies selection. Colour
+badge in selected live panel also identifies this component only.
+
+Authenticated production API probe verified actual recent DEBB044 measurement
+ending2026-10-22T14:00Z,4.371349µg/m³. Temporary Site-provided access stayed in
+session/process memory and hidden stdin, never files/Git. This proves hosted
+measurement ingestion; no live TCN inference, retraining, probability calibration,
+scientific test evaluation or changes to frozen experiments. Current five recent
+feeds and three unavailable feeds remain explicit; one transient Slovak timeout
+was grey/error, recovered on a later test. No fake/map-imputed values.
+
+Validation:3 new colour/city unit tests;13 real live browser groups including
+all6 computed CSS fills, selected fill, city names and grey-state tests;5 map
+browser groups;33 historical browser groups;3 tile/zoom and3 Python packaging
+tests passed. Same private Site updated through matching sanitized source/archive;
+latest identifiers in `website/hosted/deployment.json`. Documented in LIVE_DATA.md
+and website verification. Preserve private access; 'live data' did not request
+making the Site public. Commit completed work per standing preference.

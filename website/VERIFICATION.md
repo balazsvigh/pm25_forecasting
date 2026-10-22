@@ -1,5 +1,24 @@
 # Website verification — 2026-10-22
 
+## Live city-labelled colour map
+
+- Three new unit tests pass for decimal band boundaries, observed zero versus
+  invalid/missing values, stale/error/future greying, and city-label coverage.
+- Thirteen live browser groups pass: real readings for all eight configured
+  stations, city labels, all six actual computed CSS colours, selection preserving
+  colour, grey missing/stale/error states, source age, retry and responsive views.
+  One initial Slovak source timeout occurred; its error was explicit and grey.
+  A later run received its valid feed. Checks match each actual response rather
+  than assuming the upstream provider is always available.
+- Five map browser groups and all 33 historical groups pass. Three tile/zoom
+  tests and three Python packaging tests pass; historical JSON remains unchanged.
+- An authenticated production probe returned a real recent Cottbus observation:
+  interval end 2026-10-22T14:00Z, 4.371349 µg/m³. Temporary access was passed via
+  hidden stdin and not saved. Updated deployment metadata is retained separately.
+- City labels were verified from the existing local EEA municipality metadata.
+  EEA hourly PM2.5 bands were verified against the official methodology page;
+  the custom palette is labelled as PM2.5 only, not the complete multi-pollutant index.
+
 ## Station-map correction
 
 Country-name labels replaced with individual station IDs; selected station name

@@ -1,7 +1,8 @@
 // Pure data/geometry helpers. No fitted models or inferred probabilities.
 export const countryNames = {AT:'Austria', CZ:'Czechia', DE:'Germany', HR:'Croatia', PL:'Poland', RO:'Romania', SI:'Slovenia', SK:'Slovakia'};
 export const countryName = code => countryNames[code] || code;
-export const displayName = station => station.name.replace(/^"(.*)"$/, '$1');
+export const displayName = station => station.site_name || station.name.replace(/^"(.*)"$/, '$1');
+export const cityName = station => station.city || displayName(station);
 export const dateLabel = value => new Intl.DateTimeFormat('en-GB', {day:'2-digit', month:'short', year:'numeric', timeZone:'UTC'}).format(new Date(value));
 export const timeLabel = value => new Intl.DateTimeFormat('en-GB', {hour:'2-digit', minute:'2-digit', hourCycle:'h23', timeZone:'UTC'}).format(new Date(value));
 export const numberLabel = value => value === null ? 'Missing' : value.toFixed(1);

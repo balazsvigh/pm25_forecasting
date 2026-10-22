@@ -1,0 +1,13 @@
+{
+  "source": "Cached EEA station metadata: Municipality and Air Quality Station Name; reviewed display labels",
+  "stations": {
+    "AT0ILL1": {"city": "Illmitz", "site_name": "Illmitz am Neusiedler See", "municipality": "7142 Illmitz"},
+    "CZ0ALEG": {"city": "Prague", "site_name": "Legerova", "municipality": "Praha"},
+    "DEBB044": {"city": "Cottbus", "site_name": "Bahnhofstr.", "municipality": "Cottbus"},
+    "HR0005A": {"city": "Rijeka", "site_name": "Rijeka 2", "municipality": "Rijeka"},
+    "PL0008A": {"city": "Katowice", "site_name": "Kossutha", "municipality": "Katowice"},
+    "RO0065A": {"city": "Bucharest", "site_name": "Lacul Morii", "municipality": "BUCURESTI"},
+    "SI0001A": {"city": "Celje", "site_name": "Celje", "municipality": "Celje"},
+    "SK0008A": {"city": "Ružomberok", "site_name": "Riadok", "municipality": "Ruzomberok"}
+  }
+}

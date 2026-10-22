@@ -1,14 +1,14 @@
 {
   "project_id": "appgprj_6ada067e4370819182618fcd33408cbf",
-  "deployment_id": "appgdep_6ada11968b288191b5550ad031dd0160",
-  "version_id": "appgprj_6ada067e4370819182618fcd33408cbf~appgver_342347e161ec819190625767dec67170",
-  "source_commit": "b029c95892f43301a71997879ec4c013fe4eb2c9",
+  "deployment_id": "appgdep_6ada212d995881919226ef506da90d46",
+  "version_id": "appgprj_6ada067e4370819182618fcd33408cbf~appgver_764cf172e66c8191830f2a1e83ff6030",
+  "source_commit": "b3f45a3227a969c95e46be0e689479c13a17bd65",
   "status": "succeeded",
   "url": "https://pm25-atlas-live.almondslug8.chatgpt.site",
   "access": "owner-private",
-  "updated_at": "2026-10-22T13:37:39.935627+00:00",
+  "updated_at": "2026-10-22T14:44:11.540315+00:00",
   "runtime": "self-contained Worker ESM",
   "data": "EEA provisional station observations fetched on request; historical TCN forecasts remain separate",
-  "production_api_probe": "Unauthenticated HTTP 401, as expected for a private Site; live upstream responses tested through the identical local Worker",
-  "production_map_probe": "Authenticated Site-provided temporary test access: /app.js HTTP 200; individual station labels and zoom-to-station wiring confirmed"
+  "production_api_probe": "Authenticated production API HTTP 200: Cottbus interval end 2026-10-22T14:00Z, PM2.5 4.371349 µg/m³; test access was not persisted",
+  "production_map_probe": "Authenticated deployed /app.js HTTP 200; city labels and live readingBand colouring confirmed"
 }

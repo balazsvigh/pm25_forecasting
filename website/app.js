@@ -1,11 +1,13 @@
-import {countryName, displayName, dateLabel, timeLabel, numberLabel, mean, mercatorY, project, fitView, linePath, validateForecast} from './data.js';
+import {countryName, displayName, cityName, dateLabel, timeLabel, numberLabel, mean, mercatorY, project, fitView, linePath, validateForecast} from './data.js';
 import {renderSatellite,wireMapNavigation,zoomView} from './satellite.js';
 import {selectLiveStation,setLiveMode} from './live-view.js';
+import {readingBand,BANDS} from './air-quality.js';
+import {refreshAll} from './station-feed.js';
 
 const $ = id => document.getElementById(id);
 const DATA = new URL('./data/', import.meta.url);
 const NS = 'http://www.w3.org/2000/svg';
-const state = {manifest:null, stations:[], station:null, data:null, view:null, request:0, cache:new Map()};
+const state = {manifest:null, stations:[], station:null, data:null, view:null, request:0, cache:new Map(),readings:new Map(),liveAPI:false};
 function svg(tag, attrs={}, content) {
   const node = document.createElementNS(NS, tag);
   Object.entries(attrs).forEach(([key,value]) => node.setAttribute(key, value));
@@ -25,7 +27,7 @@ function showError(error) {
 function filteredStations() { return state.stations.filter(s => $('country').value === 'all' || s.country === $('country').value); }
 function refreshStations(id) {
   const stations = filteredStations();
-  $('station').replaceChildren(...stations.map(s => option(s.station_id, `${displayName(s)} · ${s.station_id}`)));
+  $('station').replaceChildren(...stations.map(s => option(s.station_id, `${cityName(s)} · ${displayName(s)}`)));
   state.station = stations.find(s => s.station_id === id) || stations[0];
   $('station').value = state.station.station_id;
 }
@@ -56,22 +58,42 @@ function renderMap(focusId) {
     const [x,y] = project(station, view);
     if (x < 15 || x > 645 || y < 30 || y > 410) return;
     const selected = station.station_id === state.station.station_id;
-    const group = svg('g', {class:'station-marker',transform:`translate(${x},${y})`,role:'button',tabindex:0,'aria-pressed':String(selected),'aria-label':`${displayName(station)}, ${countryName(station.country)}, select station`,'data-station':station.station_id});
-    group.append(svg('title',{},`${displayName(station)} · ${station.station_id}\n${station.latitude.toFixed(4)}°N, ${station.longitude.toFixed(4)}°E`));
+    const group = svg('g', {class:'station-marker',transform:`translate(${x},${y})`,role:'button',tabindex:0,'aria-pressed':String(selected),'aria-label':`${cityName(station)}, ${displayName(station)}, select station`,'data-station':station.station_id});
+    group.append(svg('title',{},`${cityName(station)} · ${displayName(station)}`));
     group.append(svg('circle',{r:22,class:'hit'}));
     if (selected) group.append(svg('circle',{r:19,class:'ring'}));
     group.append(svg('circle',{r:selected?8:6,class:'pin'}));
     const left = x>460 || (selected && x>330);
-    group.append(svg('text',{x:left?-13:13,y:4,'text-anchor':left?'end':'start'},selected?displayName(station):station.station_id));
+    group.append(svg('text',{x:left?-13:13,y:4,'text-anchor':left?'end':'start'},cityName(station)));
     const select = keyboard => { $('station').value = station.station_id; changeStation(); if (keyboard) renderMap(station.station_id); };
     group.addEventListener('click',() => select(false));
     group.addEventListener('keydown',event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); select(true); } });
     markers.append(group);
     if (station.station_id === focusId) group.focus();
   });
-  $('map-selected-name').textContent=displayName(state.station);
-  $('map-selected-id').textContent=state.station.station_id;
+  $('map-selected-name').textContent=cityName(state.station);
+  $('map-selected-id').textContent=displayName(state.station);
+  paintReadings();
   $('zoom-in').disabled = view.scale >= 12000; $('zoom-out').disabled = view.scale <= 12;
+}
+function paintReadings(){
+  const now=Date.now();let recent=0;
+  for(const station of state.stations){
+    const data=state.readings.get(station.station_id),band=readingBand(data,now);
+    if(band.key!=='unknown')recent++;
+    const group=document.querySelector(`[data-station="${station.station_id}"]`);if(!group)continue;
+    group.setAttribute('class',`station-marker aq-${band.key}`);
+    group.dataset.band=band.key;
+    const value=data?.latest?.pm25;
+    const detail=`${cityName(station)} · ${displayName(station)} · ${band.label}${typeof value==='number'?` · PM2.5 ${value.toFixed(1)} µg/m³`:''}${data?.latest?.end_utc?` · ${dateLabel(data.latest.end_utc)} ${timeLabel(data.latest.end_utc)} UTC`:''}`;
+    group.querySelector('title').textContent=detail;group.setAttribute('aria-label',detail+' · Select station');
+  }
+  $('map-data-status').textContent=state.liveAPI?`Live PM2.5: ${recent}/${state.stations.length} stations with recent readings. Colours use each station’s latest hourly measurement; dates can differ. Grey means missing, stale or failed data.`:'Live colours require the hosted site or local live server. The historical-only server shows grey markers.';
+}
+async function refreshMap(){
+  if(!state.liveAPI)return;
+  $('refresh-map').disabled=true;
+  try{await refreshAll(state.stations);}finally{$('refresh-map').disabled=false;paintReadings();}
 }
 function changeStation() {
   const date = $('issue-date').value;
@@ -109,8 +131,8 @@ function inspectHour() {
 }
 function renderForecast(entry) {
   const data = state.data, station = state.station;
-  $('forecast-heading').textContent = displayName(station);
-  $('station-meta').textContent = `${countryName(station.country)} · ${station.station_id} · ${station.latitude.toFixed(3)}°N, ${station.longitude.toFixed(3)}°E`;
+  $('forecast-heading').textContent = cityName(station);
+  $('station-meta').textContent = `${displayName(station)} · ${countryName(station.country)} · ${station.latitude.toFixed(3)}°N, ${station.longitude.toFixed(3)}°E`;
   $('forecast-period').textContent = `${dateLabel(data.target_start_utc)} ${timeLabel(data.target_start_utc)} → ${dateLabel(data.target_end_utc)} ${timeLabel(data.target_end_utc)} UTC`;
   const observed = data.hours.filter(h => h.observed_pm25 !== null);
   $('forecast-mean').textContent = numberLabel(mean(data.hours.map(h=>h.predicted_pm25)));
@@ -133,7 +155,7 @@ async function loadForecast() {
   state.data = null;
   $('forecast-panel').setAttribute('aria-busy','true'); $('download').removeAttribute('href'); $('error').hidden = true;
   // Never leave another station's previous values visible during loading or failure.
-  $('forecast-heading').textContent = displayName(state.station); $('station-meta').textContent = 'Loading archived forecast…';
+  $('forecast-heading').textContent = cityName(state.station); $('station-meta').textContent = 'Loading archived forecast…';
   $('chart-content').replaceChildren(); $('hourly-rows').replaceChildren();
   ['forecast-period','hour-detail','hour-readout','quality-note','observed-support'].forEach(id => $(id).textContent='');
   $('forecast-mean').textContent = '—'; $('observed-mean').textContent = '—'; $('hour').disabled = true;
@@ -156,14 +178,15 @@ async function boot() {
     if (manifest.schema_version !== '1.0.0' || manifest.mode !== 'historical_research_demo' || manifest.operational !== false || manifest.probability_status !== 'not_fitted') throw new Error('Unsupported archive version or research status.');
     const catalog = await getJSON(new URL(manifest.stations_url,DATA));
     const config = await getJSON(new URL('./config.json',import.meta.url));
-    state.manifest = manifest; state.stations = catalog.stations;
+    const places = await getJSON(new URL('./places.json',import.meta.url));
+    state.manifest = manifest; state.stations = catalog.stations.map(s=>{if(!places.stations[s.station_id]?.city)throw new Error('Missing reviewed city label');return {...s,...places.stations[s.station_id]};});state.liveAPI=!!config.live_api;$('refresh-map').disabled=!state.liveAPI;
     $('station-count').textContent = state.stations.length; $('forecast-count').textContent = manifest.forecasts.length;
     $('model-version').textContent = manifest.model_version;
     $('archive-details').textContent = `${manifest.forecasts.length} historical forecasts · ${state.stations.length} stations · Exported ${dateLabel(manifest.generated_at_utc)}. Schema ${manifest.schema_version}.`;
     $('country').replaceChildren(option('all','All countries'), ...[...new Set(state.stations.map(s=>s.country))].sort((a,b)=>countryName(a).localeCompare(countryName(b))).map(code=>option(code,countryName(code))));
     const params = new URLSearchParams(location.search);
     refreshStations(params.get('station') || 'DEBB044'); refreshDates(params.get('date') || ''); state.view = fitView(state.stations);
-    renderMap(); $('workspace').hidden = false; selectLiveStation(state.station); setLiveMode(params.get('view')==='live'||(config.live_api&&params.get('view')!=='history')); await loadForecast();
+    renderMap(); $('workspace').hidden = false; selectLiveStation(state.station); setLiveMode(params.get('view')==='live'||(config.live_api&&params.get('view')!=='history'));if(state.liveAPI)refreshMap();await loadForecast();
   } catch (error) { showError(error); }
 }
 $('country').addEventListener('change',()=> { const date = $('issue-date').value; refreshStations(state.station.station_id); refreshDates(date); selectLiveStation(state.station); state.view = fitView(filteredStations()); renderMap(); loadForecast(); });
@@ -183,4 +206,14 @@ $('retry').addEventListener('click',()=>state.manifest && state.station ? loadFo
 $('map-layer').addEventListener('change',()=>renderMap());
 $('show-live').addEventListener('click',()=>setLiveMode(true));$('show-history').addEventListener('click',()=>setLiveMode(false));
 wireMapNavigation(state,renderMap);
+for(const band of [...BANDS,{key:'unknown',label:'No recent data',range:''}]){
+  const item=document.createElement('span');item.className=`aq-legend-item aq-${band.key}`;
+  const dot=document.createElement('i');dot.setAttribute('aria-hidden','true');
+  const label=document.createElement('span');label.textContent=`${band.label}${band.range?' '+band.range:''}`;item.append(dot,label);$('aq-legend').append(item);
+}
+document.addEventListener('pm25-reading',event=>{state.readings.set(event.detail.station.station_id,event.detail);paintReadings();});
+$('refresh-map').addEventListener('click',refreshMap);
+setInterval(()=>{paintReadings();},60000);
+setInterval(()=>{if(!document.hidden)refreshMap();},15*60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshMap();});
 boot();
