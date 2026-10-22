@@ -1,0 +1,13 @@
+{
+  "project_id": "appgprj_6ada067e4370819182618fcd33408cbf",
+  "deployment_id": "appgdep_6ada0a3937088191ba0cde4cf35507b6",
+  "version_id": "appgprj_6ada067e4370819182618fcd33408cbf~appgver_1227e5cc615481919da15b8298c38bc0",
+  "source_commit": "1ee1e54ba9e04d6456c2a4a1792cdceba5263c73",
+  "status": "succeeded",
+  "url": "https://pm25-atlas-live.almondslug8.chatgpt.site",
+  "access": "owner-private",
+  "updated_at": "2026-10-22T13:06:15.930827+00:00",
+  "runtime": "self-contained Worker ESM",
+  "data": "EEA provisional station observations fetched on request; historical TCN forecasts remain separate",
+  "production_api_probe": "Unauthenticated HTTP 401, as expected for a private Site; live upstream responses tested through the identical local Worker"
+}

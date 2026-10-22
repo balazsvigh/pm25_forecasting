@@ -1,0 +1,82 @@
+import {parquetReadObjects,parquetMetadata} from 'hyparquet';
+
+export const EEA_API = 'https://eeadmz1-downloads-api-appservice.azurewebsites.net/ParquetFile/urls';
+const BLOB_HOST = 'eeadmz1batchservice02.blob.core.windows.net';
+const MAX_BYTES = 8 * 1024 * 1024;
+const TTL = 10 * 60 * 1000;
+const pending = new Map(), cache = new Map();
+export const FRESH_HOURS = 6;
+
+export function readingStatus(latestEnd, now) {
+  if (!latestEnd) return 'unavailable';
+  return now - Date.parse(latestEnd) > FRESH_HOURS * 3600000 ? 'stale' : 'recent';
+}
+export function normalizeReadings(rows, station, now) {
+  const unique = new Map();
+  const rejected = {quality:0, future:0, identity:0, unit:0, duplicate_conflict:0};
+  for (const row of rows) {
+    if (!String(row.Samplingpoint).includes(station.station_id) || Number(row.Pollutant) !== 6001) { rejected.identity++; continue; }
+    if (!['ug.m-3','µg/m³','ug/m3','μg/m3'].includes(String(row.Unit))) { rejected.unit++; continue; }
+    const value = Number(row.Value);
+    if (row.Value === null || row.Value === undefined || row.Value === '' || Number(row.Validity) !== 1 || !Number.isFinite(value) || value < 0 || row.AggType !== 'hour') { rejected.quality++; continue; }
+    const start = +new Date(row.Start), end = +new Date(row.End);
+    if (!Number.isFinite(start) || !Number.isFinite(end) || end-start !== 3600000 || end>now) { rejected.future++; continue; }
+    if (end < now - 7*86400000) continue;
+    const key = new Date(end).toISOString(), old = unique.get(key);
+    const item = {start_utc:new Date(start).toISOString(),end_utc:key,pm25:value,verification:row.Verification??null};
+    // Conflicting duplicates are unknown rather than averaged or selected by file order.
+    if (old && old.pm25 !== value) { unique.set(key,{...item,pm25:null}); rejected.duplicate_conflict++; }
+    else if (!old) unique.set(key,item);
+  }
+  const readings=[...unique.values()].sort((a,b)=>a.end_utc.localeCompare(b.end_utc));
+  const latest=readings.filter(r=>r.pm25!==null).at(-1)??null;
+  const displayStart=Math.floor(now/3600000)*3600000-47*3600000;
+  const byEnd = new Map(readings.map(r=>[Date.parse(r.end_utc),r]));
+  const hours=Array.from({length:48},(_,i)=> {
+    const end=displayStart+i*3600000;
+    return byEnd.get(end) || {start_utc:new Date(end-3600000).toISOString(),end_utc:new Date(end).toISOString(),pm25:null,verification:null};
+  });
+  return {latest,hours,rejected,status:readingStatus(latest?.end_utc,now)};
+}
+export function allowedURL(url, station) {
+  try { const u=new URL(url); return u.protocol==='https:' && u.hostname===BLOB_HOST && u.pathname.startsWith(`/airquality-p/${station.country}/`) && u.pathname.includes(station.station_id) && u.pathname.endsWith('.parquet'); } catch { return false; }
+}
+export async function limitedBuffer(response, max=MAX_BYTES) {
+  if (!response.ok) throw new Error(`EEA responded HTTP ${response.status}`);
+  if (Number(response.headers.get('content-length'))>max) throw new Error('EEA station file exceeds pilot size limit');
+  const reader=response.body.getReader(); const chunks=[]; let size=0;
+  while (true) { const {done,value}=await reader.read(); if (done) break; size+=value.byteLength; if (size>max) { await reader.cancel(); throw new Error('EEA response exceeds pilot size limit'); } chunks.push(value); }
+  const bytes=new Uint8Array(size); let offset=0; for (const chunk of chunks) { bytes.set(chunk,offset); offset+=chunk.byteLength; }
+  return bytes.buffer;
+}
+async function collect(station, now, fetcher) {
+  const response=await fetcher(EEA_API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({countries:[station.country],cities:[],pollutants:['PM2.5'],dataset:1,aggregationType:'hour',source:'All',dateTimeStart:new Date(now-7*86400000).toISOString(),dateTimeEnd:new Date(now).toISOString()}),signal:AbortSignal.timeout(20000)});
+  const text=new TextDecoder().decode(await limitedBuffer(response,1024*1024));
+  const links=[...new Set(text.split(/\r?\n/).map(u=>u.trim()).filter(u=>allowedURL(u,station)))];
+  if (links.length>4) throw new Error('Too many station feeds; manual review required');
+  if (!links.length) return {latest:null,hours:[],rejected:{},status:'unavailable',sources:[],reason:'No current hourly PM2.5 feed returned by EEA for this station.'};
+  const rows=[], sources=[];
+  // Files are processed sequentially, columns restricted, response bytes capped.
+  for (const url of links) {
+    const res=await fetcher(url,{signal:AbortSignal.timeout(20000)});
+    const file=await limitedBuffer(res);
+    if (Number(parquetMetadata(file).num_rows)>50000) throw new Error('EEA station file exceeds pilot row limit');
+    const part=await parquetReadObjects({file,columns:['Samplingpoint','Pollutant','Start','End','Value','Unit','AggType','Validity','Verification']});
+    if (rows.length+part.length>50000) throw new Error('EEA station files exceed pilot row limit');
+    for(const row of part)rows.push(row);
+    sources.push({url,last_modified:res.headers.get('last-modified'),etag:res.headers.get('etag'),bytes:file.byteLength});
+  }
+  return {...normalizeReadings(rows,station,now),sources,reason:null};
+}
+export async function getLive(station, {now=Date.now(),fetcher=fetch}={}) {
+  const id=station.station_id, old=cache.get(id);
+  if (old && now-Date.parse(old.fetched_at_utc)<TTL) return {...old,status:readingStatus(old.latest?.end_utc,now)};
+  if (pending.has(id)) return pending.get(id);
+  const promise=(async()=> {
+    const base={schema_version:'1.0.0',kind:'eea_provisional_station_observations',station,units:'µg/m³',source:'European Environment Agency · UTD/E2a',source_url:'https://www.eea.europa.eu/en/datahub/datahubitem-view/778ef9f5-6293-4846-badd-56a29c70880d',fetched_at_utc:new Date(now).toISOString(),freshness_limit_hours:FRESH_HOURS,forecast:null};
+    try { const data={...base,...await collect(station,now,fetcher)}; cache.set(id,data); return data; }
+    catch (error) { return {...base,latest:old?.latest??null,hours:old?.hours??[],sources:old?.sources??[],fetched_at_utc:old?.fetched_at_utc??null,attempted_at_utc:base.fetched_at_utc,status:'error',reason:'EEA data could not be refreshed. Any retained reading is from the last successful fetch.',error_detail:String(error.message).slice(0,180)}; }
+    finally { pending.delete(id); }
+  })();
+  pending.set(id,promise); return promise;
+}

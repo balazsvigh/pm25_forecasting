@@ -1,0 +1,13 @@
+{
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "hyparquet": "1.31.5"
+  },
+  "name": "pm25-atlas-live",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.js"
+  }
+}

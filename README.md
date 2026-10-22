@@ -42,19 +42,25 @@ research milestones, using surviving current file snapshots. They do not recreat
 unavailable historical revisions or backdate author/commit timestamps. See
 [GIT_HISTORY.md](GIT_HISTORY.md). No remote is configured or publication performed.
 
-## Historical website and prepared calibration
+## Satellite website, live station pilot and prepared calibration
 
-The local [PM2.5 Atlas website](website/README.md) includes a clickable station
-coordinate map, country/station/date selectors, and a 24-hour forecast versus
-later-observed chart. Launch it with:
+The private hosted [PM2.5 Atlas website](https://pm25-atlas-live.almondslug8.chatgpt.site)
+includes a satellite station map, latest provisional EEA measurements, and a
+separate historical forecast explorer. Five of the eight demo stations had
+current hourly PM2.5 feeds at the initial audit; unavailable stations are explicit.
+Our TCN is not yet issuing live forecasts. See [live input readiness](website/LIVE_DATA.md).
+
+For local live browsing, use Node 22+ and the pinned dependencies described in
+[website/README.md](website/README.md), then `bash website/run_live.sh`.
+For the historical-only local server:
 
 ```bash
 python3 website/build.py --serve
 ```
 
-Open http://127.0.0.1:8765/. It uses only the small historical JSON fixture;
-no training, downloads, database or GPU is needed. It is not a live forecast
-service, and has not been published.
+Open http://127.0.0.1:8765/. The static server uses the small historical JSON
+fixture and defaults to historical mode. No training or GPU is needed.
+Satellite tiles require internet, with an offline coordinate-map option.
 
 [PROBABILITY_CALIBRATION.md](PROBABILITY_CALIBRATION.md) specifies a chronological,
 exploratory calibration study; no probability fit has run. A small versioned

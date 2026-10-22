@@ -1,2 +1,5 @@
 /dist/
 /browser-profile/
+**/node_modules/
+/hosted/dist/
+/hosted/assets.json

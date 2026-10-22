@@ -1,4 +1,6 @@
 import {countryName, displayName, dateLabel, timeLabel, numberLabel, mean, mercatorY, project, fitView, linePath, validateForecast} from './data.js';
+import {renderSatellite,wireMapNavigation} from './satellite.js';
+import {selectLiveStation,setLiveMode} from './live-view.js';
 
 const $ = id => document.getElementById(id);
 const DATA = new URL('./data/', import.meta.url);
@@ -35,6 +37,7 @@ function refreshDates(date) {
 function renderMap(focusId) {
   const grid = $('map-grid'), markers = $('map-markers'); grid.replaceChildren(); markers.replaceChildren();
   const view = state.view;
+  renderSatellite(view,$('map-layer').value==='satellite');
   for (let lon = -20; lon <= 50; lon += 2) {
     const x = project({longitude:lon, latitude:45}, view)[0];
     if (x < 12 || x > 648) continue;
@@ -64,11 +67,12 @@ function renderMap(focusId) {
     markers.append(group);
     if (station.station_id === focusId) group.focus();
   });
-  $('zoom-in').disabled = view.scale >= 90; $('zoom-out').disabled = view.scale <= 12;
+  $('zoom-in').disabled = view.scale >= 12000; $('zoom-out').disabled = view.scale <= 12;
 }
 function changeStation() {
   const date = $('issue-date').value;
   state.station = state.stations.find(s => s.station_id === $('station').value);
+  selectLiveStation(state.station);
   refreshDates(date); renderMap(); loadForecast();
 }
 function renderChart() {
@@ -147,17 +151,18 @@ async function boot() {
     const manifest = await getJSON(new URL('manifest.json',DATA));
     if (manifest.schema_version !== '1.0.0' || manifest.mode !== 'historical_research_demo' || manifest.operational !== false || manifest.probability_status !== 'not_fitted') throw new Error('Unsupported archive version or research status.');
     const catalog = await getJSON(new URL(manifest.stations_url,DATA));
+    const config = await getJSON(new URL('./config.json',import.meta.url));
     state.manifest = manifest; state.stations = catalog.stations;
     $('station-count').textContent = state.stations.length; $('forecast-count').textContent = manifest.forecasts.length;
     $('model-version').textContent = manifest.model_version;
     $('archive-details').textContent = `${manifest.forecasts.length} historical forecasts · ${state.stations.length} stations · Exported ${dateLabel(manifest.generated_at_utc)}. Schema ${manifest.schema_version}.`;
     $('country').replaceChildren(option('all','All countries'), ...[...new Set(state.stations.map(s=>s.country))].sort((a,b)=>countryName(a).localeCompare(countryName(b))).map(code=>option(code,countryName(code))));
     const params = new URLSearchParams(location.search);
-    refreshStations(params.get('station')); refreshDates(params.get('date') || ''); state.view = fitView(state.stations);
-    renderMap(); $('workspace').hidden = false; await loadForecast();
+    refreshStations(params.get('station') || 'DEBB044'); refreshDates(params.get('date') || ''); state.view = fitView(state.stations);
+    renderMap(); $('workspace').hidden = false; selectLiveStation(state.station); setLiveMode(params.get('view')==='live'||(config.live_api&&params.get('view')!=='history')); await loadForecast();
   } catch (error) { showError(error); }
 }
-$('country').addEventListener('change',()=> { const date = $('issue-date').value; refreshStations(state.station.station_id); refreshDates(date); state.view = fitView(filteredStations()); renderMap(); loadForecast(); });
+$('country').addEventListener('change',()=> { const date = $('issue-date').value; refreshStations(state.station.station_id); refreshDates(date); selectLiveStation(state.station); state.view = fitView(filteredStations()); renderMap(); loadForecast(); });
 $('station').addEventListener('change',changeStation);
 $('issue-date').addEventListener('change',loadForecast);
 $('hour').addEventListener('input',inspectHour);
@@ -166,8 +171,11 @@ $('chart').addEventListener('pointermove',event => {
   const bounds = $('chart').getBoundingClientRect(), x = (event.clientX-bounds.left)/bounds.width*700;
   $('hour').value = String(Math.max(1,Math.min(24,Math.round((x-51)/625*23)+1))); inspectHour();
 });
-function zoom(factor) { state.view.scale = Math.max(12,Math.min(90,state.view.scale*factor)); renderMap(); }
+function zoom(factor) { state.view.scale = Math.max(12,Math.min(12000,state.view.scale*factor)); renderMap(); }
 $('zoom-in').addEventListener('click',()=>zoom(1.3)); $('zoom-out').addEventListener('click',()=>zoom(1/1.3));
 $('reset-map').addEventListener('click',()=> { state.view=fitView(filteredStations()); renderMap(); });
 $('retry').addEventListener('click',()=>state.manifest && state.station ? loadForecast() : boot());
+$('map-layer').addEventListener('change',()=>renderMap());
+$('show-live').addEventListener('click',()=>setLiveMode(true));$('show-history').addEventListener('click',()=>setLiveMode(false));
+wireMapNavigation(state,renderMap);
 boot();

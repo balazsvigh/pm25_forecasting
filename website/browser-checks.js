@@ -82,7 +82,7 @@ async function main() {
   assert(get('download').getAttribute('download').startsWith('RO0065A_'),'Stale forecast won request race');
   reports.push('PASS Rapid station changes preserve current selection');
   // Reload exercises bookmarked state and clears the application cache for a real failure/retry check.
-  frame.src='dist/?station=RO0065A&date=2025-11-15';
+  frame.src='dist/?station=RO0065A&date=2025-11-15&view=history';
   await new Promise(resolve=>frame.addEventListener('load',resolve,{once:true}));
   await until(()=>frame.contentDocument.getElementById('download').getAttribute('download')==='RO0065A_2025-11-15.json','bookmarked forecast');
   const newWin=frame.contentWindow, newGet=id=>frame.contentDocument.getElementById(id), originalFetch=newWin.fetch;

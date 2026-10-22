@@ -1383,3 +1383,71 @@ failure/retry. Layout overflow checks pass at 390/800/1300 CSS pixels. Desktop
 and mobile previews inspected. Python compilation and Git whitespace checks pass.
 Browser profile and generated build ignored; no browser/dependency installation.
 See `website/README.md` and development-only browser harness for reproduction.
+
+## 33. Satellite basemap and private hosted live station pilot —2026-10-22
+
+User clarified they wanted satellite imagery and live data, then authorized
+implementation of the recommended satellite map/current-measurement pilot.
+Extended the existing site and deployed owner-private through the Sites skill.
+URL: `https://pm25-atlas-live.almondslug8.chatgpt.site`.
+Project ID retained in `website/hosted/.openai/hosting.json`:
+`appgprj_6ada067e4370819182618fcd33408cbf`. Reuse it for future updates; do not
+create another Site. Successful version/deployment/source identifiers are in
+`website/hosted/deployment.json`. Research repository remains local with no
+remote; only a sanitized, separate Site source repository was pushed. No
+checkpoints, tensors, caches, research Git history or credentials were uploaded.
+
+Satellite mode uses the officially listed EOX `s2cloudless_3857` 2016 Sentinel-2
+mosaic under CC BY 4.0, with year/attribution visible. It is a historical basemap,
+not current satellite imagery or an inferred pollution surface. Added pan,
+keyboard pan, zoom and offline-coordinate fallback; no third-party map script.
+Tile geometry matches the existing Mercator station projection.
+
+Live view uses EEA UTD/E2a station PM2.5 observations, not CAMS model values or
+live TCN output. Bounded Worker backend resolves official `/ParquetFile/urls`
+lists, restricts station IDs and blob URLs, sequentially decodes pinned
+`hyparquet` 1.31.5, caps bytes/files/rows and uses timeouts/concurrent-request
+coalescing. `esbuild` 0.28.2 bundles the public frontend and reader into one
+self-contained Worker; licenses retained. Node runtime was absent; a temporary
+official Node 22 binary was downloaded with SHA256 verified, and small pinned
+build dependencies installed. No existing model environment changed.
+
+QC: requested station/pollutant6001, recognized µg/m³ units, hour aggregation,
+Validity1, finite non-negative readings, completed one-hour intervals only.
+Conflicting duplicate intervals become missing; identical duplicates deduplicated.
+48-hour plot/table preserves null gaps and measured zero. No arbitrary upper
+cutoff. PM10-based plausibility QC and PM10/NO2/O3 availability are NOT yet part
+of this pilot, which is not a certified live model-input pipeline.
+
+Initial actual audit: recent DEBB044/PL0008A/RO0065A/SI0001A/SK0008A readings,
+latest completed intervals2026-10-22T12:00Z. Valid last48h counts47/48/48/48/45.
+AT0ILL1/CZ0ALEG/HR0005A had no current hourly PM2.5 file in the official query;
+UI says unavailable, no nearby/grid/old-data substitution. Compact dated evidence
+in `website/live_pilot_audit_20261022.json`; details `website/LIVE_DATA.md`.
+Six-hour measurement-age display freshness rule is explicit; fetch time shown
+separately. Backend reuses successes for10min; open live view checks15min/on
+visibility return/manual refresh. Source fetch failures explicit and retain any
+cached reading's original fetch time. No closed-page observation archive or
+scheduled task: provider updates upstream and hosted backend reads on request.
+This website works without the user's laptop; its private URL requires login.
+
+Historical24-forecast fixture remains byte-identical, with separate tab and
+unavailable probabilities. TCN live forecasts remain disconnected. The required
+past48h ERA5 is delayed about5days; a small live Forecast API probe for DEBB044
+returned96h for six weather fields, but those are modelled past/forecast weather,
+not ERA5 observations. No silent replacement, inference, retraining, calibration,
+test evaluation or bulk historical download. Next model step: certify all live
+input delivery/masks/scalers/context and evaluate weather-source shift separately
+before daily08UTC inference and prospective logging.
+
+Validation:6 backend tests+1 tile projection test+3 Python packaging tests pass;
+33 historical browser check groups pass;12 real live browser groups pass including
+all8 station states, real satellite loads/attribution/fallback, fresh-fetch versus
+old-measurement distinction, network failure/retry and responsive layouts.
+Desktop live/satellite preview inspected. Sites helper validated Worker ESM,
+pushed matching sanitized source and packaged it; native deployment succeeded.
+Unauthenticated hosted API correctly returns401; live response verified on the
+identical local Worker, not through an authenticated production browser.
+Local live launcher: `bash website/run_live.sh` (Node22+, pinned dependencies);
+`python3 website/build.py --serve` still provides the static historical view.
+Updated website/root docs and committed per standing preference.

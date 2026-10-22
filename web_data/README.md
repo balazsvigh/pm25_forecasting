@@ -56,5 +56,7 @@ for interface testing; they do not establish annual model or probability skill.
 
 The local buildless HTML/CSS/JavaScript consumer is in
 [`../website/`](../website/README.md). It packages copies of these JSON files
-without modifying them. Hosting and publication remain separate future work.
+without modifying them. The hosted site now also has a separate live EEA
+measurement API; these historical fixture files are never presented as live
+forecasts. See [`../website/LIVE_DATA.md`](../website/LIVE_DATA.md).
 See`../PROBABILITY_CALIBRATION.md` for scientific scope and reproduction.

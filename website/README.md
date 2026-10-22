@@ -1,22 +1,39 @@
-# PM2.5 Atlas — local historical website
+# PM2.5 Atlas — satellite map, live station pilot and historical forecasts
 
-Run from the repository root (Python standard library only):
+For the full local live website (Node 22+ and the two pinned dependencies):
+
+```bash
+cd website/hosted
+npm ci
+cd ../..
+bash website/run_live.sh
+```
+
+If the dependencies are already installed, run only the last command. The launcher
+also recognizes the checksum-verified temporary Node runtime used in this session;
+set `PM25_NODE_BIN` if your Node executable is elsewhere. `--help` and `--port` are
+supported. The live backend uses public EEA data without an API key.
+
+For the historical view without a backend (Python standard library only):
 
 ```bash
 python3 website/build.py --serve
 ```
 
-Open **http://127.0.0.1:8765/** in your browser. Stop with Ctrl+C. No Node,
-package installation, GPU, model inference, API key, downloads or map provider
-is needed. Opening `index.html` directly as a file does not work because the
+Open **http://127.0.0.1:8765/** in your browser. Stop with Ctrl+C. The static
+Python server opens historical mode; the Node backend opens the latest readings.
+No GPU, model inference or training is needed. Satellite tiles require internet;
+Offline coordinates remains available when the tile provider cannot be reached. Opening `index.html` directly as a file does not work because the
 browser fetches local JSON and JavaScript modules over HTTP.
 
 The builder validates catalog identities and SHA256 hashes, then copies only
-the five frontend assets and referenced JSON files into ignored `website/dist/`.
+the frontend assets, configuration and referenced JSON files into ignored `website/dist/`.
 The server exposes that public directory, not the research repository. Managed
 builds can be rebuilt; other existing output directories are refused. Use
 `--data-dir`, `--output`, `--host` or `--port` as needed; see `--help`.
-The default binds to loopback only. Nothing is published or pushed.
+Both local servers bind to loopback only. The hosted version is separate from
+these local servers. See [LIVE_DATA.md](LIVE_DATA.md) for source/QC rules and input
+readiness, and `hosted/.openai/hosting.json` for the retained Sites project ID.
 
 ## Explore
 
@@ -24,10 +41,17 @@ The default binds to loopback only. Nothing is published or pushed.
 - Choose an available issue date. Station/date selections persist in the URL
   so the current example can be bookmarked or shared on a future hosted copy.
 - Zoom the station coordinate map or use Fit stations to restore the view.
-  Mercator-projected locations and latitude/longitude grid work offline.
-  Country labels identify stations, not administrative boundaries. There are
-  no area pollution estimates, map tiles, third-party scripts or tracking.
-  A geographic basemap can be added later with a reviewed local asset/license.
+  Drag to pan or use arrow keys on the focused map. Satellite mode loads EOX
+  2016 Sentinel-2 imagery, with its CC BY 4.0 attribution displayed. It is a
+  geographic background, not live satellite imagery. Offline coordinates uses
+  only the grid. Markers are station locations; no area pollution is inferred.
+- Latest measurements shows provisional EEA PM2.5, its completed measurement
+  interval, age, source-check time, a 48-hour chart and missing/stale/error states.
+  It refreshes every 15 minutes while open, with a 10-minute backend cache.
+  Three of the eight demo stations had no current API feed at the initial audit;
+  they stay explicitly unavailable. The site never substitutes gridded forecasts.
+- Historical forecasts keeps the 24 saved forecasts separate from current data.
+  Our TCN is not yet issuing live forecasts; probabilities remain unavailable.
 - Inspect chart hours by pointer or keyboard-operated slider. The data table
   provides all 24 values, and the JSON download preserves the source export.
 - Forecasts are green; later observed measurements are dashed purple. Missing
@@ -68,3 +92,25 @@ Scientific scope and the immutable fixture contract:
 The checkpoint was selected on these validation periods. Real-time weather and
 observation delivery remain unresolved. This is a historical research demo,
 not an independently evaluated operational service.
+
+
+## Live checks and hosting
+
+After the build, run the backend unit checks and projection check:
+
+```bash
+node website/hosted/tests/live.test.js
+node website/hosted/tests/satellite.test.js
+```
+
+For the real live browser integration harness, run
+`node website/hosted/scripts/serve.mjs --checks` and open
+`http://127.0.0.1:8765/__checks__/live-browser-checks.html`. The harness is only
+served with that explicit development flag and is not in the hosted Worker.
+
+`website/hosted/scripts/build.mjs` embeds only the public static build and the
+bounded EEA reader into a self-contained Worker ESM. The Sites deployment source
+is an isolated repository containing that bundle plus the hosting manifest and
+build/validation scripts. Research checkpoints, tensors, caches, environments,
+credentials and the research Git history are never pushed to the Site repository.
+The main research repository remains local. See [VERIFICATION.md](VERIFICATION.md).

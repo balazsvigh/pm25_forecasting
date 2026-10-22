@@ -10,7 +10,7 @@ from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parent
 DEFAULT_DATA = ROOT.parent / "web_data" / "demo_20261016"
-ASSETS = ("index.html", "styles.css", "app.js", "data.js", "icon.svg")
+ASSETS = ("index.html", "styles.css", "app.js", "data.js", "satellite.js", "live-view.js", "icon.svg", "config.json")
 MARKER = ".pm25-static-build"
 
 
