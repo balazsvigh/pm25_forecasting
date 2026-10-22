@@ -441,3 +441,5 @@ htmlcov/
 !/results/probability_calibration_prepared_20261016/report.md
 !/results/probability_calibration_prepared_20261016/resource_usage.txt
 !/results/probability_calibration_prepared_20261016/verification.txt
+# Frozen private serving artifact: reproducible from trusted local checkpoint.
+/website/hosted/runtime/

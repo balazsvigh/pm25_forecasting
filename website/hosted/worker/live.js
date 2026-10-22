@@ -15,7 +15,7 @@ export function normalizeReadings(rows, station, now) {
   const unique = new Map();
   const rejected = {quality:0, future:0, identity:0, unit:0, duplicate_conflict:0};
   for (const row of rows) {
-    if (!String(row.Samplingpoint).includes(station.station_id) || Number(row.Pollutant) !== 6001) { rejected.identity++; continue; }
+    if (!String(row.Samplingpoint).split(/[^A-Za-z0-9]+/).includes(station.station_id) || Number(row.Pollutant) !== 6001) { rejected.identity++; continue; }
     if (!['ug.m-3','µg/m³','ug/m3','μg/m3'].includes(String(row.Unit))) { rejected.unit++; continue; }
     const value = Number(row.Value);
     if (row.Value === null || row.Value === undefined || row.Value === '' || Number(row.Validity) !== 1 || !Number.isFinite(value) || value < 0 || row.AggType !== 'hour') { rejected.quality++; continue; }
@@ -50,9 +50,7 @@ export async function limitedBuffer(response, max=MAX_BYTES) {
   return bytes.buffer;
 }
 async function collect(station, now, fetcher) {
-  const response=await fetcher(EEA_API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({countries:[station.country],cities:[],pollutants:['PM2.5'],dataset:1,aggregationType:'hour',source:'All',dateTimeStart:new Date(now-7*86400000).toISOString(),dateTimeEnd:new Date(now).toISOString()}),signal:AbortSignal.timeout(20000)});
-  const text=new TextDecoder().decode(await limitedBuffer(response,1024*1024));
-  const links=[...new Set(text.split(/\r?\n/).map(u=>u.trim()).filter(u=>allowedURL(u,station)))];
+  const links=(await countryLinks(station.country,['PM2.5'],now,fetcher)).filter(u=>allowedURL(u,station));
   if (links.length>4) throw new Error('Too many station feeds; manual review required');
   if (!links.length) return {latest:null,hours:[],rejected:{},status:'unavailable',sources:[],reason:'No current hourly PM2.5 feed returned by EEA for this station.'};
   const rows=[], sources=[];
@@ -79,4 +77,49 @@ export async function getLive(station, {now=Date.now(),fetcher=fetch}={}) {
     finally { pending.delete(id); }
   })();
   pending.set(id,promise); return promise;
+}
+
+// One URL discovery per country/species group, shared across stations and errors.
+const lists=new Map(),listPending=new Map();
+export async function countryLinks(country,pollutants,now=Date.now(),fetcher=fetch){
+  const key=country+':'+pollutants.join(',');const old=lists.get(key);
+  if(old&&now-old.at<TTL)return old.urls;
+  if(listPending.has(key))return listPending.get(key);
+  const promise=(async()=>{
+    const response=await fetcher(EEA_API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({countries:[country],cities:[],pollutants,dataset:1,aggregationType:'hour',source:'All',dateTimeStart:new Date(now-7*86400000).toISOString(),dateTimeEnd:new Date(now).toISOString()}),signal:AbortSignal.timeout(20000)});
+    const text=new TextDecoder().decode(await limitedBuffer(response,2*1024*1024));
+    const urls=[...new Set(text.split(/\r?\n/).map(s=>s.trim()).filter(s=>s.startsWith('https://')))];
+    lists.set(key,{at:now,urls});return urls;
+  })().finally(()=>listPending.delete(key));listPending.set(key,promise);return promise;
+}
+const codes=new Map([[6001,0],[5,1],[8,2],[7,3]]);
+export function normalizePollutants(rows,station,now){
+  const values=new Map(),rejected={quality:0,identity:0,duplicate_conflict:0};
+  for(const row of rows){
+    const c=codes.get(Number(row.Pollutant));
+    const identity=String(row.Samplingpoint).split(/[^A-Za-z0-9]+/).includes(station.station_id);
+    if(c===undefined||!identity){rejected.identity++;continue;}
+    const end=+new Date(row.End),start=+new Date(row.Start),value=Number(row.Value);
+    if(!['ug.m-3','µg/m³','ug/m3','μg/m3'].includes(String(row.Unit))||row.Value===null||row.Value===undefined||row.Value===''||Number(row.Validity)!==1||row.AggType!=='hour'||!Number.isFinite(value)||value<0||!Number.isFinite(end)||end-start!==3600000||end>now||end<now-7*86400000){rejected.quality++;continue;}
+    const key=end+':'+c;
+    if(values.has(key)&&values.get(key)!==value){values.set(key,null);rejected.duplicate_conflict++;}
+    else if(!values.has(key))values.set(key,value);
+  }
+  const times=[...new Set([...values.keys()].map(k=>Number(k.split(':')[0])))].sort((a,b)=>a-b);
+  return {hours:times.map(t=>({end_utc:new Date(t).toISOString(),values:[0,1,2,3].map(c=>values.get(t+':'+c)??null)})),rejected};
+}
+export async function getPollutants(station,{now=Date.now(),fetcher=fetch}={}){
+  const links=(await countryLinks(station.country,['PM2.5','PM10','NO2','O3'],now,fetcher)).filter(u=>allowedURL(u,station));
+  if(links.length>16)throw new Error('More than 16 pollutant files; review station feeds');
+  const merged=[],sources=[];let rowCount=0;
+  for(const url of links){
+    const res=await fetcher(url,{signal:AbortSignal.timeout(20000)}),file=await limitedBuffer(res);
+    const n=Number(parquetMetadata(file).num_rows);rowCount+=n;
+    if(n>50000||rowCount>200000)throw new Error('Pollutant row limit exceeded');
+    const rows=await parquetReadObjects({file,columns:['Samplingpoint','Pollutant','Start','End','Value','Unit','AggType','Validity','Verification']});
+    // Reduce each full-year file before reading the next one.
+    for(const row of rows){const end=+new Date(row.End);if(end>=now-7*86400000&&end<=now)merged.push(row);}
+    sources.push({url,etag:res.headers.get('etag'),last_modified:res.headers.get('last-modified'),bytes:file.byteLength});
+  }
+  return {...normalizePollutants(merged,station,now),sources,fetched_at_utc:new Date(now).toISOString(),species:['pm2_5','pm10','no2','o3'],units:'µg/m³'};
 }
