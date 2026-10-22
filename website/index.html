@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore historical European station forecasts for PM2.5 and compare them with subsequently observed measurements.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>PM2.5 Atlas · Historical forecast explorer</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#forecast-panel">Skip to forecast</a>
+  <header class="masthead">
+    <a class="brand" href="./" aria-label="PM2.5 Atlas home"><span class="brand-icon" aria-hidden="true">≋</span><span>PM2.5 <strong>Atlas</strong></span></a>
+    <a class="about-link" href="#about">About this research <span aria-hidden="true">↗</span></a>
+  </header>
+  <main>
+    <div class="notice"><span class="notice-dot" aria-hidden="true"></span><strong>Historical research demo</strong><span>Archived forecasts, compared with later observations. Not live air quality.</span></div>
+    <section class="intro" aria-labelledby="page-title">
+      <div><p class="eyebrow">EUROPEAN AIR QUALITY · STATION EXPLORER</p><h1 id="page-title">A closer look at<br>the next 24 hours.</h1><p class="intro-copy">Explore how a research model forecast fine particles at European stations—and how the following day actually unfolded.</p></div>
+      <div class="scope"><strong id="station-count">—</strong><span>demo stations</span><strong id="forecast-count">—</strong><span>archived forecasts</span></div>
+    </section>
+    <p id="status" class="status" role="status" aria-live="polite">Loading historical station catalog…</p>
+    <div id="error" class="error" role="alert" hidden><p id="error-message"></p><button id="retry" type="button">Try again</button></div>
+    <div class="workspace" id="workspace" hidden>
+      <section class="panel map-panel" aria-labelledby="map-heading">
+        <div class="panel-heading"><div><p class="eyebrow">01 / CHOOSE A LOCATION</p><h2 id="map-heading">Stations across Europe</h2></div><span class="small-tag">Location map</span></div>
+        <div class="filters">
+          <label>Country<select id="country" aria-controls="station-map station"><option value="all">All countries</option></select></label>
+          <label>Station<select id="station" aria-controls="forecast-panel"></select></label>
+        </div>
+        <div class="map-wrap">
+          <svg id="station-map" viewBox="0 0 660 450" role="group" aria-labelledby="map-title map-description">
+            <title id="map-title">European station coordinate map</title><desc id="map-description">Select a station marker or use the station selector. Positions use longitude and latitude. No area pollution estimates or country boundaries are shown.</desc>
+            <g id="map-grid"></g><g id="map-markers"></g>
+          </svg>
+          <div class="map-tools" aria-label="Map controls"><button type="button" id="zoom-in" aria-label="Zoom map in">+</button><button type="button" id="zoom-out" aria-label="Zoom map out">−</button><button type="button" id="reset-map">Fit stations</button></div>
+          <div class="map-compass" aria-hidden="true">↑ N</div>
+        </div>
+        <p class="map-caption"><span class="dot"></span> Select a station · coordinate map, no area estimates</p>
+        <p class="muted map-note">Eight sample locations, not the full monitoring network. No map tiles or external services are loaded.</p>
+      </section>
+      <section class="panel forecast-panel" id="forecast-panel" aria-labelledby="forecast-heading" aria-busy="false">
+        <div class="panel-heading"><div><p class="eyebrow">02 / EXPLORE THE FORECAST</p><h2 id="forecast-heading">Station forecast</h2><p class="muted" id="station-meta"></p></div></div>
+        <div class="date-row"><label>Historical issue date<select id="issue-date" aria-controls="chart hourly-table"></select></label><span class="issue-badge">Issued at <strong>08:00 UTC</strong></span></div>
+        <p class="forecast-period" id="forecast-period"></p>
+        <div class="metrics"><div><span>Forecast mean</span><strong id="forecast-mean">—</strong><small>µg/m³ · 24 hours</small></div><div><span>Observed mean</span><strong id="observed-mean">—</strong><small id="observed-support">Later measurements</small></div><div><span>Exceedance probability</span><strong class="unavailable">Unavailable</strong><small>Calibration not fitted</small></div></div>
+        <div class="chart-heading"><span>PM2.5 <span class="muted">/ µg/m³</span></span><div class="legend"><span><i class="forecast-key"></i>Forecast</span><span><i class="observed-key"></i>Observed later</span></div></div>
+        <svg id="chart" viewBox="0 0 700 290" role="img" aria-labelledby="chart-title chart-description"><title id="chart-title">24-hour PM2.5 forecast and later observations</title><desc id="chart-description">Missing observations create gaps. All times are UTC. An accessible hourly table follows the chart.</desc><g id="chart-content"></g></svg>
+        <label class="hour-label" for="hour">Inspect forecast hour <output id="hour-readout" for="hour"></output></label><input id="hour" type="range" min="1" max="24" value="1" aria-controls="hour-detail"><p class="hour-detail" id="hour-detail" aria-live="polite"></p>
+        <p class="quality-note" id="quality-note"></p>
+        <details><summary>View all 24 hourly values</summary><div class="table-scroll"><table id="hourly-table"><caption>Forecasts and subsequently observed PM2.5 in µg/m³; all target times UTC</caption><thead><tr><th scope="col">Target (UTC)</th><th scope="col">Lead</th><th scope="col">Forecast</th><th scope="col">Observed later</th></tr></thead><tbody id="hourly-rows"></tbody></table></div></details>
+        <a id="download" class="download" download>Download this forecast JSON <span aria-hidden="true">↓</span></a>
+      </section>
+    </div>
+    <section id="about" class="about" aria-labelledby="about-heading"><div><p class="eyebrow">READING THIS DEMO</p><h2 id="about-heading">A research window,<br>with the gaps visible.</h2></div><div class="about-copy"><p>The unweighted static TCN forecasts 24 hourly PM2.5 concentrations using 48 hours of preceding observations, weather forecasts and station context. Each archived forecast was issued at 08:00 UTC, covering 09:00 UTC to 08:00 UTC the next day.</p><p>Observed values were measured after issue time and appear here only for retrospective comparison. Missing measurements remain gaps. Negative model outputs, when present, stay visible and flagged.</p><p>These 2025 examples come from periods used to select the model checkpoint. They do not establish independent test performance. Historical weather and unresolved data delivery timing also mean this is not yet an operational forecasting service.</p><p>Exceedance probabilities and uncertainty bands are unavailable. Concentration forecasts are not calibrated probabilities or health advice.</p><details><summary>Model and archive details</summary><dl><dt>Model version</dt><dd id="model-version">Loading…</dd><dt>Archive</dt><dd id="archive-details">Loading…</dd><dt>Map</dt><dd>Geographic station coordinates with a Mercator projection. Markers identify locations only; no pollution surface is inferred between stations.</dd><dt>Selection</dt><dd>One station per country with coverage on three fixed dates, selected by station ID and availability rather than forecast accuracy. The sample is for interface exploration.</dd></dl></details></div></section>
+  </main>
+  <footer><span>PM2.5 Atlas <span class="muted">/ European forecasting research</span></span><span>Historical data · All times UTC</span></footer>
+  <noscript><p class="error">Enable JavaScript to select stations and plot the local historical JSON data.</p></noscript>
+</body>
+</html>

@@ -1,4 +1,4 @@
-# Historical forecast interface for the future small website
+# Historical forecast interface for the small website
 
 The committed fixture is`demo_20261016/`. It is a small static-data package,
 not a live forecast API. The website can load these JSON files without exposing
@@ -54,5 +54,7 @@ saved model predictions and masked observations. The source base model was
 selected using these validation periods. The dates sample winter/summer/autumn
 for interface testing; they do not establish annual model or probability skill.
 
-The frontend stack, hosting and publication are not chosen by this preparation.
+The local buildless HTML/CSS/JavaScript consumer is in
+[`../website/`](../website/README.md). It packages copies of these JSON files
+without modifying them. Hosting and publication remain separate future work.
 See`../PROBABILITY_CALIBRATION.md` for scientific scope and reproduction.

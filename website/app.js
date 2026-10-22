@@ -1,0 +1,173 @@
+import {countryName, displayName, dateLabel, timeLabel, numberLabel, mean, mercatorY, project, fitView, linePath, validateForecast} from './data.js';
+
+const $ = id => document.getElementById(id);
+const DATA = new URL('./data/', import.meta.url);
+const NS = 'http://www.w3.org/2000/svg';
+const state = {manifest:null, stations:[], station:null, data:null, view:null, request:0, cache:new Map()};
+function svg(tag, attrs={}, content) {
+  const node = document.createElementNS(NS, tag);
+  Object.entries(attrs).forEach(([key,value]) => node.setAttribute(key, value));
+  if (content !== undefined) node.textContent = content;
+  return node;
+}
+function option(value, label) { const node = document.createElement('option'); node.value = value; node.textContent = label; return node; }
+async function getJSON(url) {
+  const response = await fetch(url, {cache:'no-cache'});
+  if (!response.ok) throw new Error(`Could not load the historical archive (HTTP ${response.status}).`);
+  return response.json();
+}
+function showError(error) {
+  $('error-message').textContent = `${error.message} Use the local HTTP server described in website/README.md; opening the HTML as a file will not load the archive.`;
+  $('error').hidden = false; $('status').textContent = 'Archive unavailable.';
+}
+function filteredStations() { return state.stations.filter(s => $('country').value === 'all' || s.country === $('country').value); }
+function refreshStations(id) {
+  const stations = filteredStations();
+  $('station').replaceChildren(...stations.map(s => option(s.station_id, `${displayName(s)} · ${s.station_id}`)));
+  state.station = stations.find(s => s.station_id === id) || stations[0];
+  $('station').value = state.station.station_id;
+}
+function refreshDates(date) {
+  const entries = state.manifest.forecasts.filter(e => e.station_id === state.station.station_id).sort((a,b) => a.issue_time_utc.localeCompare(b.issue_time_utc));
+  $('issue-date').replaceChildren(...entries.map(e => option(e.issue_time_utc.slice(0,10), dateLabel(e.issue_time_utc))));
+  if (date && entries.some(e => e.issue_time_utc.slice(0,10) === date)) $('issue-date').value = date;
+}
+function renderMap(focusId) {
+  const grid = $('map-grid'), markers = $('map-markers'); grid.replaceChildren(); markers.replaceChildren();
+  const view = state.view;
+  for (let lon = -20; lon <= 50; lon += 2) {
+    const x = project({longitude:lon, latitude:45}, view)[0];
+    if (x < 12 || x > 648) continue;
+    grid.append(svg('line',{x1:x,y1:0,x2:x,y2:450,class:'map-grid'}), svg('text',{x:x+4,y:17,class:'grid-label'}, `${Math.abs(lon)}°${lon<0?'W':'E'}`));
+  }
+  for (let lat = 28; lat <= 70; lat += 2) {
+    const y = project({longitude:15, latitude:lat}, view)[1];
+    if (y < 30 || y > 400) continue;
+    grid.append(svg('line',{x1:0,y1:y,x2:660,y2:y,class:'map-grid'}), svg('text',{x:8,y:y-5,class:'grid-label'}, `${lat}°N`));
+  }
+  // Both grid and markers use the same geographic projection; labels are country names, not boundaries.
+  filteredStations().forEach(station => {
+    const [x,y] = project(station, view);
+    if (x < 15 || x > 645 || y < 30 || y > 410) return;
+    const selected = station.station_id === state.station.station_id;
+    const group = svg('g', {class:'station-marker',transform:`translate(${x},${y})`,role:'button',tabindex:0,'aria-pressed':String(selected),'aria-label':`${displayName(station)}, ${countryName(station.country)}, select station`,'data-station':station.station_id});
+    group.append(svg('title',{},`${displayName(station)} · ${station.station_id}\n${station.latitude.toFixed(4)}°N, ${station.longitude.toFixed(4)}°E`));
+    group.append(svg('circle',{r:22,class:'hit'}));
+    if (selected) group.append(svg('circle',{r:19,class:'ring'}));
+    group.append(svg('circle',{r:selected?8:6,class:'pin'}));
+    // Croatia and Slovenia are close; alternate label anchors so they remain distinct.
+    const left = station.country === 'HR' || station.country === 'DE';
+    group.append(svg('text',{x:left?-13:13,y:station.country === 'SI'?-7:4,'text-anchor':left?'end':'start'},countryName(station.country)));
+    const select = keyboard => { $('station').value = station.station_id; changeStation(); if (keyboard) renderMap(station.station_id); };
+    group.addEventListener('click',() => select(false));
+    group.addEventListener('keydown',event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); select(true); } });
+    markers.append(group);
+    if (station.station_id === focusId) group.focus();
+  });
+  $('zoom-in').disabled = view.scale >= 90; $('zoom-out').disabled = view.scale <= 12;
+}
+function changeStation() {
+  const date = $('issue-date').value;
+  state.station = state.stations.find(s => s.station_id === $('station').value);
+  refreshDates(date); renderMap(); loadForecast();
+}
+function renderChart() {
+  const content = $('chart-content'); content.replaceChildren();
+  const hours = state.data.hours;
+  const all = hours.flatMap(h => [h.predicted_pm25, h.observed_pm25]).filter(v => v !== null);
+  const low = Math.min(0,Math.floor(Math.min(...all)/5)*5), high = Math.max(5,Math.ceil(Math.max(...all)/5)*5);
+  const x = i => 51+i*(625/23), y = value => 233-(value-low)/(high-low)*205;
+  for (let i=0;i<=4;i++) {
+    const value = low+(high-low)*i/4, yy = y(value);
+    content.append(svg('line',{x1:51,y1:yy,x2:676,y2:yy,class:'chart-grid'}),svg('text',{x:41,y:yy+4,'text-anchor':'end',class:'chart-label'},numberLabel(value)));
+  }
+  [0,5,11,17,23].forEach(i => content.append(svg('text',{x:x(i),y:257,'text-anchor':i===0?'start':i===23?'end':'middle',class:'chart-label'},timeLabel(hours[i].target_time_utc))));
+  content.append(svg('text',{x:676,y:278,'text-anchor':'end',class:'chart-label'},'Target hour · UTC (ends next day)'));
+  content.append(svg('path',{d:linePath(hours.map(h=>h.predicted_pm25),x,y),class:'forecast-line'}));
+  content.append(svg('path',{d:linePath(hours.map(h=>h.observed_pm25),x,y),class:'observed-line'}));
+  // Points make isolated measurements visible even if both adjacent hours are missing.
+  hours.forEach((h,i) => { if (h.observed_pm25 !== null) content.append(svg('circle',{cx:x(i),cy:y(h.observed_pm25),r:2,class:'observed-dot'})); });
+  const i = Number($('hour').value)-1;
+  content.append(svg('line',{x1:x(i),y1:20,x2:x(i),y2:233,class:'inspect-line'}),svg('circle',{cx:x(i),cy:y(hours[i].predicted_pm25),r:5,class:'inspect-dot'}));
+  $('chart-description').textContent = `PM2.5 for ${displayName(state.station)}. ${hours.filter(h=>h.observed_pm25===null).length} missing observations shown as gaps. All times UTC. Values also available in the hourly table.`;
+}
+function inspectHour() {
+  if (!state.data) return;
+  const h = state.data.hours[Number($('hour').value)-1];
+  $('hour-readout').textContent = `${dateLabel(h.target_time_utc)} · ${timeLabel(h.target_time_utc)} UTC`;
+  $('hour').setAttribute('aria-valuetext',`Hour ${h.lead_hour}, ${dateLabel(h.target_time_utc)}, ${timeLabel(h.target_time_utc)} UTC`);
+  $('hour-detail').textContent = `+${h.lead_hour}h · Forecast ${numberLabel(h.predicted_pm25)} µg/m³ · Observed later ${h.observed_pm25===null?'missing':numberLabel(h.observed_pm25)+' µg/m³'}${h.negative_prediction?' · Negative forecast flagged':''}`;
+  renderChart();
+}
+function renderForecast(entry) {
+  const data = state.data, station = state.station;
+  $('forecast-heading').textContent = displayName(station);
+  $('station-meta').textContent = `${countryName(station.country)} · ${station.station_id} · ${station.latitude.toFixed(3)}°N, ${station.longitude.toFixed(3)}°E`;
+  $('forecast-period').textContent = `${dateLabel(data.target_start_utc)} ${timeLabel(data.target_start_utc)} → ${dateLabel(data.target_end_utc)} ${timeLabel(data.target_end_utc)} UTC`;
+  const observed = data.hours.filter(h => h.observed_pm25 !== null);
+  $('forecast-mean').textContent = numberLabel(mean(data.hours.map(h=>h.predicted_pm25)));
+  $('observed-mean').textContent = numberLabel(mean(observed.map(h=>h.observed_pm25)));
+  $('observed-support').textContent = `µg/m³ · ${observed.length}/24 observed hours`;
+  const negatives = data.hours.filter(h=>h.negative_prediction).length;
+  $('quality-note').textContent = `${24-observed.length} missing observed hours (gaps, not zeros). ${negatives ? `${negatives} negative model outputs preserved and flagged; physically implausible.` : 'No negative model outputs in this forecast.'}`;
+  $('hourly-rows').replaceChildren(...data.hours.map(h => {
+    const tr = document.createElement('tr');
+    [`${dateLabel(h.target_time_utc)} ${timeLabel(h.target_time_utc)}`,`+${h.lead_hour}h`,`${numberLabel(h.predicted_pm25)}${h.negative_prediction?' (negative)':''}`,numberLabel(h.observed_pm25)].forEach(text => { const td = document.createElement('td'); td.textContent=text; tr.append(td); });
+    return tr;
+  }));
+  $('download').href = new URL(entry.url,DATA).href;
+  $('download').setAttribute('download',`${data.forecast_id}.json`);
+  inspectHour();
+}
+async function loadForecast() {
+  const request = ++state.request;
+  const entry = state.manifest.forecasts.find(e => e.station_id === state.station.station_id && e.issue_time_utc.startsWith($('issue-date').value));
+  state.data = null;
+  $('forecast-panel').setAttribute('aria-busy','true'); $('download').removeAttribute('href'); $('error').hidden = true;
+  // Never leave another station's previous values visible during loading or failure.
+  $('forecast-heading').textContent = displayName(state.station); $('station-meta').textContent = 'Loading archived forecast…';
+  $('chart-content').replaceChildren(); $('hourly-rows').replaceChildren();
+  ['forecast-period','hour-detail','hour-readout','quality-note','observed-support'].forEach(id => $(id).textContent='');
+  $('forecast-mean').textContent = '—'; $('observed-mean').textContent = '—'; $('hour').disabled = true;
+  $('status').textContent = 'Loading archived forecast…';
+  try {
+    const data = state.cache.get(entry.forecast_id) || validateForecast(await getJSON(new URL(entry.url,DATA)),entry,state.manifest);
+    if (request !== state.request) return;
+    state.cache.set(entry.forecast_id,data); state.data = data;
+    renderForecast(entry); $('hour').disabled = false;
+    const url = new URL(window.location.href); url.searchParams.set('station',state.station.station_id); url.searchParams.set('date',$('issue-date').value);
+    history.replaceState(null,'',url);
+    $('status').textContent = `${displayName(state.station)} · ${dateLabel(entry.issue_time_utc)} · Historical forecast loaded. All times UTC.`;
+  } catch (error) { if (request === state.request) { $('station-meta').textContent = 'Forecast unavailable'; showError(error); } }
+  finally { if (request === state.request) $('forecast-panel').setAttribute('aria-busy','false'); }
+}
+async function boot() {
+  $('error').hidden = true;
+  try {
+    const manifest = await getJSON(new URL('manifest.json',DATA));
+    if (manifest.schema_version !== '1.0.0' || manifest.mode !== 'historical_research_demo' || manifest.operational !== false || manifest.probability_status !== 'not_fitted') throw new Error('Unsupported archive version or research status.');
+    const catalog = await getJSON(new URL(manifest.stations_url,DATA));
+    state.manifest = manifest; state.stations = catalog.stations;
+    $('station-count').textContent = state.stations.length; $('forecast-count').textContent = manifest.forecasts.length;
+    $('model-version').textContent = manifest.model_version;
+    $('archive-details').textContent = `${manifest.forecasts.length} historical forecasts · ${state.stations.length} stations · Exported ${dateLabel(manifest.generated_at_utc)}. Schema ${manifest.schema_version}.`;
+    $('country').replaceChildren(option('all','All countries'), ...[...new Set(state.stations.map(s=>s.country))].sort((a,b)=>countryName(a).localeCompare(countryName(b))).map(code=>option(code,countryName(code))));
+    const params = new URLSearchParams(location.search);
+    refreshStations(params.get('station')); refreshDates(params.get('date') || ''); state.view = fitView(state.stations);
+    renderMap(); $('workspace').hidden = false; await loadForecast();
+  } catch (error) { showError(error); }
+}
+$('country').addEventListener('change',()=> { const date = $('issue-date').value; refreshStations(state.station.station_id); refreshDates(date); state.view = fitView(filteredStations()); renderMap(); loadForecast(); });
+$('station').addEventListener('change',changeStation);
+$('issue-date').addEventListener('change',loadForecast);
+$('hour').addEventListener('input',inspectHour);
+$('chart').addEventListener('pointermove',event => {
+  if (!state.data) return;
+  const bounds = $('chart').getBoundingClientRect(), x = (event.clientX-bounds.left)/bounds.width*700;
+  $('hour').value = String(Math.max(1,Math.min(24,Math.round((x-51)/625*23)+1))); inspectHour();
+});
+function zoom(factor) { state.view.scale = Math.max(12,Math.min(90,state.view.scale*factor)); renderMap(); }
+$('zoom-in').addEventListener('click',()=>zoom(1.3)); $('zoom-out').addEventListener('click',()=>zoom(1/1.3));
+$('reset-map').addEventListener('click',()=> { state.view=fitView(filteredStations()); renderMap(); });
+$('retry').addEventListener('click',()=>state.manifest && state.station ? loadForecast() : boot());
+boot();

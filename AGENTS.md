@@ -1341,3 +1341,45 @@ Draft7 using installedsystemjsonschema; semantic UTC/horizon,hash/linkage/statio
 checks passed. Original input SHA256/size/mtime checked. Main5.18s,peakRSS213,076KiB
 (~208MiB); zero fits/optimizersteps. Commit completed prep/docs/demo per standing
 workflow. No network publication or push.
+
+## 32. Local historical website with station map —2026-10-22
+
+User requested the website and asked about a map. Implemented `website/` as
+buildless HTML/CSS/JavaScript, consuming the existing immutable 24-forecast,
+8-station historical JSON export only. Local review first; no publication,
+push, new training, inference, scientific evaluation, calibration fit or downloads.
+
+Launch from repository root: `python3 website/build.py --serve`, then open
+`http://127.0.0.1:8765/`. Standard-library builder verifies archive hashes,
+station/forecast identities and model versions; copies only public frontend
+assets/referenced JSON to ignored `website/dist/`. Rebuilds only its own marked
+output and refuses unmanaged directories/symlinks. Server exposes that generated
+directory, not the research repository; loopback by default. CLI `--help` includes
+configurable archive/output/host/port. No Node, external dependencies or GPU.
+
+UI: clickable, keyboard-accessible geographic station coordinate map with
+Mercator projection, latitude/longitude grid, zoom/fit; country/station/date
+selectors; shareable URL selection; 24-hour forecast/later-observation chart;
+hour inspection slider/pointer; accessible hourly table and original JSON
+download. Map uses no downloaded tiles, administrative outlines or inferred
+pollution surface; labels identify station countries. Only the 8 exported demo
+stations appear, not the full research network.
+
+Historical/non-operational notice prominent; all dates/hours explicitly UTC.
+Missing observations remain null/gaps; observed zero and negative model outputs
+are preserved, negative outputs flagged. Mean observation support displayed
+separately from 24-hour forecast mean. Probabilities remain unavailable, no
+confidence bands or health categories invented. About view explains validation
+checkpoint reuse and unresolved real-time input availability. Fetch failures
+clear stale station values and allow retry; request ordering protects rapid
+selection changes. Existing fixture/result files unchanged.
+
+Validation: 3 Python packaging tests pass (public-only byte-preserving build,
+managed-output guards, corruption/path escape refusal). Installed Edge used
+for 33 browser check groups, including all 24 actual forecasts, UTC
+horizon/mask contract, gap/zero/negative path handling, means/table/chart values,
+map projection/keyboard/filters/zoom, bookmark state, rapid changes and simulated
+failure/retry. Layout overflow checks pass at 390/800/1300 CSS pixels. Desktop
+and mobile previews inspected. Python compilation and Git whitespace checks pass.
+Browser profile and generated build ignored; no browser/dependency installation.
+See `website/README.md` and development-only browser harness for reproduction.
