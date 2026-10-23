@@ -1,12 +1,12 @@
 import {dateLabel,timeLabel,numberLabel,linePath} from './data.js';
 const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
-let station=null,active=false,generation=0;
+let station=null,active=false,generation=0,selectedCohort=null;
 function svg(tag,attrs={},text){const n=document.createElementNS(NS,tag);for(const [k,v]of Object.entries(attrs))n.setAttribute(k,v);if(text!==undefined)n.textContent=text;return n;}
 function render(data){
   $('prospective-chart-content').replaceChildren();$('prospective-rows').replaceChildren();
   $('prospective-status').textContent=data.status==='issued'?(data.expired?'Expired forecast':'Experimental forecast'):data.status==='withheld'?'Forecast withheld':'No forecast issued';
   $('prospective-message').textContent=data.reason||data.error||'This frozen TCN uses live modelled weather, a change from its training inputs. Forecast quality under this change has not been established.';
-  $('prospective-provenance').textContent=data.generated_at_utc?`Generated ${dateLabel(data.generated_at_utc)} ${timeLabel(data.generated_at_utc)} UTC · ${data.mode==='daily_08_experimental'?'Daily 08:00 reference':'Rolling hourly reference'} · ${Math.round(data.nominal_issue_delay_seconds/60)} minutes after reference. Collected inputs were saved; this is not an exact 08:00 as-of forecast.`:'';
+  $('prospective-provenance').textContent=data.generated_at_utc?`Generated ${dateLabel(data.generated_at_utc)} ${timeLabel(data.generated_at_utc)} UTC · ${data.mode.startsWith('daily_08')?'Daily 08:00 reference':'Rolling hourly reference'} · ${data.timing_status==='captured_before_reference'?'Inputs captured before 08:00; forecast released at 08:00 UTC':Math.round(data.nominal_issue_delay_seconds/60)+' minutes after reference; not an exact 08:00 as-of forecast'}. Collected inputs were saved.`:'';
   if(data.readiness){const r=data.readiness;$('prospective-readiness').textContent=`Observed PM2.5: ${r.pm25_history_hours}/48 hours · Latest PM2.5 gap: ${r.pm25_age_at_reference_hours??'unknown'}h · Weather history: ${r.weather_history_complete_hours}/48 complete hours · Future weather: ${r.forecast_weather_complete_hours}/24. PM10 / NO2 / O3: ${r.optional_pollutant_hours.join(' / ')} hours.`;}else $('prospective-readiness').textContent='Readiness is checked before generation. Stations can be withheld because inputs are missing or delayed.';
   if(!data.hours?.length)return;
   const values=data.hours.map(h=>h.predicted_pm25),low=Math.min(0,...values),high=Math.max(5,...values),x=i=>51+i*625/23,y=v=>233-(v-low)/(high-low)*205,g=$('prospective-chart-content');
@@ -24,13 +24,13 @@ async function load(generate=false){
       for(const [k,v]of Object.entries({latitude:station.latitude,longitude:station.longitude,hourly:'temperature_2m,relative_humidity_2m,pressure_msl,precipitation,wind_speed_10m,wind_direction_10m',past_days:3,forecast_days:2,timezone:'UTC',wind_speed_unit:'kmh'}))url.searchParams.set(k,v);
       const wx=await fetch(url,{signal:AbortSignal.timeout(20000)});if(!wx.ok)throw new Error(`Weather source HTTP ${wx.status}`);
       const payload=await wx.json();if(token!==generation)return;
-      const upload=await fetch(`/api/weather?station=${encodeURIComponent(id)}`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({payload,fetched_at_utc:new Date().toISOString()})});
+      const upload=await fetch(`/api/weather?station=${encodeURIComponent(id)}${!generate&&selectedCohort?'&cohort='+encodeURIComponent(selectedCohort):''}`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({payload,fetched_at_utc:new Date().toISOString()})});
       if(!upload.ok)throw new Error('Weather snapshot could not be saved');
     }
-    const res=await fetch(`/api/forecast?station=${encodeURIComponent(id)}`,{method:generate?'POST':'GET',cache:'no-store'});const data=await res.json();if(token!==generation)return;if(!res.ok)throw new Error(data.error||'Forecast service unavailable');render(data);}
+    const res=await fetch(`/api/forecast?station=${encodeURIComponent(id)}${!generate&&selectedCohort?'&cohort='+encodeURIComponent(selectedCohort):''}`,{method:generate?'POST':'GET',cache:'no-store'});const data=await res.json();if(token!==generation)return;if(!res.ok)throw new Error(data.error||'Forecast service unavailable');render(data);}
   catch(e){if(token===generation)render({status:'error',error:e.message,hours:[]});}
   finally{if(token===generation)$('generate-forecast').disabled=false;}
 }
-export function selectProspectiveStation(s){station=s;generation++;if(active)load();}
+export function selectProspectiveStation(s,cohort=null){station=s;selectedCohort=cohort;generation++;if(active)load();}
 export function setProspectiveMode(value){active=value;generation++;$('prospective-panel').hidden=!active;$('show-forecast').setAttribute('aria-pressed',String(active));if(active){$('live-panel').hidden=true;$('history-panel').hidden=true;$('status').hidden=true;$('show-live').setAttribute('aria-pressed','false');$('show-history').setAttribute('aria-pressed','false');const u=new URL(location.href);u.searchParams.set('view','forecast');history.replaceState(null,'',u);load();}}
 $('generate-forecast').addEventListener('click',()=>load(true));

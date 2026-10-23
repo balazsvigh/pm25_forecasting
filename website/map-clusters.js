@@ -19,8 +19,13 @@ export function clusterStations(stations,view,unitsPerPixel=1){
   }
   return groups.map(g=>({...g,key:g.members.map(s=>s.station_id).join('|')}));
 }
-export function summarizeReadings(stations,readings,now=Date.now()){
-  const recent=stations.map(station=>({station,data:readings.get(station.station_id)})).filter(({data})=>readingBand(data,now).key!=='unknown');
+export function mapPointBand(data,mode='measurements',now=Date.now()){
+  if(mode!=='forecast')return readingBand(data,now);
+  if(data?.kind!=='experimental_forecast_map'||data.status!=='issued')return {key:'unknown',label:'No forecast'};
+  return concentrationBand(data.latest?.pm25)||{key:'unknown',label:data.latest?.pm25<0?'Negative forecast flagged':'No forecast'};
+}
+export function summarizeReadings(stations,readings,now=Date.now(),mode='measurements'){
+  const recent=stations.map(station=>({station,data:readings.get(station.station_id)})).filter(({data})=>mapPointBand(data,mode,now).key!=='unknown');
   const values=recent.map(r=>r.data.latest.pm25),times=recent.map(r=>Date.parse(r.data.latest.end_utc));
   const mean=values.length?values.reduce((a,b)=>a+b,0)/values.length:null;
   return {mean,min:values.length?Math.min(...values):null,max:values.length?Math.max(...values):null,valid:values.length,total:stations.length,

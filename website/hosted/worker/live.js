@@ -6,6 +6,14 @@ const MAX_BYTES = 8 * 1024 * 1024;
 const TTL = 10 * 60 * 1000;
 const pending = new Map(), cache = new Map();
 export const FRESH_HOURS = 6;
+// Bound annual-file decode memory across concurrent request handlers in an isolate.
+let sourceTail=Promise.resolve(),sourcePending=0;
+async function sourceSlot(work){
+  if(sourcePending>=6)throw new Error('Source queue busy; retry shortly');sourcePending++;
+  const task=sourceTail.then(work);sourceTail=task.catch(()=>{});
+  try{return await task;}finally{sourcePending--;}
+}
+
 
 export function readingStatus(latestEnd, now) {
   if (!latestEnd) return 'unavailable';
@@ -72,7 +80,7 @@ export async function getLive(station, {now=Date.now(),fetcher=fetch}={}) {
   if (pending.has(id)) return pending.get(id);
   const promise=(async()=> {
     const base={schema_version:'1.0.0',kind:'eea_provisional_station_observations',station,units:'µg/m³',source:'European Environment Agency · UTD/E2a',source_url:'https://www.eea.europa.eu/en/datahub/datahubitem-view/778ef9f5-6293-4846-badd-56a29c70880d',fetched_at_utc:new Date(now).toISOString(),freshness_limit_hours:FRESH_HOURS,forecast:null};
-    try { const data={...base,...await collect(station,now,fetcher)}; cache.set(id,data); return data; }
+    try { const data={...base,...await sourceSlot(()=>collect(station,now,fetcher))}; cache.set(id,data); return data; }
     catch (error) { return {...base,latest:old?.latest??null,hours:old?.hours??[],sources:old?.sources??[],fetched_at_utc:old?.fetched_at_utc??null,attempted_at_utc:base.fetched_at_utc,status:'error',reason:'EEA data could not be refreshed. Any retained reading is from the last successful fetch.',error_detail:String(error.message).slice(0,180)}; }
     finally { pending.delete(id); }
   })();
@@ -108,7 +116,7 @@ export function normalizePollutants(rows,station,now){
   const times=[...new Set([...values.keys()].map(k=>Number(k.split(':')[0])))].sort((a,b)=>a-b);
   return {hours:times.map(t=>({end_utc:new Date(t).toISOString(),values:[0,1,2,3].map(c=>values.get(t+':'+c)??null)})),rejected};
 }
-export async function getPollutants(station,{now=Date.now(),fetcher=fetch}={}){
+async function collectPollutants(station,{now=Date.now(),fetcher=fetch}={}){
   const links=(await countryLinks(station.country,['PM2.5','PM10','NO2','O3'],now,fetcher)).filter(u=>allowedURL(u,station));
   if(links.length>16)throw new Error('More than 16 pollutant files; review station feeds');
   const merged=[],sources=[];let rowCount=0;
@@ -123,3 +131,5 @@ export async function getPollutants(station,{now=Date.now(),fetcher=fetch}={}){
   }
   return {...normalizePollutants(merged,station,now),sources,fetched_at_utc:new Date(now).toISOString(),species:['pm2_5','pm10','no2','o3'],units:'µg/m³'};
 }
+
+export function getPollutants(station,options={}){return sourceSlot(()=>collectPollutants(station,options));}

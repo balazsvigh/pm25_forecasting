@@ -1,8 +1,15 @@
+import {refreshObservation,observationNetwork} from './observations.js';
+import {recordJob,serviceStatus} from './jobs.js';
+import {readJSON,updateJSON} from './store.js';
+import {forecastCatalog,forecastGrid,indexForecast,finishCohort} from './forecast-map.js';
+import {accuracyDashboard} from './accuracy.js';
+import scheduleSettings from './schedule-settings.json' with {type:'json'};
 import {saveWeather} from './inputs.js';
 import {evaluateDaily} from './evaluate.js';
 import assets from '../assets.json';
 import {getLive,countryLinks,allowedURL,limitedBuffer} from './live.js';
 import {trainedStations,publicStations,modelVersion,readForecast,issueForecast} from './forecasts.js';
+async function bodyJSON(request){if(request.method!=='POST')throw new Error('POST required');const origin=request.headers.get('origin');if(origin&&origin!==new URL(request.url).origin)throw new Error('Origin not allowed');return JSON.parse(new TextDecoder().decode(await limitedBuffer({ok:true,headers:request.headers,body:request.body},150000)));}
 const json=(body,status=200)=>Response.json(body,{status,headers:{'cache-control':'no-store','x-content-type-options':'nosniff'}});
 export default {
   async fetch(request,env={}) {
@@ -12,13 +19,32 @@ export default {
       if(url.pathname==='/api/health')return json({status:env.BUCKET?'ready':'storage_missing',model_version:modelVersion,stations:trainedStations.length,inference:'frozen_cpu_tcn',forecast_status:'experimental_source_shifted',daily_issue_utc:'08:00',storage:!!env.BUCKET});
       if(url.pathname==='/api/network'){
         if(!env.BUCKET)return json({stations:[],status:'storage_unavailable'});
-        const list=await env.BUCKET.list({prefix:'latest/',limit:1000,include:['customMetadata']});
-        const stations=list.objects.map(o=>{try{return JSON.parse(o.customMetadata?.summary||'null');}catch{return null;}}).filter(Boolean);
-        return json({checked_at_utc:new Date().toISOString(),stations,configured_stations:trainedStations.length,note:'Last collected observations; original measurement times retained. Not all catalogue stations have a run.'});
+        const current=await observationNetwork(env.BUCKET),fallback=await env.BUCKET.list({prefix:'latest/',limit:1000,include:['customMetadata']}),known=new Set(current.stations.map(s=>s.station_id));
+        const legacy=fallback.objects.map(o=>{try{return JSON.parse(o.customMetadata?.summary||'null');}catch{return null;}}).filter(s=>s&&!known.has(s.station_id));
+        return json({checked_at_utc:new Date().toISOString(),stations:[...current.stations,...legacy],configured_stations:trainedStations.length,truncated:current.truncated,note:'Independent measurement storage; original source and measurement timestamps retained. Forecast snapshots are only a migration fallback.'});
       }
+      if(url.pathname==='/api/service-status')return json(await serviceStatus(env.BUCKET,await readJSON(env.BUCKET,'service/schedules.json')||scheduleSettings));
+      if(url.pathname==='/api/jobs')return json(await recordJob(env.BUCKET,url.searchParams.get('kind'),await bodyJSON(request)));
+      if(url.pathname==='/api/schedule-status'){
+        const body=await bodyJSON(request);const safe={verified_at_utc:new Date().toISOString()};
+        for(const kind of ['observations','forecasts','preissue']){const value=body[kind];if(value!==null&&value!==undefined&&(typeof value.id!=='string'||typeof value.is_enabled!=='boolean'||value.timezone!=='Etc/UTC'))throw new Error('Invalid schedule state');safe[kind]=value?{id:value.id,is_enabled:value.is_enabled,timezone:value.timezone,schedule:String(value.schedule).slice(0,250)}:null;}
+        return json(await updateJSON(env.BUCKET,'service/schedules.json',()=>safe));
+      }
+      if(url.pathname==='/api/forecast-catalog')return json(await forecastCatalog(env.BUCKET,modelVersion));
+      if(url.pathname==='/api/forecast-map'){
+        if(request.method==='GET')return json(await forecastGrid(env.BUCKET,modelVersion,url.searchParams.get('cohort')));
+        const body=await bodyJSON(request);
+        if(body.cohort)return json(await finishCohort(env.BUCKET,modelVersion,body.cohort,body.expected_stations));
+        const station=trainedStations.find(s=>s.station_id===body.station_id);if(!station)throw new Error('Unknown station');
+        const data=await readForecast(env.BUCKET,station);if(!data.run_key)return json({status:data.status,station_id:station.station_id});
+        return json(await indexForecast(env.BUCKET,data));
+      }
+      if(url.pathname==='/api/accuracy')return json(await accuracyDashboard(env.BUCKET,modelVersion,{partial:url.searchParams.get('partial')==='1'}));
       if(url.pathname==='/api/automation')return json({schema_version:'1.0.0',model_version:modelVersion,stations:trainedStations.length,
-        title:'Daily experimental PM2.5 forecasts',window_utc:'08:00–08:45',instructions:[
+        title:'PM2.5 network updater and experimental forecasts',window_utc:'08:00–08:45',instructions:[
           'Use the supported service bearer from Sites get_site for this exact owner-private Site. Never print or persist it; do not change audience.',
+          'For independent hourly measurements run the published client with --collect only, no --run and no weather downloads. It records durable observations and job heartbeats for all298 configured stations, including explicit absent feeds.',
+          'The original daily forecast task is paused; preserve that state unless explicitly resumed by its owner. Pre-issue mode is available07:00–07:55UTC, freezes actual captured inputs and holds forecasts until08UTC; no guarantee of scheduler timeliness.',
           'GET /api/stations, then GET /api/coverage?country=XX once per country. A file discovery is not proof of recent data.',
           'Fetch live weather from the updater execution environment (the hosted provider may return429). Use /api/runner.py, which batches coordinates and uploads fresh weather through POST /api/weather?station=ID before forecasting.',
           'POST /api/forecast?station=ID&mode=daily for each station with a discovered PM2.5 feed. Use at most 3 concurrent requests, 90-second timeouts and one retry after transient failures. Stop new issues after 08:45 UTC.',
@@ -27,8 +53,9 @@ export default {
           'Report attempted/issued/withheld/error counts, country feed coverage and observation support. These are source-shifted experiments, not validated operational forecasts. No retraining, downloads of historical datasets, republishing or audience changes.'
         ]});
       const station=trainedStations.find(s=>s.station_id===url.searchParams.get('station'));
-      if(['/api/live','/api/forecast','/api/evaluate','/api/archive','/api/run','/api/weather'].includes(url.pathname)){
+      if(['/api/live','/api/forecast','/api/evaluate','/api/archive','/api/run','/api/weather','/api/observations'].includes(url.pathname)){
         if(!station)return json({error:'Unknown trained station'},400);
+        if(url.pathname==='/api/observations'){if(request.method==='GET')return json(await readJSON(env.BUCKET,`observations/latest/${station.station_id}.json`)||{status:'not_collected'});await bodyJSON(request);return json(await refreshObservation(env.BUCKET,station));}
         if(url.pathname==='/api/weather'){
           if(request.method!=='POST')return json({error:'Method not allowed'},405);
           const origin=request.headers.get('origin');if(origin&&origin!==url.origin)return json({error:'Origin not allowed'},403);
@@ -49,13 +76,13 @@ export default {
         if(url.pathname==='/api/evaluate'){
           if(request.method!=='POST')return json({error:'Method not allowed'},405);
           const origin=request.headers.get('origin');if(origin&&origin!==url.origin)return json({error:'Origin not allowed'},403);
-          return json(await evaluateDaily(env.BUCKET,station,{daysAgo:Number(url.searchParams.get('days')||2)}));
+          return json(await evaluateDaily(env.BUCKET,station,{daysAgo:Number(url.searchParams.get('days')||2),cohort:url.searchParams.get('cohort'),latest:url.searchParams.get('latest')==='1'}));
         }
         if(url.pathname==='/api/live'){
           if(request.method!=='GET')return json({error:'Method not allowed'},405);
-          const {static_context,station_idx,...publicStation}=station;return json(await getLive(publicStation));
+          const stored=await readJSON(env.BUCKET,`observations/latest/${station.station_id}.json`);if(stored&&Date.now()-Date.parse(stored.checked_at_utc)<10*60000)return json(stored);return json(await refreshObservation(env.BUCKET,station));
         }
-        if(request.method==='GET')return json(await readForecast(env.BUCKET,station));
+        if(request.method==='GET')return json(await readForecast(env.BUCKET,station,Date.now(),url.searchParams.get('cohort')));
         if(request.method==='POST'){
           // Owner-private Sites dispatch authenticates visitors and service callers.
           // Browser writes must additionally be same-origin, preventing cross-site requests.

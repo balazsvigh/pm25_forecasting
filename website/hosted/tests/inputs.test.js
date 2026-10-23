@@ -52,13 +52,20 @@ test('Withheld runs and input snapshots are atomic, idempotent and read back unc
  const now=Date.now(),s={...station,country:'UNIT_TEST'};
  const first=await issueForecast(s,{bucket,now,fetcher});assert.equal(first.status,'withheld');assert.equal(first.hours.length,0);
  const saved=JSON.parse(memory.get(first.run_key));assert(saved.input_snapshot.normalized_input);assert.equal(saved.forecast.status,'withheld');
- const second=await issueForecast(s,{bucket,now,fetcher});assert.equal(second.reused,true);assert.equal(calls,2);assert.deepEqual((await readForecast(bucket,s)).readiness,first.readiness);assert.equal(memory.size,2);
+ const second=await issueForecast(s,{bucket,now,fetcher});assert.equal(second.reused,true);assert.equal(calls,2);assert.deepEqual((await readForecast(bucket,s)).readiness,first.readiness);assert.equal(memory.size,4);
 });
 test('Prospective persistence and model use identical observed target support',async()=>{
  const {scoreForecast}=await import('../worker/evaluate.js');
  const run={forecast:{model_version:'test',station:{station_id:'test'},run_key:'test',hours:[{target_time_utc:new Date(ref+HOUR).toISOString(),predicted_pm25:8},{target_time_utc:new Date(ref+2*HOUR).toISOString(),predicted_pm25:99}]},input_snapshot:{raw_history:[[10,null,null,null],[null,null,null,null]]}};
  const aq={hours:[{end_utc:new Date(ref+HOUR).toISOString(),values:[0,null,null,null]}]};
  const score=scoreForecast(run,aq,ref+3*HOUR);assert.equal(score.observed_target_hours,1);assert.equal(score.model.mae,8);assert.equal(score.persistence.mae,10);assert.equal(score.model.n,score.persistence.n);assert.equal(score.pairs[1].observed_pm25,null);
+});
+test('Pre-issue processing that crosses 08 UTC writes no forecast or input archive',async()=>{
+ const memory=new Map(),before=Date.parse('2026-10-24T07:54:00Z'),cutoff=Date.parse('2026-10-24T08:00:00Z');let tick=0;
+ const bucket={async get(){return null;},async put(k,v){memory.set(k,v);return {etag:v};}};
+ const fetcher=async url=>String(url).includes('/ParquetFile/')?new Response('ParquetFileUrl\n'):Response.json(sources().weather.payload);
+ await assert.rejects(()=>issueForecast({...station,country:'UNIT_CUTOFF'},{bucket,now:before,mode:'preissue',fetcher,clock:()=>++tick<4?before:cutoff}),/cutoff missed/);
+ assert.equal(memory.size,0);
 });
 test('Fresh private weather delivery validates location/time and cannot replace a newer cache',async()=>{
  const {saveWeather,getWeather}=await import('../worker/inputs.js'),{weather}=sources(),memory=new Map();
