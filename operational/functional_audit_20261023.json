@@ -1,0 +1,348 @@
+{
+  "checked_at_utc": "2026-10-23T10:12:33.817Z",
+  "site_url": "https://pm25-atlas-live.almondslug8.chatgpt.site",
+  "access": "owner-private",
+  "source_commit": "73941900f7eb2a2dfefb3a27f3a4b84763035e0d",
+  "deployment_id": "appgdep_6adb323bc3948191a8e697f53dbecaf5",
+  "research_commit": "c98e576",
+  "model_version": "tcn-static-unweighted-dev-20261010-epoch18-439ae817eeea",
+  "no_training_or_new_forecast_inference": true,
+  "network": {
+    "configured": 298,
+    "durable_summary_rows": 298,
+    "truncated": false,
+    "status_counts": {
+      "unavailable": 71,
+      "recent": 224,
+      "error": 1,
+      "stale": 2
+    },
+    "job": {
+      "job_id": "e5720483-cc40-4ab1-9683-11af893963f0",
+      "kind": "observations",
+      "state": "completed",
+      "started_at_utc": "2026-10-23T10:01:39.898Z",
+      "heartbeat_at_utc": "2026-10-23T10:03:11.081Z",
+      "finished_at_utc": "2026-10-23T10:03:11.081Z",
+      "counts": {
+        "total": 298,
+        "attempted": 298,
+        "unavailable": 71,
+        "recent": 224,
+        "stale": 2,
+        "error": 1
+      },
+      "error": null
+    },
+    "source_error_station_ids": [
+      "DEHE062"
+    ]
+  },
+  "schedule_configuration": {
+    "verified_at_utc": "2026-10-23T10:12:32.850Z",
+    "observations": {
+      "id": "Automation_af287360d6308191a8b874c6f5dba393",
+      "is_enabled": true,
+      "timezone": "Etc/UTC",
+      "schedule": "BEGIN:VEVENT\nDTSTART:20261023T101500\nRRULE:FREQ=HOURLY;BYMINUTE=15;BYSECOND=0\nEND:VEVENT"
+    },
+    "forecasts": {
+      "id": "Automation_744072ab7d7881919ae3433811ce464a",
+      "is_enabled": false,
+      "timezone": "Etc/UTC",
+      "schedule": "BEGIN:VEVENT\nDTSTART:20261023T080000\nRRULE:FREQ=DAILY;BYHOUR=8;BYMINUTE=0;BYSECOND=0\nEND:VEVENT"
+    },
+    "preissue": null
+  },
+  "scheduled_execution_verified": {
+    "observations": false,
+    "forecasts": false,
+    "preissue": false
+  },
+  "forecast_matrices": [
+    {
+      "cohort_id": "daily_08_experimental~2026-10-23T08:00:00.000Z",
+      "reference_time_utc": "2026-10-23T08:00:00.000Z",
+      "model_version": "tcn-static-unweighted-dev-20261010-epoch18-439ae817eeea",
+      "rows": 225,
+      "status_counts": {
+        "issued": 222,
+        "withheld": 3
+      },
+      "finalized": true,
+      "expected_stations": 225,
+      "truncated": false,
+      "first_target": "2026-10-23T09:00:00.000Z",
+      "last_target": "2026-10-24T08:00:00.000Z"
+    },
+    {
+      "cohort_id": "rolling_experimental~2026-10-22T15:00:00.000Z",
+      "reference_time_utc": "2026-10-22T15:00:00.000Z",
+      "model_version": "tcn-static-unweighted-dev-20261010-epoch18-439ae817eeea",
+      "rows": 3,
+      "status_counts": {
+        "issued": 3
+      },
+      "finalized": true,
+      "expected_stations": 3,
+      "truncated": false,
+      "first_target": "2026-10-22T16:00:00.000Z",
+      "last_target": "2026-10-23T15:00:00.000Z"
+    }
+  ],
+  "evaluation_job": {
+    "job_id": "a927cec1-2dcb-4cc8-9df9-fe848df47671",
+    "kind": "evaluation",
+    "state": "completed",
+    "started_at_utc": "2026-10-23T10:09:54.074Z",
+    "heartbeat_at_utc": "2026-10-23T10:12:03.461Z",
+    "finished_at_utc": "2026-10-23T10:12:03.461Z",
+    "counts": {
+      "total": 225,
+      "attempted": 225,
+      "evaluated": 225
+    },
+    "error": null
+  },
+  "accuracy": {
+    "evaluated_runs": 225,
+    "latest_evaluation_utc": "2026-10-23T10:12:02.597Z",
+    "window_days": 14,
+    "truncated": false,
+    "include_partial": true,
+    "protocols": {
+      "daily_08_experimental": {
+        "runs": 222,
+        "partial_runs": 222,
+        "observed_hours": 381,
+        "eligible_hours": 444,
+        "model": {
+          "n": 381,
+          "ae": 598.5405268212359,
+          "se": 1964.758030831507,
+          "bias": 0.655632340829343,
+          "negative": 0,
+          "events": {
+            "15": {
+              "tp": 5,
+              "fp": 11,
+              "fn": 4,
+              "tn": 361,
+              "precision": 0.3125,
+              "recall": 0.5555555555555556,
+              "false_positive_rate": 0.02956989247311828
+            },
+            "25": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0,
+              "tn": 380,
+              "precision": 0,
+              "recall": null,
+              "false_positive_rate": 0.0026246719160104987
+            },
+            "35": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 381,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0
+            },
+            "50": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 381,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0
+            }
+          },
+          "mae": 1.5709725113418265,
+          "rmse": 2.2708688260838725,
+          "negative_rate": 0
+        },
+        "persistence": {
+          "n": 381,
+          "ae": 650.0833900000006,
+          "se": 3558.0621974716405,
+          "bias": 0.7499876115485562,
+          "negative": 0,
+          "events": {
+            "15": {
+              "tp": 6,
+              "fp": 22,
+              "fn": 3,
+              "tn": 350,
+              "precision": 0.21428571428571427,
+              "recall": 0.6666666666666666,
+              "false_positive_rate": 0.05913978494623656
+            },
+            "25": {
+              "tp": 0,
+              "fp": 2,
+              "fn": 0,
+              "tn": 379,
+              "precision": 0,
+              "recall": null,
+              "false_positive_rate": 0.005249343832020997
+            },
+            "35": {
+              "tp": 0,
+              "fp": 2,
+              "fn": 0,
+              "tn": 379,
+              "precision": 0,
+              "recall": null,
+              "false_positive_rate": 0.005249343832020997
+            },
+            "50": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 381,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0
+            }
+          },
+          "mae": 1.7062556167979017,
+          "rmse": 3.055936178182132,
+          "negative_rate": 0
+        },
+        "completed_window_paired_hours": 0
+      },
+      "rolling_experimental": {
+        "runs": 3,
+        "partial_runs": 3,
+        "observed_hours": 51,
+        "eligible_hours": 57,
+        "model": {
+          "n": 51,
+          "ae": 140.08656641387935,
+          "se": 583.7594194358387,
+          "bias": 1.8428748201258043,
+          "negative": 0,
+          "events": {
+            "15": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 51,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0
+            },
+            "25": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 51,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0
+            },
+            "35": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 51,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0
+            },
+            "50": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 51,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0
+            }
+          },
+          "mae": 2.7467954198799873,
+          "rmse": 3.383232644408734,
+          "negative_rate": 0
+        },
+        "persistence": {
+          "n": 51,
+          "ae": 125.14130000000002,
+          "se": 559.5677872500002,
+          "bias": -0.46258235294117644,
+          "negative": 0,
+          "events": {
+            "15": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 51,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0
+            },
+            "25": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 51,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0
+            },
+            "35": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 51,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0
+            },
+            "50": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 51,
+              "precision": null,
+              "recall": null,
+              "false_positive_rate": 0
+            }
+          },
+          "mae": 2.453750980392157,
+          "rmse": 3.3123884731502775,
+          "negative_rate": 0
+        },
+        "completed_window_paired_hours": 0
+      }
+    }
+  },
+  "validation": {
+    "node_test_files": 7,
+    "input_cases": 11,
+    "service_cases": 8,
+    "python_packaging_cases": 3,
+    "functional_browser_groups": 18,
+    "historical_browser_groups": 33,
+    "desktop_visual_inspected": true
+  },
+  "limitations": [
+    "No completed forecast windows in this accuracy snapshot; all displayed scores are explicitly partial.",
+    "Current-issue migration indexes225 daily rows and3 remaining rolling rows; it does not cover every older immutable archive.",
+    "Saved23Oct daily outputs exist but linkage to an unattended task execution is not proven.",
+    "Daily forecast task remains paused; preissue cutoff/release path tested but not scheduled or certified on time.",
+    "Hourly measurement schedule registered/enabled; first unattended execution remains unverified.",
+    "Provisional EEA truth can be delayed/revised; weather source shift and probabilistic calibration remain unvalidated.",
+    "Initial migration failed on short R2 metadata pages before evaluation; bounded cursor pagination fixed, production matrices finalized and subsequently evaluated."
+  ],
+  "evidence_routes": [
+    "/api/network",
+    "/api/service-status",
+    "/api/forecast-catalog",
+    "/api/forecast-map?cohort=...",
+    "/api/accuracy",
+    "/api/accuracy?partial=1"
+  ]
+}

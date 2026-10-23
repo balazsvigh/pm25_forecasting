@@ -1,13 +1,20 @@
 # Functional priorities after the first live rollout
 
-Status assessed2026-10-22. This is an implementation order, not a claim that the
+Status assessed2026-10-23. This is an implementation order, not a claim that the
 research forecast is already a validated operational product. Existing system:
 298 trained identities,228 current feed discoveries,224 issued/4 withheld in the
-first prospective rolling rollout; an enabled daily08UTC task whose first
-scheduled execution is still unobserved. Deployment/evidence identifiers live
+first prospective rolling rollout. The daily08UTC task is now paused; its
+execution remains unverified. A separate hourly measurement task is registered
+and enabled; its first unattended execution is also unverified. Deployment/evidence identifiers live
 in `website/hosted/deployment.json` and `operational/deployment_audit_20261022.json`.
 
 ## 1. Make operation observable and verify the daily cycle
+
+Implemented: independent durable observation storage/collection for298 stations,
+hourly maintenance registration, run heartbeat/counts and service status.
+Prepared/tested: pre08 capture with hard cutoff and08 release; not scheduled.
+Remaining: observe unattended execution, decide when to resume forecasting,
+validate provider quotas and delivery timeliness, add retention policy.
 
 - Verify the first unattended run, its supported service access, provider quota,
   weather upload and immutable readback. Registration is not an execution test.
@@ -28,6 +35,11 @@ in `website/hosted/deployment.json` and `operational/deployment_audit_20261022.j
 
 ## 2. Measure prospective skill before promoting the product
 
+Implemented: deduplicated latest evaluation summaries, completed/partial window
+separation, paired persistence, country/horizon/concentration/rise diagnostics,
+threshold recall/false alarms and negative-output counts. Still required:
+sufficient completed prospective coverage and source-shift validation.
+
 - Let saved forecasts mature; score against subsequently reported EEA targets
   with the existing identical-support persistence comparison. Report coverage
   alongside errors and distinguish missing truth from an accurate forecast.
@@ -39,6 +51,11 @@ in `website/hosted/deployment.json` and `operational/deployment_audit_20261022.j
   retain not-fitted status until then. Do not infer probabilities from point values.
 
 ## 3. Make the map a forecast tool
+
+Implemented: Measurements/Forecast selector, exact-cohort+1..24h playback,
+bounded matrix API, city/site search, local saved places and shared extent/layer/
+cohort/hour state. Forecast matrices reuse immutable saved outputs. Richer
+station summaries and browser-permission location centring remain optional.
 
 - Add a **Measurements / Forecast** layer selector and a+1..+24-hour timeline.
   All forecast markers at a selected time must share the target timestamp and

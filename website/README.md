@@ -142,6 +142,14 @@ range, timestamp span and individual stations. Satellite/offline layers remain
 available. Station shading is an optional visual halo, not a continuous pollution
 estimate. Missing/stale/error reports are excluded from group means, never zero.
 
-The next functional priorities, including independent network-wide measurement
-refresh, forecast-hour playback and operational monitoring, are in
-[FUNCTIONAL_ROADMAP.md](../FUNCTIONAL_ROADMAP.md).
+The hosted dashboard now supports independent measurement refresh, synchronized
+forecast+1..24h playback, city search, local saved places and shareable map views.
+Service status shows collection heartbeats and paused/enabled schedules; the
+accuracy panel compares saved forecasts with persistence on identical observed
+hours. Completed windows are the default; partial scores require explicit opt-in.
+Forecast protocols remain separate. See [FUNCTIONAL_ROADMAP.md](../FUNCTIONAL_ROADMAP.md)
+for the remaining operational and scientific work.
+
+Development-only functional checks: run the hosted preview with `--checks`, then
+open `/__checks__/functional-browser-checks.html`. The harness is excluded from
+the production bundle. Browser test metrics are never written to production.

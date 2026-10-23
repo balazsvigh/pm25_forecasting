@@ -159,9 +159,50 @@ input/output readbacks. See `initial_rollout_20261022.csv` and
 `deployment_audit_20261022.json`. Targets16UTC22Oct through15UTC23Oct were
 still future; these are live forecasts rather than historical replay.
 
-Sites cloud task `Automation_744072ab7d7881919ae3433811ce464a` is enabled daily
+Sites cloud task `Automation_744072ab7d7881919ae3433811ce464a` was registered daily
 at08:00UTC, DTSTART2026-10-23. Its linked registration was read back using
 `get_site`. It retrieves the exact published client/instructions and obtains
 supported Site access at runtime. The writer/weather-upload/readback paths
-were exercised before registration; the first scheduled execution itself
-has not occurred and its timeliness/runtime environment still need observation.
+were exercised before registration. On2026-10-23 native Sites metadata reports
+this task **paused**; that state is preserved. Its unattended execution and
+timeliness have not been verified.
+
+## Independent measurements, playback and monitoring (2026-10-23)
+
+`run_hosted.py --collect` refreshes all298 configured identities independently
+of forecasting. Each durable observation write is read back; missing feeds stay
+explicit, and source errors retain prior measurements with an error flag.
+Three concurrent client requests and serialized bounded Parquet decoding per
+Worker isolate limit memory pressure. Original measurement times age normally;
+a recent collection attempt does not make an old reading fresh.
+
+Hourly Sites task `Automation_af287360d6308191a8b874c6f5dba393` is enabled at
+minute15UTC, starting2026-10-23T10:15UTC. It runs the published client's
+`--maintenance` mode: measurements only, with recent-issue evaluation additionally
+at10/16UTC. It does not generate forecasts or fetch weather. Registration and
+manual writer/readback verification do not certify the first unattended run.
+
+`--index-forecasts` exposes existing immutable outputs through compact map
+matrices; it does not run inference. Forecast playback selects one model/issue
+cohort and one exact target hour. Unavailable, withheld and negative values stay
+out of group means. Measurement and forecast layers have distinct provenance.
+
+`--evaluate --recent-evaluation` scores all indexed issues from the last four
+days, so a newer forecast cannot prevent an older issue receiving its completed
+score. `--latest-evaluation` selects only each station's current run. Both use subsequently reported
+EEA observations. `/api/accuracy` defaults to completed windows; `?partial=1`
+explicitly includes incomplete windows. Protocols remain separate. TCN and
+persistence share identical hourly support. Coverage, MAE/RMSE/bias, negative
+outputs, country/horizon/concentration/rise bins and threshold false alarms/
+recall are exposed. Rise bins describe hourly change, not distinct episodes.
+Revised evaluations replace only the latest summary for that exact immutable
+run; evaluation archives remain separate. The dashboard summarizes14 issue days.
+
+`/api/service-status` distinguishes run heartbeats, source counts and last
+verified schedule configuration. A paused schedule is not a successful run.
+
+`--run --mode preissue` is available07:00–07:55UTC. It refuses any processing or
+source receipt crossing08UTC and holds prepared results until08UTC. This path
+is prepared and tested, **not scheduled or certified on time**. The current
+post-reference daily protocol remains separately labelled. Weather source shift
+and prospective skill still require validation; probabilities remain not fitted.

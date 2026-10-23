@@ -1725,3 +1725,81 @@ one DOM marker per station or movement of a deliberately centred station.
 Same owner-private Site/project/audience updated with exact sanitized source and
 archive; latest native deployment identifiers in `website/hosted/deployment.json`.
 Commit completed map/docs per standing preference; no research data/model changes.
+
+
+## 38. Independent collection, forecast playback and prospective monitoring —2026-10-23
+
+Implemented and published on the same owner-private Site using the Sites skill.
+The original daily08UTC task `Automation_744072ab7d7881919ae3433811ce464a`
+was found **paused** in native metadata on23Oct; preserve that state. Previous
+section37's enabled/future wording describes the earlier inspection, not today's
+state. No unattended forecast execution or strict08 delivery has been verified.
+
+New distinct task `Automation_af287360d6308191a8b874c6f5dba393` is enabled
+hourly at minute15UTC, DTSTART20261023T101500. Exact registration/native readback
+verified; first unattended run remains unverified. It uses the published
+`operational/run_hosted.py --maintenance`: collect every298 configured station,
+and evaluate indexed issues from the last four days at execution hours10/16UTC,
+so superseded indexed issues can still receive completed scores. No inference,
+weather fetch or training. Credential supplied only through supported service
+access in memory/hidden stdin. Do not create duplicate tasks or silently resume
+the paused daily forecast task.
+
+Backend additions: independent `observations/latest/` storage and metadata;
+mutable latest records use CAS and preserve original source/measurement times,
+prior readings plus explicit errors on acquisition failure. Serialized bounded
+annual Parquet decoding per isolate, client concurrency3, no massive tensor
+loading. Run start/heartbeat/finish/counts archives and latest pointers; UI flags
+stalled, failed, overdue and paused separately. Schedule metadata is a last
+verified snapshot, not proof of execution.
+
+Forecast map index reuses immutable saved forecasts, no new inference: one
+cohort per exact model/mode/reference with compact24-hour rows and explicit
+coverage/finalization. Measurements/Forecast selector and+1..24h slider never
+mix target timestamps. Withheld/negative/missing values stay excluded from group
+means; negatives retain flags. City search folds accents, local saved places
+and share links preserve extent/layer/cohort/lead. Static historical demo retained.
+
+Accuracy summaries deduplicate each immutable run and keep rolling/daily/preissue
+protocols separate. Completed windows default; partial windows require opt-in.
+TCN/persistence identical hourly support, MAE/RMSE/bias, negative rates, country,
+horizon, concentration and issue-to-target-rise bins, threshold precision/recall/
+false alarms. Rise bins are hourly changes, not episode counts. Evaluations
+retain source provenance and target masks; future observations excluded. Last14
+issue days exposed; historical input/output archives preserved.
+
+Prepared strict `--run --mode preissue`07:00–07:55UTC path rejects processing
+or source receipt crossing08UTC, freezes input/output atomically and holds
+results until08UTC. No preissue task registered; scheduler timeliness and weather
+source shift remain unvalidated. Probabilities remain not fitted.
+
+Validation:7 Node test files pass (11 input/inference/cutoff cases,8 service
+cases, existing live/TCN/map/air-quality/geometry coverage);3 Python packaging
+tests pass;18 functional browser groups and all33 historical browser groups
+pass. Functional browser metrics fixtures are development-only and never
+persisted/packaged. Desktop visual inspected with real EEA/saved-run examples.
+Native final deployment/source IDs recorded in `website/hosted/deployment.json`.
+Production refresh/index/evaluation evidence is recorded separately under
+`operational/functional_audit_20261023.json`; consult actual support/counts there.
+No research arrays/checkpoints/scalers overwritten and no training launched.
+
+Production R2 returns short metadata pages despite requested limit1000; bounded
+cursor pagination now follows them, tested for short pages, hard caps and cursor
+loops. The initial migration stopped at cohort finalization before evaluation
+because of this; durable observation/run writes survived. Latest-pointer
+migration indexes only each station's current saved issue, not every older
+archive. Older unindexed runs remain immutable and accessible through archive
+APIs; do not claim the map/accuracy catalog covers the entire historical archive.
+Saved daily08 outputs from23Oct were discovered during migration (e.g. PL0205A
+generated08:28UTC), so daily outputs exist; schedule-to-execution linkage and
+an exact08 information cutoff remain unverified. Do not erase those outputs.
+
+Final production audit23Oct10:12UTC:298 durable observation summaries,224recent,
+2stale,71unavailable,1source error(DEHE062), no metadata truncation. Current
+map migration finalized225daily rows(222issued/3withheld) and3remaining rolling
+rows. Evaluated225issued cases successfully: daily222cases/381paired observed
+hours out of444elapsed targets, MAE1.57097TCN vs1.70626persistence; rolling3cases/
+51paired hours of57elapsed, MAE2.74680vs2.45375. **All225windows partial; zero
+completed-window scores.** These tiny, differently selected protocol cohorts do
+not establish general skill; older rolling224-issued archive is not fully indexed.
+All source clocks/missing hours/protocols preserved in compact evidence.
