@@ -32,7 +32,7 @@ the agent-free schedule is prepared and tested but not activated.
 ## Free-only GitHub configuration
 
 User authorization is conditional on no additional GitHub Actions charge. Use a
-**public repository containing only this minimal runner**, with the standard
+**public repository**, with the standard
 `ubuntu-latest` runner. The job-level guard accepts only the literal boolean
 `repository.private == false` (serialized via toJSON); private, unknown and
 malformed visibility flags skip the job before a runner is allocated. Do not
@@ -55,10 +55,13 @@ and expired forecasts; no scheduler's registration should be reported as proof
 of successful execution. Activation must verify public visibility, the standard
 runner and a successful manually dispatched smoke run before relying on cron.
 
-## Minimal runner repository
+## Repository source
 
-Avoid publishing research arrays, checkpoints or the full research history merely
-to host a timer. Export the small reviewed runner source:
+The owner selected the full tracked project repository:
+https://github.com/balazsvigh/pm25_forecasting . Its existing main branch contains
+the workflow. Bulk arrays, checkpoints and credentials remain ignored.
+
+For a separate runner-only deployment, the optional source exporter is available:
 
 ```bash
 python3 operational/export_scheduler.py --output /tmp/pm25-scheduler-source
@@ -68,7 +71,7 @@ The export contains the workflow, two standard-library scripts, isolated tests,
 this guide and a provenance manifest. It contains no credentials or model weights;
 inference remains on the existing Site.
 
-Push the export to a public runner repository's default branch. Configure repository
+Push the selected project (or optional export) to its public default branch. Configure repository
 Actions secret **PM25_UPDATE_KEY** using the same native secret as the Site, via
 the owner's authorized secret-management process. Do not commit or log it. No
 PM25_SITE_SERVICE_TOKEN, OpenAI key or short-lived authoring credential is needed.

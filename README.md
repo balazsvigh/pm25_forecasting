@@ -54,7 +54,7 @@ training and downloads are separate actions, never prerequisites for browsing.
 This repository was initialized locally on2026-10-16. Commits follow the recorded
 research milestones, using surviving current file snapshots. They do not recreate
 unavailable historical revisions or backdate author/commit timestamps. See
-[GIT_HISTORY.md](GIT_HISTORY.md). The research repository remains local with no remote; Sites uses a separate sanitized source checkout.
+[GIT_HISTORY.md](GIT_HISTORY.md). The configured GitHub remote is [balazsvigh/pm25_forecasting](https://github.com/balazsvigh/pm25_forecasting). Sites uses a separate sanitized source checkout. Remote configuration alone does not confirm a successful push.
 
 ## Live station network, experimental forecasts and prepared calibration
 
@@ -107,8 +107,8 @@ runner repository and its Actions secret. No agent schedule was resumed.
 See [scheduler setup and execution contract](operational/SCHEDULER.md) and
 [real deterministic smoke evidence](operational/deterministic_runner_audit_20261204.json).
 
-The scheduler is restricted to free public Actions compute: a dedicated public
-runner repository, standard Linux runner, no artifact uploads/caches and a
-fail-closed public-repository job guard. The research repository/data/history are
-not part of that public runner export. GitHub connection and actual activation
-are still pending; see operational/SCHEDULER.md.
+The scheduler is restricted to free public Actions compute: this public project
+repository, a standard Linux runner, no artifact uploads/caches and a fail-closed
+public-repository job guard. Bulk datasets, checkpoints and credentials remain
+excluded by Git ignore rules. GitHub authentication, the first push and actual
+activation are pending; see operational/SCHEDULER.md.

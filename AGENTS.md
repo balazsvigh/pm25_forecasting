@@ -2019,3 +2019,23 @@ artifact/cache uploads, minimal repo permissions and unchanged UTC cron;13
 Python cases pass. Export manifest records the free-only policy and pending
 activation. Official billing reference:
 https://docs.github.com/en/billing/concepts/product-billing/github-actions
+
+
+## 44. Owner-selected full GitHub repository —2026-12-04
+
+The owner clarified that the whole tracked project should use the existing
+public repository https://github.com/balazsvigh/pm25_forecasting, matching the
+local directory. This supersedes section43's minimal-export-only publication
+restriction. Configured origin to this URL; GitHub REST reported public, empty,
+default branch main. No bulk dataset/checkpoint publication is requested.
+
+Publication review found614 tracked files,718 historical blobs, no tracked
+credential/environment files or bulk arrays/checkpoints; common private-key
+and token patterns had no findings. Largest blob668097bytes; unique blobs
+total14953588bytes. Local git status was clean before documentation updates.
+GitHub plugin installation exposes no usable GitHub tools in this session.
+Official GitHub CLI installed in /tmp; browser device authentication is pending.
+A configured remote is not a successful push or activated timer. Next steps:
+authenticate, push main, securely configure PM25_UPDATE_KEY, verify Actions
+and a manually dispatched smoke run. Preserve free public standard runners,
+no artifacts/caches, existing paused agent schedules and data/model outputs.
