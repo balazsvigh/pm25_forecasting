@@ -30,10 +30,10 @@ async function refresh() {
     $('live-value').textContent=numberLabel(data.latest?.pm25??null);$('live-badge').textContent=liveStatus(data);
     const latest=data.latest;const age=latest?Math.max(0,(Date.now()-Date.parse(latest.end_utc))/3600000):null;
     $('live-message').textContent=latest?`Last completed measurement: ${dateLabel(latest.end_utc)} ${timeLabel(latest.end_utc)} UTC · ${age.toFixed(1)} hours old.${data.status==='error'?' Refresh failed; this is a retained older reading.':''}`:data.reason||'No valid recent measurements are available for this station.';
-    $('live-fetched').textContent=data.fetched_at_utc?`Source checked ${dateLabel(data.fetched_at_utc)} ${timeLabel(data.fetched_at_utc)} UTC. Automatic checks every 15 minutes while this view is open.`:'No successful source fetch yet.';
+    $('live-fetched').textContent=data.fetched_at_utc?`Source checked ${dateLabel(data.fetched_at_utc)} ${timeLabel(data.fetched_at_utc)} UTC.`:'No successful source fetch yet.';
     plot(data.hours);
     $('live-rows').replaceChildren(...data.hours.map(h=>{const tr=document.createElement('tr');for(const text of [`${dateLabel(h.end_utc)} ${timeLabel(h.end_utc)}`,numberLabel(h.pm25)]){const td=document.createElement('td');td.textContent=text;tr.append(td);}return tr;}));
-    $('live-qc').textContent='Only reported hourly PM2.5 with Validity = 1, non-negative values and a completed measurement interval is shown. Missing hours remain gaps. EEA UTD reports are provisional, not annual validated data.';
+    $('live-qc').textContent='Source: provisional EEA hourly measurements. Missing hours remain gaps; measurements can be revised.';
   } catch(error) {if(id!==request)return;$('live-badge').textContent='Unavailable';$('live-message').textContent=error.message;}
   finally{if(id===request)$('refresh-live').disabled=false;}
 }

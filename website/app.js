@@ -1,5 +1,5 @@
 import {validateGrid,forecastReadings,searchStations,restoreView} from './forecast-data.js';
-import {startNetworkPanels,protocolName} from './network-view.js';
+import {startNetworkPanels} from './network-view.js';
 import {clusterStations,summarizeReadings,zoomToGroup,mapPointBand} from './map-clusters.js';
 import {selectProspectiveStation,setProspectiveMode,configureProspectiveAccess} from './prospective-view.js';
 import {countryName, displayName, cityName, dateLabel, timeLabel, numberLabel, mean, mercatorY, project, fitView, linePath, validateForecast} from './data.js';
@@ -25,7 +25,7 @@ async function getJSON(url) {
   return response.json();
 }
 function showError(error) {
-  $('error-message').textContent = `${error.message} Use the local HTTP server described in website/README.md; opening the HTML as a file will not load the archive.`;
+  $('error-message').textContent = 'Data is temporarily unavailable. Please try again.';
   $('error').hidden = false; $('status').textContent = 'Archive unavailable.';
 }
 function filteredStations() { return state.stations.filter(s => $('country').value === 'all' || s.country === $('country').value); }
@@ -46,8 +46,9 @@ function syncViewURL(){
   if(state.cohort)url.searchParams.set('cohort',state.cohort);history.replaceState(null,'',url);
 }
 async function loadMapCatalog(preferred){
+  $('map-lead').disabled=true;
   const result=await getJSON('/api/forecast-catalog'),cohorts=result.cohorts;
-  $('map-cohort').replaceChildren(...cohorts.map(c=>option(c.cohort_id,`${dateLabel(c.reference_time_utc)} ${timeLabel(c.reference_time_utc)} · ${protocolName(c.mode)}${c.finalized?'':' · partial network'}`)));
+  $('map-cohort').replaceChildren(...cohorts.map(c=>option(c.cohort_id,`${dateLabel(c.reference_time_utc)} ${timeLabel(c.reference_time_utc)} · UTC`)));
   if(!cohorts.length){$('map-forecast-note').textContent='No released forecast cohorts are indexed yet.';$('map-lead').disabled=true;state.forecastPoints=new Map();paintReadings();return;}
   const chosen=cohorts.find(c=>c.cohort_id===preferred)||cohorts.find(c=>Date.parse(c.reference_time_utc)+24*3600000>Date.now())||cohorts[0];$('map-cohort').value=chosen.cohort_id;await loadMapGrid(chosen.cohort_id);
 }
@@ -61,15 +62,15 @@ function updateMapHour(){
   if(!state.forecastGrid)return;const lead=Number($('map-lead').value),result=forecastReadings(state.forecastGrid,lead,state.stations);state.forecastPoints=result.readings;
   $('map-target-time').textContent=`+${lead}h · ${dateLabel(result.target)} ${timeLabel(result.target)} UTC`;
   $('map-lead').setAttribute('aria-valuetext',$('map-target-time').textContent);
-  const times=state.forecastGrid.rows.filter(r=>r.status==='issued').map(r=>r.generated_at_utc).sort();
-  $('map-forecast-note').textContent=`One issue cohort: ${dateLabel(state.forecastGrid.reference_time_utc)} ${timeLabel(state.forecastGrid.reference_time_utc)} UTC · ${state.forecastGrid.rows.filter(r=>r.status==='issued').length}/${state.stations.length} issued stations · Generated ${times.length?timeLabel(times[0])+'–'+timeLabel(times.at(-1))+' UTC':'not yet'} · ${result.negative} negative outputs flagged and grey. ${Date.parse(result.target)<=Date.now()?'This target time is in the past.':'Future target.'} Experimental, source-shifted forecasts.`;
+
+  $('map-forecast-note').textContent=`Issued ${dateLabel(state.forecastGrid.reference_time_utc)} ${timeLabel(state.forecastGrid.reference_time_utc)} UTC · ${state.forecastGrid.rows.filter(r=>r.status==='issued').length} stations. ${Date.parse(result.target)<=Date.now()?'Past target time. ':''}Experimental forecast.${result.negative?' Invalid negative values are grey.':''}`;
   paintReadings();syncViewURL();
 }
 async function changeMapData(){
   state.mapMode=$('map-data').value;$('map-forecast-controls').hidden=state.mapMode!=='forecast';
   $('map-number-key').textContent=`Circle = rounded PM2.5 µg/m³ · badge = ${state.mapMode==='forecast'?'forecast':'recent'} / total stations`;
   $('map-value-heading').textContent=state.mapMode==='forecast'?'Forecast PM2.5 · station / group mean':'Measured PM2.5 · station / group mean';
-  $('map-data-explanation').textContent=state.mapMode==='forecast'?'All circles use the same forecast issue cohort, model and target time. Missing, withheld and negative forecasts stay grey. Group means are not a continuous spatial prediction; uncertainty probabilities are unavailable.':'Group means use recent valid measurements; timestamps can differ. Source errors and stale reports are grey. Shading shows station groups, not pollution between stations.';
+  $('map-data-explanation').textContent=state.mapMode==='forecast'?'Circles show forecasts for the selected hour. Grey means no usable forecast. Group values are station averages, not estimates for the whole surrounding area.':'Group means use recent valid measurements; timestamps can differ. Source errors and stale reports are grey. Shading shows station groups, not pollution between stations.';
   paintReadings();syncViewURL();
   if(state.mapMode==='forecast'){try{await loadMapCatalog(state.cohort);setLiveMode(false);setProspectiveMode(true);}catch(e){$('map-forecast-note').textContent=e.message;}}
   else{state.forecastRequest++;setProspectiveMode(false);setLiveMode(true);selectProspectiveStation(state.station,state.mapMode==='forecast'?state.cohort:null);}
@@ -146,7 +147,7 @@ function paintReadings(){
     if($('map-shading-toggle').checked&&summary.mean!==null)shading.append(svg('circle',{cx:cluster.x,cy:cluster.y,r:60*state.markerUnits,fill:`url(#shade-${summary.band.key})`}));
   }
   paintGroupDetails();
-  $('map-data-status').textContent=state.mapMode==='forecast'?`${recent}/${state.stations.length} stations have non-negative forecasts at the selected target time. Grey includes missing, withheld and negative outputs. Group circles never mix issue cohorts.`:state.liveAPI?`${recent}/${state.stations.length} configured stations have recent readings loaded. ${state.clusters.length} circles in this view; zoom or click a group to explore. Refresh checks the selected station and up to 23 nearby visible stations. Grey means missing, stale or failed data.`:'Live values require the hosted site or local live server. Grey circles mean no current readings; the historical chart is separate.';
+  $('map-data-status').textContent=state.mapMode==='forecast'?`${recent}/${state.stations.length} stations have a forecast for this hour. Grey means no usable forecast.`:state.liveAPI?`${recent}/${state.stations.length} stations have recent readings. Grey means no recent data.`:'Station locations only. The chart shows saved historical data.';
 }
 async function refreshMap(){
   if(!state.liveAPI)return;
@@ -217,7 +218,7 @@ function renderForecast(entry) {
   $('observed-mean').textContent = numberLabel(mean(observed.map(h=>h.observed_pm25)));
   $('observed-support').textContent = `µg/m³ · ${observed.length}/24 observed hours`;
   const negatives = data.hours.filter(h=>h.negative_prediction).length;
-  $('quality-note').textContent = `${24-observed.length} missing observed hours (gaps, not zeros). ${negatives ? `${negatives} negative model outputs preserved and flagged; physically implausible.` : 'No negative model outputs in this forecast.'}`;
+  $('quality-note').textContent = `${24-observed.length} missing observed hours (gaps, not zeros). ${negatives ? `${negatives} negative model outputs preserved and flagged; physically implausible.` : ''}`;
   $('hourly-rows').replaceChildren(...data.hours.map(h => {
     const tr = document.createElement('tr');
     [`${dateLabel(h.target_time_utc)} ${timeLabel(h.target_time_utc)}`,`+${h.lead_hour}h`,`${numberLabel(h.predicted_pm25)}${h.negative_prediction?' (negative)':''}`,numberLabel(h.observed_pm25)].forEach(text => { const td = document.createElement('td'); td.textContent=text; tr.append(td); });
@@ -238,7 +239,7 @@ async function loadForecast() {
   ['forecast-period','hour-detail','hour-readout','quality-note','observed-support'].forEach(id => $(id).textContent='');
   $('forecast-mean').textContent = '—'; $('observed-mean').textContent = '—'; $('hour').disabled = true;
   $('status').textContent = 'Loading archived forecast…';
-  if(!entry){$('station-meta').textContent='No historical demo forecast for this station. Use Latest measurements or Experimental forecast.';$('status').textContent='This station is outside the eight-station historical demo.';$('forecast-panel').setAttribute('aria-busy','false');return;}
+  if(!entry){$('station-meta').textContent='No past forecast is available for this station. Choose Measurements or Forecast.';$('status').textContent='No saved forecast for this station.';$('forecast-panel').setAttribute('aria-busy','false');return;}
   try {
     const data = state.cache.get(entry.forecast_id) || validateForecast(await getJSON(new URL(entry.url,DATA)),entry,state.manifest);
     if (request !== state.request) return;
@@ -260,17 +261,17 @@ async function boot() {
     const places = await getJSON(new URL('./places.json',import.meta.url));
     state.manifest = manifest; state.stations = catalog.stations.map(s=>{if(!places.stations[s.station_id]?.city)throw new Error('Missing reviewed city label');return {...s,...places.stations[s.station_id]};});state.liveAPI=!!config.live_api;if(state.liveAPI){const live=await getJSON('/api/stations');state.stations=live.stations;state.mapModelVersion=live.model_version;}$('refresh-map').disabled=!state.liveAPI;$('show-forecast').disabled=!state.liveAPI;
     let canGenerate=false;if(state.liveAPI){try{canGenerate=(await getJSON('/api/session')).can_write===true;}catch{}}
-    configureProspectiveAccess(canGenerate);$('show-live').disabled=!state.liveAPI;
-    $('runtime-mode-title').textContent=state.liveAPI?'Live measurements · experimental AI forecasts':'Historical demonstration · saved forecasts';
-    $('runtime-mode-description').textContent=state.liveAPI?'Check measurement times; missing or delayed readings remain explicit.':'Recorded examples, without live data collection or new forecast generation.';
-    $('runtime-intro').textContent=state.liveAPI?'Select a city to see reported PM2.5 and generate an AI forecast for the next 24 hours. PM2.5 means fine particles smaller than 2.5 micrometres.':'Explore 24 saved forecasts across 8 stations. Select a place and issue date to compare the AI curve with later observations; no current readings are loaded.';
+    configureProspectiveAccess(canGenerate);document.querySelectorAll('[data-owner-only]').forEach(node=>node.hidden=!canGenerate);$('show-live').disabled=!state.liveAPI;
+    $('runtime-mode-title').textContent=state.liveAPI?'Live measurements':'Historical demonstration · saved forecasts';
+    $('runtime-mode-description').textContent=state.liveAPI?'Latest available station data.':'Recorded examples, without live data collection or new forecast generation.';
+    $('runtime-intro').textContent=state.liveAPI?'Select a city to explore current readings and the next available forecast.':'Select a station and date to compare a past forecast with later measurements.';
     $('station-count').textContent = state.stations.length; $('forecast-count').textContent = manifest.forecasts.length;
     $('model-version').textContent = manifest.model_version;
     $('archive-details').textContent = `${manifest.forecasts.length} historical forecasts · ${new Set(manifest.forecasts.map(f=>f.station_id)).size} archive stations · Exported ${dateLabel(manifest.generated_at_utc)}. Schema ${manifest.schema_version}.`;
     $('country').replaceChildren(option('all','All countries'), ...[...new Set(state.stations.map(s=>s.country))].sort((a,b)=>countryName(a).localeCompare(countryName(b))).map(code=>option(code,countryName(code))));
     const params = new URLSearchParams(location.search);state.pendingLead=Number(params.get('lead'))||null;
     refreshStations(params.get('station') || 'DEBB044'); refreshDates(params.get('date') || ''); state.view = restoreView(params)||fitView(state.stations);if(['street','satellite','coordinates'].includes(params.get('layer')))$('map-layer').value=params.get('layer');state.cohort=params.get('cohort');
-    renderMap(); $('workspace').hidden = false; selectLiveStation(state.station); selectProspectiveStation(state.station,state.mapMode==='forecast'?state.cohort:null); setLiveMode(state.liveAPI&&(params.get('view')==='live'||params.get('view')!=='history'));if(state.liveAPI&&params.get('view')==='forecast')setProspectiveMode(true);if(state.liveAPI)refreshMap();await loadForecast();startNetworkPanels(state.liveAPI);renderSavedPlaces();$('map-data').disabled=!state.liveAPI;if(state.liveAPI&&params.get('map')==='forecast'){$('map-data').value='forecast';await changeMapData();}
+    renderMap(); $('workspace').hidden = false; selectLiveStation(state.station); selectProspectiveStation(state.station,state.mapMode==='forecast'?state.cohort:null); setLiveMode(state.liveAPI&&(params.get('view')==='live'||params.get('view')!=='history'));if(state.liveAPI&&params.get('view')==='forecast')setProspectiveMode(true);if(state.liveAPI)refreshMap();await loadForecast();startNetworkPanels(state.liveAPI&&canGenerate);renderSavedPlaces();$('map-data').disabled=!state.liveAPI;if(state.liveAPI&&params.get('map')==='forecast'){$('map-data').value='forecast';await changeMapData();}
   } catch (error) { showError(error); }
 }
 $('country').addEventListener('change',()=> { const date = $('issue-date').value; $('station-search').value='';refreshStations(state.station.station_id); refreshDates(date); selectLiveStation(state.station); selectProspectiveStation(state.station,state.mapMode==='forecast'?state.cohort:null); state.view = fitView(filteredStations()); renderMap(); loadForecast(); if(state.liveAPI)refreshMap(); });

@@ -1911,3 +1911,31 @@ historical fallback remains. Compiled frozen inference weights included in the
 ZIP; original PyTorch checkpoints, training arrays/envs and credentials excluded.
 Generated csomag_W2_vegleges/ and final ZIP ignored; earlier packages preserved.
 Commit verified changes and test the actual final package before handoff.
+
+
+## 41. Public interface cleanup —2026-12-04
+
+User requested removal of information ordinary visitors do not need. Simplified
+public UI around station readings, map and forecasts. Removed course code,
+archive counter, empty probability card, disabled generation/sign-in explanation,
+model/input/timing jargon, repeated caveats and tile/debug status. Kept UTC
+update/target timestamps, expired/missing states, support counts and one concise
+experimental-forecast warning. Source/attribution and optional map explanation
+remain available; hourly tables/download remain under details.
+
+Operational heartbeat/schedule panels, accuracy diagnostics, model/archive
+metadata and generation/input controls now live in closed owner-only details.
+Public boot does not fetch maintenance/accuracy endpoints. Role presentation
+uses the existing server-authorized session boolean; backend write protection,
+public audience and paused schedules unchanged. No model/data/source definition,
+training, inference or dataset changes. A forecast-slider loading race found
+during QA was fixed by disabling the slider while a new catalog loads.
+
+Validation:12 new anonymous-public browser groups pass, including no maintenance
+fetches or visible owner controls, concise public copy, timestamps/caveat/future
+summary, map timeline, past forecasts and390/800/1300px layouts. All20 owner
+functional groups,33 historical browser groups,9 Node files and3 Python package
+tests pass. Preview --public-preview exists only for local QA; served check
+pages are excluded from production. Deployed source/deployment IDs in
+website/hosted/deployment.json. Earlier course ZIP/PDF preserved as the prior
+submission snapshot; this bounded task updates the live website and source.

@@ -8,11 +8,11 @@ try{
  check(!d.getElementById('prospective-panel').hidden&&d.getElementById('history-panel').hidden&&d.getElementById('live-panel').hidden,'prospective tab is separate from measurements and archive');
  await until(()=>!d.getElementById('generate-forecast').disabled);d.getElementById('generate-forecast').click();
  await until(()=>!d.getElementById('generate-forecast').disabled,60000);
- check(d.getElementById('prospective-status').textContent==='Experimental forecast','real live-data forecast issued');
+ check(d.getElementById('prospective-status').textContent==='Forecast ready','real live-data forecast issued');
  check(d.getElementById('prospective-rows').children.length===24,'24 future forecast rows');
  const summary=await(await w.fetch('/api/network')).json();check(summary.stations.some(s=>s.station_id==='DEBB044'&&s.latest_observation),'durable network summary retains observed measurement');
  check(d.getElementById('prospective-chart-content').querySelector('path')?.getAttribute('d').includes('L'),'forecast chart rendered');
- check(d.getElementById('prospective-provenance').textContent.includes('not an exact 08:00'),'honest generation timing');
+ check(d.getElementById('prospective-provenance').textContent.includes('Updated '),'forecast update time remains visible');
  d.getElementById('station').value='PL0048A';d.getElementById('station').dispatchEvent(new w.Event('change'));
  await until(()=>d.getElementById('station-meta').textContent.includes('No historical demo'));
  check(d.getElementById('hourly-rows').children.length===0,'new stations do not inherit archived demo forecasts');

@@ -144,9 +144,9 @@ estimate. Missing/stale/error reports are excluded from group means, never zero.
 
 The hosted dashboard now supports independent measurement refresh, synchronized
 forecast+1..24h playback, city search, local saved places and shareable map views.
-Service status shows collection heartbeats and paused/enabled schedules; the
-accuracy panel compares saved forecasts with persistence on identical observed
-hours. Completed windows are the default; partial scores require explicit opt-in.
+Owner-only Administration tools show collection heartbeats, schedule state and
+accuracy comparisons with persistence on identical observed hours. Public
+visitors see the map, readings and forecasts without these diagnostics. Completed windows are the default; partial scores require explicit opt-in.
 Forecast protocols remain separate. See [FUNCTIONAL_ROADMAP.md](../FUNCTIONAL_ROADMAP.md)
 for the remaining operational and scientific work.
 

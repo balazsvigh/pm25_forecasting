@@ -60,7 +60,7 @@ async function main(){
  reports.push('PASS Measurement age overrides fresh-fetch label; request failure clears stale UI; retry recovers');
  $('show-history').click();assert($('live-panel').hidden && !$('history-panel').hidden,'Historical view did not restore');
  await until(()=>$('hourly-rows').children.length===24,'historical table');
- assert(doc.querySelector('.unavailable').textContent==='Unavailable','Probabilities fabricated');$('show-live').click();
+ assert(!doc.querySelector('.unavailable')&&doc.querySelector('.historical-metrics').children.length===2,'Empty probability card leaked into interface');$('show-live').click();
  for(const width of [390,800,1300]){frame.width=width;await new Promise(r=>setTimeout(r,80));assert(doc.documentElement.scrollWidth<=doc.documentElement.clientWidth+1,`Overflow at ${width}`);}
  reports.push('PASS Historical view preserved, probabilities unavailable, live layouts fit 390/800/1300 pixels');
 }

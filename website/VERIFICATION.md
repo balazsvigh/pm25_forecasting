@@ -155,3 +155,16 @@ pass. Desktop screenshot inspected: borders/cities render in street tiles,
 clusters replace the many-station clutter, stale groups remain grey. Only visible
 tiles are browser-requested with standard caching and origin referrer policy.
 No model/training/inference protocol or cloud schedule change.
+
+
+## Public interface cleanup —2026-12-04
+
+12 anonymous-browser groups pass: owner/operations UI hidden, maintenance API
+requests absent, assignment/model/debug text excluded from visible copy, update
+time/summary/caveat retained, forecast timeline and historical data functional,
+no overflow390/800/1300px. All20 owner functional and33 historical groups pass;
+9 Node files and3 Python packaging tests also pass. User-facing probability
+placeholder removed; data contract still rejects fabricated probabilities.
+Administration remains owner-only and collapsed. Public access and backend
+write authorization unchanged. The source archive/earlier course ZIP remains a
+previous snapshot; current Site version is in hosted/deployment.json.
