@@ -6,7 +6,17 @@ Beadás: 2026. december 4.
 1. A dokumentáció: Vigh_Balazs_PM25_Atlas.pdf
    Szerkeszthető/böngészhető változat: dokumentacio.html.
 
-2. Történeti webes bemutató:
+2. Nyilvános élő bemutató:
+   https://pm25-atlas-live.vigh2003.chatgpt.site/?view=forecast&station=DEBB044
+   Megtekintéshez nem kell belépni. Új futást a tulajdonos indíthat.
+
+   Teljes helyi élő mód (Node 22+ és internet kell):
+       python3 bemutato.py --live
+   Windows: py -3 bemutato.py --live
+   EEA-mérések, időjárás és a rögzített AI-modell; helyi adatok a szerver
+   leállításakor törlődnek. Tanítás és külön modellletöltés nem szükséges.
+
+   Történeti tartalékbemutató:
    A teljes ZIP-et csomagold ki, majd a csomag könyvtárában futtasd:
        python3 bemutato.py
    Windows alatt:
@@ -32,14 +42,15 @@ Beadás: 2026. december 4.
    SHA256SUMS.txt – a csomag fájljainak ellenőrzőösszegei.
 
 5. Korábban közzétett alkalmazás:
-   https://pm25-atlas-live.almondslug8.chatgpt.site
-   Sites/Cloudflare tárhely, egyedi hozzáférési szabályokkal.
-   2026. december 4-én az oldal aktívként szerepelt, a két automatikus
+   https://pm25-atlas-live.vigh2003.chatgpt.site
+   Sites/Cloudflare tárhely, nyilvános olvasással, védett módosító végpontokkal.
+   2026. december 4-én a nyilvános működést ellenőriztük, a két automatikus
    frissítési feladat szünetelt. Az októberi élőadat-audit nem mai mérés.
    Az oktató hozzáférésétől függetlenül a helyi bemutató kipróbálható.
 
 A csomag nem tartalmaz hitelesítő adatokat, teljes tanítóadatokat, modell-
-checkpointokat vagy virtuális környezetet. A webes demonstrációhoz ezek
-nem szükségesek; a teljes tanítás reprodukálásához külön szükségesek.
+checkpointokat vagy virtuális környezetet. A csomag az élő futtatáshoz
+exportált rögzített JavaScript-modellt tartalmazza. A teljes tanítás
+reprodukálásához az eredeti adatok és környezet külön szükséges.
 Az EEA, Open-Meteo, OpenStreetMap és EOX forrásokra/attribúciókra vonatkozó
 megjegyzések a forráskód website/ és operational/ dokumentumaiban szerepelnek.

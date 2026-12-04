@@ -60,7 +60,7 @@ readiness, and `hosted/.openai/hosting.json` for the retained Sites project ID.
   Three of the eight demo stations had no current API feed at the initial audit;
   they stay explicitly unavailable. The site never substitutes gridded forecasts.
 - Historical forecasts keeps the 24 saved forecasts separate from current data.
-  Our TCN is not yet issuing live forecasts; probabilities remain unavailable.
+  The live backend can issue experimental current-hour TCN forecasts; probabilities remain unavailable.
 - Inspect chart hours by pointer or keyboard-operated slider. The data table
   provides all 24 values, and the JSON download preserves the source export.
 - Forecasts are green; later observed measurements are dashed purple. Missing
@@ -153,3 +153,13 @@ for the remaining operational and scientific work.
 Development-only functional checks: run the hosted preview with `--checks`, then
 open `/__checks__/functional-browser-checks.html`. The harness is excluded from
 the production bundle. Browser test metrics are never written to production.
+
+## Public W2 demonstration —2026-12-04
+
+https://pm25-atlas-live.vigh2003.chatgpt.site/ is public for reading. Fresh
+forecast generation, weather upload, job/evaluation/schedule writes require
+the Sites-authenticated owner or X-PM25-Update-Key. Production owner identity
+and updater key are native runtime secrets, never public assets. Local preview
+authorizes writes only with explicit loopback configuration. Both cloud tasks
+remain paused. The hand-in live mode is self-contained and keeps temporary
+records only until the local process stops.

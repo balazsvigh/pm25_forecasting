@@ -1,0 +1,23 @@
+2026-12-04 – actual local browser checks; no synthetic values persisted to production.
+
+ALL PASSED
+PASS service status visible
+PASS live mode identified correctly
+PASS existing paused daily task is explicit
+PASS city search filters choices
+PASS empty search is safe
+PASS place saved on device
+PASS saved place removable
+PASS forecast cohort selector and timeline visible
+PASS hour 1 target label
+PASS hour 24 target label
+PASS map values change with forecast hour
+PASS map provenance and missing-forecast semantics explicit
+PASS future averages and peak time visible
+PASS share URL carries extent/source/cohort/hour
+PASS paired TCN/persistence scores rendered
+PASS partial accuracy windows labelled
+PASS elevated detection metrics rendered
+PASS no overflow at 390px
+PASS no overflow at 800px
+PASS no overflow at 1300px

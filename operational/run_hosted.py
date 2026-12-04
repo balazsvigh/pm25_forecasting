@@ -9,7 +9,7 @@ UTC=dt.timezone.utc
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--base-url',default='https://pm25-atlas-live.almondslug8.chatgpt.site')
+    p.add_argument('--base-url',default='https://pm25-atlas-live.vigh2003.chatgpt.site')
     p.add_argument('--mode',choices=['daily','rolling','preissue'],default='daily')
     p.add_argument('--station',action='append',default=[])
     p.add_argument('--maintenance',action='store_true',help='Collect hourly; additionally evaluate latest runs at 10/16 UTC')
@@ -26,7 +26,7 @@ def main():
         a.collect=True
         if dt.datetime.now(UTC).hour in (10,16):a.evaluate=True;a.recent_evaluation=True
     base=a.base_url.rstrip('/');parsed=urllib.parse.urlsplit(base)
-    if parsed.scheme!='https' or parsed.hostname!='pm25-atlas-live.almondslug8.chatgpt.site' or parsed.path not in ('','/') or parsed.port is not None or parsed.username or parsed.query or parsed.fragment:p.error('Only the configured private Site origin is allowed')
+    if parsed.scheme!='https' or parsed.hostname not in ('pm25-atlas-live.vigh2003.chatgpt.site','pm25-atlas-live.almondslug8.chatgpt.site') or parsed.path not in ('','/') or parsed.port is not None or parsed.username or parsed.query or parsed.fragment:p.error('Only the configured private Site origin is allowed')
     token=os.environ.get('PM25_SITE_SERVICE_TOKEN') or getpass.getpass('Site service access (hidden): ')
     if not token:p.error('Supported Site service access required')
     class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -36,7 +36,7 @@ def main():
         if not path.startswith('/api/'):raise ValueError('Same-site API paths only')
         for attempt in range(2):
             try:
-                req=urllib.request.Request(base+path,method=method,data=json.dumps(payload).encode() if payload is not None else None,headers={'OAI-Sites-Authorization':'Bearer '+token,**({'Content-Type':'application/json'} if payload is not None else {})})
+                req=urllib.request.Request(base+path,method=method,data=json.dumps(payload).encode() if payload is not None else None,headers={'OAI-Sites-Authorization':'Bearer '+token,'User-Agent':'PM25-Atlas-Research/1.0',**({'X-PM25-Update-Key':os.environ['PM25_UPDATE_KEY']}if os.environ.get('PM25_UPDATE_KEY')else{}),**({'Content-Type':'application/json'} if payload is not None else {})})
                 with opener.open(req,timeout=90) as res:
                     body=res.read(2*1024*1024+1)
                     if len(body)>2*1024*1024:raise ValueError('Response limit exceeded')

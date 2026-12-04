@@ -1,0 +1,241 @@
+{
+  "checked_at_utc": "2026-12-04T10:31:40.150Z",
+  "immutable_readback_verified": true,
+  "input_snapshot_sha256": "0fa0d11e9261e782c9dc8fa15459b7f32eb3104f0dbe06618767a4ce3e79c80c",
+  "measurement": {
+    "start_utc": "2026-12-04T09:00:00.000Z",
+    "end_utc": "2026-12-04T10:00:00.000Z",
+    "pm25": 4.737585,
+    "verification": 3
+  },
+  "forecast": {
+    "schema_version": "1.0.0",
+    "kind": "prospective_experimental_tcn",
+    "operational": false,
+    "model_version": "tcn-static-unweighted-dev-20261010-epoch18-439ae817eeea",
+    "checkpoint_sha256": "439ae817eeea04a6f0d1682937fad9cf8477baf599f3d20cd2ac7016cdf7d4b6",
+    "station": {
+      "station_id": "DEBB044",
+      "country": "DE",
+      "latitude": 51.75659,
+      "longitude": 14.328,
+      "name": "Cottbus, Bahnhofstr.",
+      "site_name": "Bahnhofstr.",
+      "city": "Cottbus",
+      "city_source": "EEA municipality",
+      "municipality": "Cottbus"
+    },
+    "units": "\u00b5g/m\u00b3",
+    "mode": "rolling_experimental",
+    "release_time_utc": null,
+    "nominal_reference_time_utc": "2026-12-04T10:00:00.000Z",
+    "generated_at_utc": "2026-12-04T10:31:37.689Z",
+    "information_available_at_utc": "2026-12-04T10:31:37.689Z",
+    "nominal_issue_delay_seconds": 1897.689,
+    "timing_status": "collected_after_reference_not_an_exact_08_asof_forecast",
+    "weather_status": "source_shifted_not_independently_validated",
+    "readiness": {
+      "ready": true,
+      "reasons": [],
+      "pm25_history_hours": 48,
+      "pm25_age_at_reference_hours": 0,
+      "weather_history_complete_hours": 48,
+      "forecast_weather_complete_hours": 24,
+      "optional_pollutant_hours": [
+        48,
+        47,
+        0
+      ],
+      "pm25_pm10_qc_removed": 0
+    },
+    "probability_status": "not_fitted",
+    "sources": {
+      "air_quality": "EEA UTD/E2a provisional observed pollutants; Validity=1",
+      "weather": "Open-Meteo live forecast and modelled past weather; client-delivered, not ERA5 or fixed-lead previous runs",
+      "weather_url": "https://api.open-meteo.com/v1/forecast",
+      "aq_fetched_at_utc": "2026-12-04T10:31:36.329Z",
+      "weather_fetched_at_utc": "2026-12-04T10:31:35.597Z"
+    },
+    "hours": [
+      {
+        "lead_hour": 1,
+        "target_time_utc": "2026-12-04T11:00:00.000Z",
+        "predicted_pm25": 4.987736701965332,
+        "negative_prediction": false,
+        "exceedance_probability": null
+      },
+      {
+        "lead_hour": 2,
+        "target_time_utc": "2026-12-04T12:00:00.000Z",
+        "predicted_pm25": 5.313390254974365,
+        "negative_prediction": false,
+        "exceedance_probability": null
+      },
+      {
+        "lead_hour": 3,
+        "target_time_utc": "2026-12-04T13:00:00.000Z",
+        "predicted_pm25": 5.896851539611816,
+        "negative_prediction": false,
+        "exceedance_probability": null
+      },
+      {
+        "lead_hour": 4,
+        "target_time_utc": "2026-12-04T14:00:00.000Z",
+        "predicted_pm25": 6.238286972045898,
+        "negative_prediction": false,
+        "exceedance_probability": null
+      },
+      {
+        "lead_hour": 5,
+        "target_time_utc": "2026-12-04T15:00:00.000Z",
+        "predicted_pm25": 7.333694934844971,
+        "negative_prediction": false,
+        "exceedance_probability": null
+      },
+      {
+        "lead_hour": 6,
+        "target_time_utc": "2026-12-04T16:00:00.000Z",
+        "predicted_pm25": 7.646751403808594,
+        "negative_prediction": false,
+        "exceedance_probability": null
+      },
+      {
+        "lead_hour": 7,
+        "target_time_utc": "2026-12-04T17:00:00.000Z",
+        "predicted_pm25": 8.173498153686523,
+        "negative_prediction": false,
+        "exceedance_probability": null
+      },
+      {
+        "lead_hour": 8,
+        "target_time_utc": "2026-12-04T18:00:00.000Z",
+        "predicted_pm25": 8.374866485595703,
+        "negative_prediction": false,
+        "exceedance_probability": null
+      },
+      {
+        "lead_hour": 9,
+        "target_time_utc": "2026-12-04T19:00:00.000Z",
+        "predicted_pm25": 10.186761856079102,
+        "negative_prediction": false,
+        "exceedance_probability": null
+      },
+      {
+        "lead_hour": 10,
+        "target_time_utc": "2026-12-04T20:00:00.000Z",
+        "predicted_pm25": 11.093998908996582,
+        "negative_prediction": false,
+        "exceedance_probability": null
+      },
+      {
+        "lead_hour": 11,
+        "target_time_utc": "2026-12-04T21:00:00.000Z",
+        "predicted_pm25": 12.204275131225586,
+        "negative_prediction": false,
+        "exceedance_probability": null
+      },
+      {
+        "lead_hour": 12,
+        "target_time_utc": "2026-12-04T22:00:00.000Z",
+        "predicted_pm25": 12.8863525390625,
+        "negative_prediction": false,
+        "exceedance_probability": null
+      },
+      {
+        "lead_hour": 13,
+        "target_time_utc": "2026-12-04T23:00:00.000Z",
+        "predicted_pm25": 13.949376106262207,
+        "negative_prediction": false,
+        "exceedance_probability": null
+      },
+      {
+        "lead_hour": 14,
+        "target_time_utc": "2026-12-05T00:00:00.000Z",
+        "predicted_pm25": 14.122757911682129,
+        "negative_prediction": false,
+        "exceedance_probability": null
+      },
+      {
+        "lead_hour": 15,
+        "target_time_utc": "2026-12-05T01:00:00.000Z",
+        "predicted_pm25": 14.411017417907715,
+        "negative_prediction": false,
+        "exceedance_probability": null
+      },
+      {
+        "lead_hour": 16,
+        "target_time_utc": "2026-12-05T02:00:00.000Z",
+        "predicted_pm25": 14.358786582946777,
+        "negative_prediction": false,
+        "exceedance_probability": null
+      },
+      {
+        "lead_hour": 17,
+        "target_time_utc": "2026-12-05T03:00:00.000Z",
+        "predicted_pm25": 15.287890434265137,
+        "negative_prediction": false,
+        "exceedance_probability": null
+      },
+      {
+        "lead_hour": 18,
+        "target_time_utc": "2026-12-05T04:00:00.000Z",
+        "predicted_pm25": 14.602201461791992,
+        "negative_prediction": false,
+        "exceedance_probability": null
+      },
+      {
+        "lead_hour": 19,
+        "target_time_utc": "2026-12-05T05:00:00.000Z",
+        "predicted_pm25": 14.243448257446289,
+        "negative_prediction": false,
+        "exceedance_probability": null
+      },
+      {
+        "lead_hour": 20,
+        "target_time_utc": "2026-12-05T06:00:00.000Z",
+        "predicted_pm25": 13.803778648376465,
+        "negative_prediction": false,
+        "exceedance_probability": null
+      },
+      {
+        "lead_hour": 21,
+        "target_time_utc": "2026-12-05T07:00:00.000Z",
+        "predicted_pm25": 13.773106575012207,
+        "negative_prediction": false,
+        "exceedance_probability": null
+      },
+      {
+        "lead_hour": 22,
+        "target_time_utc": "2026-12-05T08:00:00.000Z",
+        "predicted_pm25": 13.742606163024902,
+        "negative_prediction": false,
+        "exceedance_probability": null
+      },
+      {
+        "lead_hour": 23,
+        "target_time_utc": "2026-12-05T09:00:00.000Z",
+        "predicted_pm25": 13.548173904418945,
+        "negative_prediction": false,
+        "exceedance_probability": null
+      },
+      {
+        "lead_hour": 24,
+        "target_time_utc": "2026-12-05T10:00:00.000Z",
+        "predicted_pm25": 13.663848876953125,
+        "negative_prediction": false,
+        "exceedance_probability": null
+      }
+    ],
+    "status": "issued",
+    "target_start_utc": "2026-12-04T11:00:00.000Z",
+    "target_end_utc": "2026-12-05T10:00:00.000Z",
+    "negative_predictions": 0,
+    "latest_observation": {
+      "pm25": 4.737585,
+      "end_utc": "2026-12-04T10:00:00.000Z"
+    },
+    "input_snapshot_key": "forecasts/tcn-static-unweighted-dev-20261010-epoch18-439ae817eeea/DEBB044/rolling/2026-12-04T10:00:00.000Z.json",
+    "run_key": "forecasts/tcn-static-unweighted-dev-20261010-epoch18-439ae817eeea/DEBB044/rolling/2026-12-04T10:00:00.000Z.json",
+    "processing_seconds": 1.265
+  }
+}

@@ -9,7 +9,7 @@ Vigh Balázs, **Alkalmazott mesterséges intelligencia a gyakorlatban**:
 [portable-demo instructions](submission/2026-12-04/UTMUTATO.txt).
 The submission includes a historical demo, selected unchanged evidence and a
 Git bundle. `submission/2026-12-04/package_submission.py` builds the ZIP from a
-clean committed revision. Large research data/weights and credentials are excluded.
+clean committed revision. Large research arrays, original PyTorch checkpoints and credentials are excluded; the portable live demo includes a frozen inference export.
 Current checks and access/schedule states are recorded in
 [ellenorzes.json](submission/2026-12-04/ellenorzes.json); October operational
 measurements remain explicitly dated historical evidence.
@@ -58,7 +58,7 @@ unavailable historical revisions or backdate author/commit timestamps. See
 
 ## Live station network, experimental forecasts and prepared calibration
 
-The private hosted [PM2.5 Atlas website](https://pm25-atlas-live.almondslug8.chatgpt.site)
+The public [PM2.5 Atlas website](https://pm25-atlas-live.vigh2003.chatgpt.site)
 includes a street map with numbered station groups, latest provisional EEA measurements, and a
 separate historical forecast explorer. City names/borders come from the basemap; circles show station values or group means
 with PM2.5 colours and recent/total support. Missing/stale/error data is grey.
@@ -90,3 +90,8 @@ historical fixture and frontend data contract are in
 probabilities explicit and historical results separate from live forecasts.
 
 See [functional priorities](FUNCTIONAL_ROADMAP.md) for network-wide measurement refresh, forecast-hour playback, monitoring and prospective validation.
+
+The final W2 hand-in includes `python3 bemutato.py --live` (Node22+, internet)
+for local live observations/weather/frozen inference and a Python-only historical
+fallback. Public hosted reads need no login; mutations require the owner or a
+server-configured update key. See `operational/public_demo_audit_20261204.json`.

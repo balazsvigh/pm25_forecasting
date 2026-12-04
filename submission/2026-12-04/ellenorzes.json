@@ -9,10 +9,10 @@
   "new_training": false,
   "new_historical_downloads": false,
   "site": {
-    "url": "https://pm25-atlas-live.almondslug8.chatgpt.site",
+    "url": "https://pm25-atlas-live.vigh2003.chatgpt.site",
     "status": "active",
-    "access_mode": "custom",
-    "access_note": "Custom access; public evaluator access is not assumed",
+    "access_mode": "public",
+    "access_note": "Anonymous read verified; owner or authorized updater required for mutations",
     "schedules": [
       {
         "id": "Automation_744072ab7d7881919ae3433811ce464a",
@@ -27,8 +27,8 @@
         "timezone": "Etc/UTC"
       }
     ],
-    "actions": "Metadata read only; sharing and schedule states preserved",
-    "runtime_health_verified_today": false
+    "actions": "Audience changed to public at user request after server-side write protection was deployed; schedule pause states preserved",
+    "runtime_health_verified_today": true
   },
   "validation": {
     "python_packaging_tests": 3,
@@ -42,18 +42,38 @@
       "forecasts": 24,
       "unchanged": true
     },
-    "screenshot": "kepek/historikus_bemutato.png",
-    "screenshot_kind": "Real local historical demo; no live readings or simulated data",
+    "screenshot": "kepek/nyilvanos_elo_bemutato.png",
+    "screenshot_kind": "Real anonymous public browser; current measurements and freshly issued AI forecast",
     "pdf_pages": 5,
-    "pdf_unicode_and_page_boundaries": "verified"
+    "pdf_unicode_and_page_boundaries": "verified",
+    "node_test_files": 9,
+    "node_result": "passed",
+    "functional_browser_groups": 20,
+    "functional_browser_result": "passed",
+    "public_read_access": "verified",
+    "anonymous_and_forged_identity_writes": "denied",
+    "current_measurement": "Cottbus2026-12-04T10:00UTC4.737585ug/m3",
+    "fresh_forecast_targets": [
+      "2026-12-04T11:00:00.000Z",
+      "2026-12-05T10:00:00.000Z"
+    ],
+    "immutable_readback_verified": true,
+    "network_refresh": {
+      "total": 298,
+      "attempted": 298,
+      "unavailable": 103,
+      "recent": 194,
+      "stale": 1
+    },
+    "network_readbacks_verified": 298
   },
   "evidence_date_note": "The operational audit remains dated 2026-10-23; its measurements and partial scores are not represented as current data.",
   "repository": {
     "remote": "none configured",
     "handoff": "Git bundle containing committed source and actual history",
-    "large_artifacts": "Ignored arrays, weights, environments and credentials excluded"
+    "large_artifacts": "Original training arrays/checkpoints/envs/credentials excluded; compiled frozen inference export included in portable live demo"
   },
-  "scope": "Submission documentation and portable historical demonstration; no website source, model or scientific output changes.",
+  "scope": "UI polish; public read access with protected mutations; real current measurement/forecast verification; one-off network collection; portable live/historical demos. No training or historical dataset download.",
   "official_task_title": "Levegőminőség-előrejelző",
   "assignment_text": "Az alkalmazás nyílt levegőminőségi mérőállomások, meteorológiai szolgáltatások és történeti szennyezettségi adatok felhasználásával épül. A weboldal térképen mutatja az aktuális állapotot, és mesterséges intelligenciával előrejelzi a következő órák levegőminőségét."
 }

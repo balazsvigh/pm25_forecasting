@@ -22,18 +22,18 @@
 <h2>A megoldás körülményei</h2>
 <p>A projekt célja egy olyan rendszer elkészítése volt, amely európai mérőállomások PM2.5-koncentrációját a következő 24 órára előrejelzi, és az eredményeket érthető térképes felületen mutatja be. A napi referencia-időpont 08:00 UTC, a célidőszak 09:00-tól a következő nap 08:00-ig tart. A modell 48 órányi légszennyezettségi és meteorológiai előzményt, időjárás-előrejelzést és állomásjellemzőket használ. Az adatforrások az Európai Környezetvédelmi Ügynökség (EEA) és az Open-Meteo.</p>
 <p>A fejlesztés kutatási és alkalmazásfejlesztési szakaszból állt. Először az adatok elérhetőségét, hiányait és az összehasonlítható modellértékelést kellett rendezni; ezután készült el a webes felület és az élő adatokat fogadó háttérrendszer. A munkát egy korlátozott memóriájú WSL/Linux környezet és egy NVIDIA MX350 GPU adottságaihoz kellett igazítani. A ChatGPT/Codex kódot, teszteket és elemző eszközöket készített; a célokat, a funkciókkal kapcsolatos döntéseket és a visszajelzéseket én adtam, a korábbi tanítások eredményeit futási naplók rögzítik.</p>
-<p>Elkészült az adatelőkészítés, a TCN-alapú előrejelzés, a kontrollált modell-összehasonlítás, valamint a kereshető, nagyítható térképes webalkalmazás. A felület kezeli a hiányzó adatokat, elkülöníti a méréseket és az előrejelzéseket, és megjeleníti a szolgáltatás állapotát. A projekt működő kutatási prototípus: az éles időjárási adatforrás eltér a tanításnál használttól, a folyamatos automatikus működés és a hosszú távú élő pontosság további ellenőrzést igényel. A beadáshoz új tanítás és történeti adatletöltés nélkül reprodukálható bemutató készült.</p>
+<p>Elkészült az adatelőkészítés, a TCN-alapú előrejelzés, a kontrollált modell-összehasonlítás, valamint a kereshető, nagyítható térképes webalkalmazás. A felület kezeli a hiányzó adatokat, elkülöníti a méréseket és az előrejelzéseket, és megjeleníti a szolgáltatás állapotát. A projekt működő kutatási prototípus: az éles időjárási adatforrás eltér a tanításnál használttól, a folyamatos automatikus működés és a hosszú távú élő pontosság további ellenőrzést igényel. A beadás előtt friss mérésből és időjárásból új, visszaellenőrzött előrejelzés is készült; új tanításra nem volt szükség.</p>
 <div class="flow"><div>EEA + időjárás<br>adatellenőrzés, maszkok</div><div>Rögzített TCN<br>24 órás előrejelzés</div><div>Térkép és grafikon<br>átlátható állapotok</div></div>
 <p class="small"><strong>Technológiák:</strong> Python, PyTorch, NumPy; HTML, CSS, JavaScript; Cloudflare Worker és R2 tárhely a Sites szolgáltatáson keresztül; Git.</p>
 <div class="footer">Vigh Balázs · W2 · PM2.5 Atlas · A dokumentum a meglevő kódra, eredményekre és külön megjelölt dátumú ellenőrzésekre épül.</div>
 </section>
 
 <section class="page">
-<h2>A működő webalkalmazás</h2>
-<img class="screenshot" src="kepek/historikus_bemutato.png" alt="A helyi történeti bemutató: Cottbus állomás, 2025. november 15.; térkép, előrejelzési görbe és később mért értékek.">
-<p class="caption">Valódi képernyőkép a 2026. december 4-én helyben futtatott történeti bemutatóról. A példa Cottbus 2025. november 15-i előrejelzését és későbbi méréseit mutatja. A térképen a szürke jelek a jelenlegi mérés hiányát jelzik; a jobb oldali görbe ettől független, archivált eredmény.</p>
-<p><strong>Funkciók:</strong> utcatérkép határokkal és városnevekkel, választható műholdas vagy koordinátás háttér, nagyítás és állomáscsoportok; városkeresés, mentett helyek, megosztható nézet; óránkénti grafikon, adattábla és JSON-letöltés. A kis csomag 8 állomás 24 történeti előrejelzését tartalmazza.</p>
-<p class="small">A teljes háttérrendszer katalógusa 298 tanított állomásra terjed ki. A hozzá tartozó kísérleti előrejelzési térkép +1–24 órás időcsúszkát, mérésfrissítést és pontossági kimutatásokat is kezel. Ezekhez élő háttérszolgáltatás szükséges.</p>
+<h2>A nyilvános, élő webalkalmazás</h2>
+<img class="screenshot" src="kepek/nyilvanos_elo_bemutato.png" alt="A nyilvános PM2.5 Atlas: mai állomásmérések és Cottbus 24 órás AI-előrejelzése, 6/24 órás átlagokkal és várható maximummal.">
+<p class="caption">Valódi, bejelentkezés nélkül készített képernyőkép 2026. december 4-én a nyilvános oldalról. A térképen állomásmérések, a jobb oldalon Cottbus frissen készített AI-előrejelzése látható. A két adatréteg külön szerepel; a szürke állomásokra nincs megfelelően friss mérés.</p>
+<p><strong>Funkciók:</strong> utcatérkép határokkal és városnevekkel, választható műholdas vagy koordinátás háttér, nagyítás és állomáscsoportok; városkeresés, mentett helyek, megosztható nézet; óránkénti grafikon, adattábla és JSON-letöltés. A nyilvános bemutató külön tulajdonosi jogosultságot kér az új előrejelzések létrehozásához; a megtekintéshez nem kell bejelentkezni.</p>
+<p class="small">A katalógus 298 tanított állomást tartalmaz. A mai egyszeri frissítés 194 friss, 1 régi és 103 elérhetetlen állapotot adott, kérési hiba nélkül. A Cottbus-előrejelzés célórái: december 4. 11:00 UTC – december 5. 10:00 UTC. Ez az ellenőrzés a működést igazolja; a még jövőbeli célórák pontosságát nem.</p>
 </section>
 
 <section class="page">
@@ -76,32 +76,31 @@
 
 <section class="page compact">
 <h2>Bizonyítékok és kipróbálás</h2>
-<h3>A beadási csomag tartalma</h3>
-<table><thead><tr><th>Fájl / könyvtár</th><th>Szerep</th></tr></thead><tbody>
-<tr><td><code>Vigh_Balazs_PM25_Atlas.pdf</code></td><td>Ez a dokumentáció, képernyőképpel és tanulságokkal.</td></tr>
-<tr><td><code>dokumentacio.html</code>, <code>kepek/</code></td><td>A dokumentum böngészhető, szerkeszthető változata és a valódi képernyőkép.</td></tr>
-<tr><td><code>demo/</code>, <code>bemutato.py</code></td><td>Kis történeti webes bemutató. Python 3, böngésző; nincs modellbetöltés vagy tanítás.</td></tr>
-<tr><td><code>pm25_forecasting.bundle</code></td><td>Hordozható Git-repozitórium a commitokkal. Nyilvános GitHub-cím nincs létrehozva.</td></tr>
-<tr><td><code>bizonyitekok/</code>, <code>ellenorzes.json</code></td><td>Változatlan korábbi riportok, dátumozott üzemeltetési auditok és a beadáskori ellenőrzés.</td></tr>
+<p><strong>Nyilvános alkalmazás, bejelentkezés nélkül:</strong><br><a href="https://pm25-atlas-live.vigh2003.chatgpt.site/?view=forecast&amp;station=DEBB044">https://pm25-atlas-live.vigh2003.chatgpt.site</a></p>
+<p>Válassz várost, nézd meg a legutóbbi mérés időpontját, majd az <em>Experimental forecast</em> nézetben a jövőbeli görbét. Cottbus friss előrejelzése a beadáskori bemutatópélda. A térkép <em>Forecast timeline</em> módja óránként léptethető. A tulajdonos bejelentkezve új futást is indíthat; a nyilvános mód megtekintésre szolgál.</p>
+<table><thead><tr><th>A ZIP tartalma</th><th>Szerep</th></tr></thead><tbody>
+<tr><td><code>Vigh_Balazs_PM25_Atlas.pdf</code>, HTML, képek</td><td>Dokumentáció, promptok, tanulságok, valódi képernyőképek.</td></tr>
+<tr><td><code>live/</code>, <code>bemutato.py</code></td><td>Helyben futó teljes élő mód: EEA, időjárás és rögzített AI-modell. Node 22+ és internet kell.</td></tr>
+<tr><td><code>demo/</code></td><td>Pythonos történeti tartalék: 8 állomás, 24 korábbi előrejelzés; internet nélkül is használható koordinátatérképpel.</td></tr>
+<tr><td><code>pm25_forecasting.bundle</code></td><td>Klónozható Git-repozitórium a forrással és előzményekkel.</td></tr>
+<tr><td><code>bizonyitekok/</code>, <code>ellenorzes.json</code></td><td>Dátumozott offline/élő riportok és mai ellenőrzések; a csomagban SHA256-ellenőrzőösszegek.</td></tr>
 </tbody></table>
-<h3>Gyors bemutató – körülbelül 3 perc</h3>
-<p>A ZIP kicsomagolása után a csomag könyvtárában:</p>
-<pre>python3 bemutato.py
-# Windows alatt: py -3 bemutato.py</pre>
-<p>Nyisd meg a kiírt <code>http://127.0.0.1:8765/</code> címet. Válassz országot, állomást és dátumot; vizsgáld meg a grafikont az óracsúszkával, majd nyisd le az órás táblát vagy töltsd le a JSON-t. Próbáld ki a keresést és a térkép nagyítását. Internet nélkül válaszd az <em>Offline coordinates</em> térképréteget. Leállítás: Ctrl+C.</p>
-<p>A teljes forrás és a Git-előzmények megnyitása:</p>
+<h3>Helyi indítás a kicsomagolt ZIP könyvtárában</h3>
+<pre>python3 bemutato.py --live   # Node 22+ és internet
+python3 bemutato.py          # történeti mód, csak Python 3
+# Windows alatt python3 helyett: py -3</pre>
+<p>A kiírt <code>http://127.0.0.1:8765/</code> címet nyisd meg. Az élő helyi mód böngészőből új előrejelzést is készít; ideiglenes eredményei leállításkor törlődnek. Leállítás: Ctrl+C. A teljes forrás megnyitása és az alapellenőrzés:</p>
 <pre>git clone pm25_forecasting.bundle pm25_forecasting
 cd pm25_forecasting
-python3 -m unittest tests.test_website
-python3 website/build.py --serve</pre>
-<h3>Ellenőrzött állapot és korlátok</h3>
+python3 -m unittest tests.test_website</pre>
+<h3>Mit ellenőriztem, és mi maradt korlát?</h3>
 <ul>
-<li><strong>2026. december 4.:</strong> újracsomagolt történeti bemutató, 3 sikeres Python-csomagolási teszt és a böngészős történeti ellenőrzés eredménye a mellékelt <code>ellenorzes.json</code> fájlban.</li>
-<li><strong>2026. október 23-i audit:</strong> 298 állomásból 224 friss, 2 régi, 71 elérhetetlen és 1 forráshibás állapot. A 225 kiértékelt előrejelzés mind részleges időablakú volt; a pillanatképben nincs lezárt 24 órás élő pontossági eredmény.</li>
-<li><strong>Mai Sites-metaadat:</strong> az oldal aktív, egyedi hozzáférési szabályokkal. A napi előrejelzési és az órás mérésfrissítési feladat egyaránt szünetel. Ezeket a beadás előkészítése nem kapcsolta vissza.</li>
-<li>A valószínűségek nincsenek kalibrálva; a helyi bemutató nem frissít élő adatokat. A teljes modell újratanításához vagy élő futtatásához külön adatok, súlyok és környezet szükséges, ezek nem részei a kis csomagnak.</li>
+<li>Mai ellenőrzés: valódi friss mérés és 24 órás előrejelzés, a mentett bemenet/kimenet visszaolvasása; 298 mérési állapot visszaellenőrizve. Névtelen olvasás működik; a módosító kérések és a hamisított felhasználói fejléc elutasítva.</li>
+<li>A 9 Node-tesztfájl, 3 Python-csomagolási teszt, 33 történeti és 20 funkcionális böngészős ellenőrzés sikeres. A részleteket és a dátumokat az <code>ellenorzes.json</code> és a mellékelt riportok rögzítik.</li>
+<li>A két ütemezés szünetel: a bemutató nem igazol felügyelet nélküli, folyamatos szolgáltatást. A friss pont-előrejelzés nem pontossági vagy bizonytalansági garancia; a valószínűségek nincsenek kalibrálva.</li>
+<li>A csomag tartalmazza a futtatáshoz exportált, rögzített modellt; az eredeti PyTorch-checkpointok, nagy tanítóadatok és hitelesítő adatok nem részei. A teljes újratanítás külön környezetet igényel.</li>
 </ul>
-<p><strong>Korábban közzétett alkalmazás:</strong><br><a href="https://pm25-atlas-live.almondslug8.chatgpt.site">https://pm25-atlas-live.almondslug8.chatgpt.site</a><br><span class="small">Sites/Cloudflare telepítés; Vercel nem szükséges hozzá. A link bejelentkezést és megfelelő hozzáférést igényelhet, ezért az értékeléshez a helyi bemutató önállóan használható.</span></p>
+<p class="small">Telepítés: Sites/Cloudflare; Vercel nem szükséges. A korábbi októberi auditok történeti bizonyítékok. A mai friss előrejelzés még nem független, lezárt 24 órás pontossági mérés.</p>
 </section>
 </body>
 </html>

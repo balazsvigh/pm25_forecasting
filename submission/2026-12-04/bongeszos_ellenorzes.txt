@@ -1,4 +1,4 @@
-Mai futtatás: 2026-12-04, helyi Microsoft Edge böngésző; történeti ellenőrzőharness.
+2026-12-04 – actual local browser checks; no synthetic values persisted to production.
 
 PASS Missing values break curves; zero and negative values stay visible
 PASS UTC formatting ignores local timezone and handles next day

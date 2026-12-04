@@ -1,7 +1,7 @@
 import {validateGrid,forecastReadings,searchStations,restoreView} from './forecast-data.js';
 import {startNetworkPanels,protocolName} from './network-view.js';
 import {clusterStations,summarizeReadings,zoomToGroup,mapPointBand} from './map-clusters.js';
-import {selectProspectiveStation,setProspectiveMode} from './prospective-view.js';
+import {selectProspectiveStation,setProspectiveMode,configureProspectiveAccess} from './prospective-view.js';
 import {countryName, displayName, cityName, dateLabel, timeLabel, numberLabel, mean, mercatorY, project, fitView, linePath, validateForecast} from './data.js';
 import {renderBasemap,wireMapNavigation,zoomView} from './satellite.js';
 import {selectLiveStation,setLiveMode} from './live-view.js';
@@ -21,7 +21,7 @@ function svg(tag, attrs={}, content) {
 function option(value, label) { const node = document.createElement('option'); node.value = value; node.textContent = label; return node; }
 async function getJSON(url) {
   const response = await fetch(url, {cache:'no-cache'});
-  if (!response.ok) throw new Error(`Could not load the historical archive (HTTP ${response.status}).`);
+  if (!response.ok) throw new Error(`Data could not be loaded (HTTP ${response.status}).`);
   return response.json();
 }
 function showError(error) {
@@ -49,7 +49,7 @@ async function loadMapCatalog(preferred){
   const result=await getJSON('/api/forecast-catalog'),cohorts=result.cohorts;
   $('map-cohort').replaceChildren(...cohorts.map(c=>option(c.cohort_id,`${dateLabel(c.reference_time_utc)} ${timeLabel(c.reference_time_utc)} · ${protocolName(c.mode)}${c.finalized?'':' · partial network'}`)));
   if(!cohorts.length){$('map-forecast-note').textContent='No released forecast cohorts are indexed yet.';$('map-lead').disabled=true;state.forecastPoints=new Map();paintReadings();return;}
-  const chosen=cohorts.find(c=>c.cohort_id===preferred)||cohorts.find(c=>c.finalized)||cohorts[0];$('map-cohort').value=chosen.cohort_id;await loadMapGrid(chosen.cohort_id);
+  const chosen=cohorts.find(c=>c.cohort_id===preferred)||cohorts.find(c=>Date.parse(c.reference_time_utc)+24*3600000>Date.now())||cohorts[0];$('map-cohort').value=chosen.cohort_id;await loadMapGrid(chosen.cohort_id);
 }
 async function loadMapGrid(cohort){
   const request=++state.forecastRequest;state.forecastGrid=null;state.forecastPoints=new Map();$('map-forecast-note').textContent='Loading matching issue-time forecasts…';paintReadings();
@@ -259,13 +259,18 @@ async function boot() {
     const config = await getJSON(new URL('./config.json',import.meta.url));
     const places = await getJSON(new URL('./places.json',import.meta.url));
     state.manifest = manifest; state.stations = catalog.stations.map(s=>{if(!places.stations[s.station_id]?.city)throw new Error('Missing reviewed city label');return {...s,...places.stations[s.station_id]};});state.liveAPI=!!config.live_api;if(state.liveAPI){const live=await getJSON('/api/stations');state.stations=live.stations;state.mapModelVersion=live.model_version;}$('refresh-map').disabled=!state.liveAPI;$('show-forecast').disabled=!state.liveAPI;
+    let canGenerate=false;if(state.liveAPI){try{canGenerate=(await getJSON('/api/session')).can_write===true;}catch{}}
+    configureProspectiveAccess(canGenerate);$('show-live').disabled=!state.liveAPI;
+    $('runtime-mode-title').textContent=state.liveAPI?'Live measurements · experimental AI forecasts':'Historical demonstration · saved forecasts';
+    $('runtime-mode-description').textContent=state.liveAPI?'Check measurement times; missing or delayed readings remain explicit.':'Recorded examples, without live data collection or new forecast generation.';
+    $('runtime-intro').textContent=state.liveAPI?'Select a city to see reported PM2.5 and generate an AI forecast for the next 24 hours. PM2.5 means fine particles smaller than 2.5 micrometres.':'Explore 24 saved forecasts across 8 stations. Select a place and issue date to compare the AI curve with later observations; no current readings are loaded.';
     $('station-count').textContent = state.stations.length; $('forecast-count').textContent = manifest.forecasts.length;
     $('model-version').textContent = manifest.model_version;
-    $('archive-details').textContent = `${manifest.forecasts.length} historical forecasts · ${state.stations.length} stations · Exported ${dateLabel(manifest.generated_at_utc)}. Schema ${manifest.schema_version}.`;
+    $('archive-details').textContent = `${manifest.forecasts.length} historical forecasts · ${new Set(manifest.forecasts.map(f=>f.station_id)).size} archive stations · Exported ${dateLabel(manifest.generated_at_utc)}. Schema ${manifest.schema_version}.`;
     $('country').replaceChildren(option('all','All countries'), ...[...new Set(state.stations.map(s=>s.country))].sort((a,b)=>countryName(a).localeCompare(countryName(b))).map(code=>option(code,countryName(code))));
     const params = new URLSearchParams(location.search);state.pendingLead=Number(params.get('lead'))||null;
     refreshStations(params.get('station') || 'DEBB044'); refreshDates(params.get('date') || ''); state.view = restoreView(params)||fitView(state.stations);if(['street','satellite','coordinates'].includes(params.get('layer')))$('map-layer').value=params.get('layer');state.cohort=params.get('cohort');
-    renderMap(); $('workspace').hidden = false; selectLiveStation(state.station); selectProspectiveStation(state.station,state.mapMode==='forecast'?state.cohort:null); setLiveMode(params.get('view')==='live'||(config.live_api&&params.get('view')!=='history'));if(params.get('view')==='forecast')setProspectiveMode(true);if(state.liveAPI)refreshMap();await loadForecast();startNetworkPanels(state.liveAPI);renderSavedPlaces();$('map-data').disabled=!state.liveAPI;if(state.liveAPI&&params.get('map')==='forecast'){$('map-data').value='forecast';await changeMapData();}
+    renderMap(); $('workspace').hidden = false; selectLiveStation(state.station); selectProspectiveStation(state.station,state.mapMode==='forecast'?state.cohort:null); setLiveMode(state.liveAPI&&(params.get('view')==='live'||params.get('view')!=='history'));if(state.liveAPI&&params.get('view')==='forecast')setProspectiveMode(true);if(state.liveAPI)refreshMap();await loadForecast();startNetworkPanels(state.liveAPI);renderSavedPlaces();$('map-data').disabled=!state.liveAPI;if(state.liveAPI&&params.get('map')==='forecast'){$('map-data').value='forecast';await changeMapData();}
   } catch (error) { showError(error); }
 }
 $('country').addEventListener('change',()=> { const date = $('issue-date').value; $('station-search').value='';refreshStations(state.station.station_id); refreshDates(date); selectLiveStation(state.station); selectProspectiveStation(state.station,state.mapMode==='forecast'?state.cohort:null); state.view = fitView(filteredStations()); renderMap(); loadForecast(); if(state.liveAPI)refreshMap(); });
@@ -308,3 +313,5 @@ $('save-place').addEventListener('click',()=>savePlaces([...new Set([...savedPla
 $('remove-place').addEventListener('click',()=>savePlaces(savedPlaces().filter(id=>id!==($('saved-places').value||state.station.station_id))));
 $('saved-places').addEventListener('change',()=>{if($('saved-places').value){const station=state.stations.find(s=>s.station_id===$('saved-places').value);if($('country').value!=='all'&&$('country').value!==station.country){$('country').value='all';refreshStations(station.station_id);}selectStation(station.station_id);$('zoom-station').click();}});
 $('share-map').addEventListener('click',()=>{syncViewURL();$('share-url').value=location.href;$('share-url').hidden=false;$('share-url').focus();$('share-url').select();$('place-status').textContent='Copy this URL; it includes the station, map extent, layer and forecast time.';});
+
+document.addEventListener('pm25:forecast-created',async event=>{if(state.mapMode==='forecast'&&event.detail.station_id===state.station?.station_id){try{await loadMapCatalog(event.detail.cohort);}catch(e){$('map-forecast-note').textContent=e.message;}}});

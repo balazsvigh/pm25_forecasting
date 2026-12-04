@@ -35,6 +35,8 @@ async function main() {
   await until(()=>frame.contentDocument?.getElementById('forecast-panel')?.getAttribute('aria-busy')==='false' && frame.contentDocument?.getElementById('hourly-rows')?.children.length===24,'initial forecast');
   const doc=frame.contentDocument, win=frame.contentWindow, get=id=>doc.getElementById(id);
   assert(get('error').hidden,'Initial load error');
+  assert(get('runtime-mode-title').textContent.includes('Historical demonstration'),'Static mode incorrectly labelled live');
+  assert(get('show-live').disabled&&get('show-forecast').disabled,'Static mode exposes nonfunctional live actions');
   assert([...get('map-markers').children].flatMap(n=>n.dataset.members.split('|')).length===catalog.stations.length,'Missing map markers');
   reports.push('PASS Initial load, geographic markers and historical notice');
   for (const item of manifest.forecasts) {

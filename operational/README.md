@@ -1,6 +1,6 @@
 # Prospective live forecasting experiment
 
-The hosted private service can now run the frozen static TCN on CPU for the
+The hosted service can now run the frozen static TCN on CPU for the
 **298 trained station identities**. It does not need a laptop, GPU or retraining.
 The map catalogue is distinct from the immutable eight-station historical demo.
 A discovered feed is not a fresh reading or a guarantee of forecast readiness.
@@ -206,3 +206,25 @@ source receipt crossing08UTC and holds prepared results until08UTC. This path
 is prepared and tested, **not scheduled or certified on time**. The current
 post-reference daily protocol remains separately labelled. Weather source shift
 and prospective skill still require validation; probabilities remain not fitted.
+
+## Public read access and authorized updates —2026-12-04
+
+Canonical Site URL: https://pm25-atlas-live.vigh2003.chatgpt.site/ (returned by
+the native deployment). Anonymous reading is enabled; all API mutations fail
+closed unless Sites supplies the configured owner identity or the caller sends
+the configured X-PM25-Update-Key. Secrets PM25_OWNER_EMAIL and PM25_UPDATE_KEY
+are native server-only runtime values. Do not copy them into files/bundles.
+The CLI reads PM25_UPDATE_KEY from process memory/environment when supplied;
+service bearer access alone does not grant writes after public publication.
+Obtain the key through the owner's secret-management process; do not resume
+paused automations without restoring their authorized updater configuration.
+The CLI uses its own PM25-Atlas-Research/1.0 identity: the default urllib client
+was denied by the edge while the JavaScript client and identified Python
+client succeeded. Redirects remain refused to avoid forwarding credentials.
+
+Real current Cottbus inputs produced24 hours,2026-12-04T11UTC–12-05T10UTC;
+immutable input/output readback verified. All298 measurement checks/readbacks
+completed:194recent,1stale,103unavailable,0request errors. This is coverage/
+execution verification, not prospective skill validation. Both schedules stay
+paused. Public reads and forged-identity/mutation-denial checks are recorded
+in public_demo_audit_20261204.json.

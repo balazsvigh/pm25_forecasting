@@ -1,4 +1,5 @@
 import {refreshObservation,observationNetwork} from './observations.js';
+import {canWrite} from './access.js';
 import {recordJob,serviceStatus} from './jobs.js';
 import {readJSON,updateJSON} from './store.js';
 import {forecastCatalog,forecastGrid,indexForecast,finishCohort} from './forecast-map.js';
@@ -15,6 +16,8 @@ export default {
   async fetch(request,env={}) {
     const url=new URL(request.url);
     try{
+      if(url.pathname==='/api/session')return json({can_write:canWrite(request,env)});
+      if(url.pathname.startsWith('/api/')&&!['GET','HEAD'].includes(request.method)&&!canWrite(request,env))return json({error:'Only the owner or an authorized updater can modify this public demonstration.'},403);
       if(url.pathname==='/api/stations')return json({stations:publicStations,model_version:modelVersion,configured_stations:trainedStations.length,coverage_note:'Trained station catalogue; current reporting and input readiness are checked separately.'});
       if(url.pathname==='/api/health')return json({status:env.BUCKET?'ready':'storage_missing',model_version:modelVersion,stations:trainedStations.length,inference:'frozen_cpu_tcn',forecast_status:'experimental_source_shifted',daily_issue_utc:'08:00',storage:!!env.BUCKET});
       if(url.pathname==='/api/network'){
@@ -42,8 +45,8 @@ export default {
       if(url.pathname==='/api/accuracy')return json(await accuracyDashboard(env.BUCKET,modelVersion,{partial:url.searchParams.get('partial')==='1'}));
       if(url.pathname==='/api/automation')return json({schema_version:'1.0.0',model_version:modelVersion,stations:trainedStations.length,
         title:'PM2.5 network updater and experimental forecasts',window_utc:'08:00–08:45',instructions:[
-          'Use the supported service bearer from Sites get_site for this exact owner-private Site. Never print or persist it; do not change audience.',
-          'For independent hourly measurements run the published client with --collect only, no --run and no weather downloads. It records durable observations and job heartbeats for all298 configured stations, including explicit absent feeds.',
+          'Public reads require no sign-in. Writes require the Sites-authenticated owner or the separately configured X-PM25-Update-Key; a service bearer alone does not grant writes. Never print or persist credentials.',
+          'Both schedules are paused; preserve that state. An authorized updater requires PM25_UPDATE_KEY in process memory. For independent measurements run the published client with --collect only, no --run and no weather downloads. It records durable observations and job heartbeats for all298 configured stations, including explicit absent feeds.',
           'The original daily forecast task is paused; preserve that state unless explicitly resumed by its owner. Pre-issue mode is available07:00–07:55UTC, freezes actual captured inputs and holds forecasts until08UTC; no guarantee of scheduler timeliness.',
           'GET /api/stations, then GET /api/coverage?country=XX once per country. A file discovery is not proof of recent data.',
           'Fetch live weather from the updater execution environment (the hosted provider may return429). Use /api/runner.py, which batches coordinates and uploads fresh weather through POST /api/weather?station=ID before forecasting.',

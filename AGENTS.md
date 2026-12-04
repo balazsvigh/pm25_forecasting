@@ -1852,3 +1852,62 @@ the application name. Existing PM2.5 scope and live-prototype limitations remain
 explicit. Rebuild a fresh W2-named ZIP under ignored csomag_W2/; preserve the
 earlier package as an older snapshot. No model, source data or hosted access/
 schedule changes are authorized by this clarification or performed.
+
+
+## 40. W2 live verification, public read access and final polish —2026-12-04
+
+User requested all five improvements from review and explicitly selected a
+public demonstration. Same retained Site/project now has **public read access**
+at https://pm25-atlas-live.vigh2003.chatgpt.site/ (literal native deployment URL;
+previous almondslug8 origin now redirects). Owner access retained. Both cloud
+automations remain paused; no duplicate, resume or new schedule created.
+
+The original Python probe's403/1010 was a client/edge issue: JavaScript fetch
+and an accurately identified PM25-Atlas-Research/1.0 Python client work with
+supported access. CLI identifies itself and refuses redirects; canonical URL
+updated. Initial whole-network collection stopped on307 during the origin
+change, preserving credential isolation. Restart at canonical URL completed
+all298 attempts/readbacks:194recent,1stale,103unavailable,0request errors.
+
+Real current Cottbus observation2026-12-04T10UTC4.737585ug/m3; frozen TCN
+generated at10:31:37UTC,24 targets11UTC4Dec–10UTC5Dec. Immutable input/output
+readback verified, original model/scalers unchanged, no training or historical
+dataset downloads. `operational/live_forecast_example_20261204.json` retains
+output/provenance hash; raw verification inputs stay ignored runtime artifacts.
+This verifies execution, not prospective skill for future target values.
+
+UI: compact intro, map forward, search before country/site, saved/share controls
+collapsed; explicit static-versus-live notices, disabled nonfunctional static
+actions, expired forecast guidance. New future-only6h/24h averages with support
+and future peak/time; elapsed hours excluded, negative outputs retained/flagged,
+bad timelines refused. Generating a new forecast synchronizes the map cohort.
+
+Public mutations fail closed. Native runtime secrets PM25_OWNER_EMAIL and
+PM25_UPDATE_KEY authorize either trusted Sites owner identity or a separate
+updater header. Service bearer alone supplies no owner identity. No credentials
+in code, bundles, docs or logs. Anonymous reads succeed; all tested anonymous
+mutations and forged owner-identity header denied. `/api/session` exposes only
+a boolean; public viewer can inspect freshly saved forecasts, owner may sign
+in to generate. Future automation needs authorized updater configuration before
+explicit resumption; do not assume public audience grants writer access.
+
+Final deployed source4c65b68db3105bb611e29aa1f00a4e4eff85f8f9, deployment
+appgdep_6b12996c67e08191b7c417349d9fb986, native env revision1. Full identifiers
+in website/hosted/deployment.json. Public API/browser evidence in
+operational/public_demo_audit_20261204.json; both schedules read back paused.
+
+Validation:9 Node test files pass, including owner/updater access and future-only
+summary cases;3 Python packaging tests,33 historical and20 functional browser
+groups pass. Compiled Worker mutations also denied without runtime identity.
+Real anonymous hosted browser screenshot inspected:194-station collection is
+separate from the one current Cottbus forecast. Public reads require no sign-in.
+
+Submission HTML/PDF/instructions refreshed with real current screenshot, public
+URL and source-shift/partial-coverage caveats. Portable ZIP adds self-contained
+Node22 live Worker export plus loopback launcher, no npm/dependency installation
+needed; `python3 bemutato.py --live` uses live EEA/weather and frozen CPU model.
+Local records are ephemeral until process stops. Python-only8-station/24-case
+historical fallback remains. Compiled frozen inference weights included in the
+ZIP; original PyTorch checkpoints, training arrays/envs and credentials excluded.
+Generated csomag_W2_vegleges/ and final ZIP ignored; earlier packages preserved.
+Commit verified changes and test the actual final package before handoff.

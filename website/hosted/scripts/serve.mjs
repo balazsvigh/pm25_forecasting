@@ -13,6 +13,6 @@ createServer(async(req,res)=> {
   }
   if(process.argv.includes('--checks')&&process.env.PM25_PREVIEW_NETWORK&&req.url==='/api/network'){res.writeHead(200,{'content-type':'application/json'});res.end(await readFile(process.env.PM25_PREVIEW_NETWORK));return;}
   try { let body; if(!['GET','HEAD'].includes(req.method)){const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>150000){res.writeHead(413);res.end('Request too large');return;}chunks.push(chunk);}body=Buffer.concat(chunks);}
-    const response=await worker.fetch(new Request(`http://127.0.0.1:${port}${req.url}`,{method:req.method,headers:req.headers,...(body?.length?{body}:{})}),{BUCKET:previewBucket});res.writeHead(response.status,Object.fromEntries(response.headers));res.end(Buffer.from(await response.arrayBuffer())); }
+    const response=await worker.fetch(new Request(`http://127.0.0.1:${port}${req.url}`,{method:req.method,headers:req.headers,...(body?.length?{body}:{})}),{BUCKET:previewBucket,PM25_LOCAL_PREVIEW:'1'});res.writeHead(response.status,Object.fromEntries(response.headers));res.end(Buffer.from(await response.arrayBuffer())); }
   catch {res.writeHead(500);res.end('Unable to serve request');}
 }).listen(port,'127.0.0.1',()=>console.log(`Live website: http://127.0.0.1:${port}/`));
