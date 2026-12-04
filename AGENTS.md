@@ -1803,3 +1803,39 @@ hours out of444elapsed targets, MAE1.57097TCN vs1.70626persistence; rolling3case
 completed-window scores.** These tiny, differently selected protocol cohorts do
 not establish general skill; older rolling224-issued archive is not fully indexed.
 All source clocks/missing hours/protocols preserved in compact evidence.
+
+## 39. Course submission prepared —2026-12-04
+
+User requested today's final course submission following a Hungarian assignment
+requiring task identity/title, author/contributions,2–3 implementation paragraphs,
+solution evidence/prompts/repo/screenshots and especially lessons learned. User
+confirmed author **Vigh Balázs** and course **Alkalmazott mesterséges intelligencia
+a gyakorlatban**. No official task number supplied; PM25-ATLAS is explicitly a
+self-assigned project identifier, not an invented official assignment number.
+
+`submission/2026-12-04/` contains the5-page Hungarian PDF, editable HTML, real
+local historical-demo screenshot, instructions, safe check metadata, actual
+browser-check transcript, Python-only demo launcher and ZIP packager. The report
+includes3 implementation paragraphs, controlled offline metrics, exact earlier
+user-prompt excerpts and7 concrete lessons. Distinguishes AI coding assistance,
+development versus test, partial live windows, source shifts and forecast cutoffs.
+
+Fresh Sites get_site: active publication at the same retained URL, custom access;
+both daily forecast and hourly observations automations now **paused**. This
+supersedes section38's earlier enabled-hourly state. No access/schedule change,
+new publication, new inference/training or historical downloads in this work.
+No assertion that today's live data or unattended operation was verified.
+
+Today's checks:3 Python packaging tests and all33 historical browser groups pass.
+Screenshot uses original Cottbus2025-11-15 JSON;8-station/24-forecast static demo
+hashes preserved. PDF has5pages; accented text and page boundaries checked.
+No Node runtime is currently on PATH; no new live/TCN backend test run claimed.
+
+Packager requires clean committed Git state and a fresh output directory, builds
+the static demo, copies unchanged selected evidence, creates/verifies an --all
+Git bundle, writes checksums and tests ZIP integrity. Generated csomag/ and ZIP
+are ignored; small original submission documents are versioned. Existing research
+repo still has no remote; portable bundle provides a cloneable repo, no public
+GitHub URL invented. Full training reproduction requires separate ignored data
+and weights; static demonstration needs only Python3 and a browser. Stop owned
+preview servers on teardown. Follow standing preference to commit final work.

@@ -1,0 +1,37 @@
+Mai futtatás: 2026-12-04, helyi Microsoft Edge böngésző; történeti ellenőrzőharness.
+
+PASS Missing values break curves; zero and negative values stay visible
+PASS UTC formatting ignores local timezone and handles next day
+PASS Contract accepts source; rejects wrong first hour, missing mask and fake probability
+PASS Projection preserves east/north and fits every exported station
+PASS Initial load, geographic markers and historical notice
+PASS AT0ILL1_2025-02-15: table/chart/means/UTC/download
+PASS AT0ILL1_2025-08-15: table/chart/means/UTC/download
+PASS AT0ILL1_2025-11-15: table/chart/means/UTC/download
+PASS CZ0ALEG_2025-02-15: table/chart/means/UTC/download
+PASS CZ0ALEG_2025-08-15: table/chart/means/UTC/download
+PASS CZ0ALEG_2025-11-15: table/chart/means/UTC/download
+PASS DEBB044_2025-02-15: table/chart/means/UTC/download
+PASS DEBB044_2025-08-15: table/chart/means/UTC/download
+PASS DEBB044_2025-11-15: table/chart/means/UTC/download
+PASS HR0005A_2025-02-15: table/chart/means/UTC/download
+PASS HR0005A_2025-08-15: table/chart/means/UTC/download
+PASS HR0005A_2025-11-15: table/chart/means/UTC/download
+PASS PL0008A_2025-02-15: table/chart/means/UTC/download
+PASS PL0008A_2025-08-15: table/chart/means/UTC/download
+PASS PL0008A_2025-11-15: table/chart/means/UTC/download
+PASS RO0065A_2025-02-15: table/chart/means/UTC/download
+PASS RO0065A_2025-08-15: table/chart/means/UTC/download
+PASS RO0065A_2025-11-15: table/chart/means/UTC/download
+PASS SI0001A_2025-02-15: table/chart/means/UTC/download
+PASS SI0001A_2025-08-15: table/chart/means/UTC/download
+PASS SI0001A_2025-11-15: table/chart/means/UTC/download
+PASS SK0008A_2025-02-15: table/chart/means/UTC/download
+PASS SK0008A_2025-08-15: table/chart/means/UTC/download
+PASS SK0008A_2025-11-15: table/chart/means/UTC/download
+PASS Country filter, keyboard marker selection, URL state and zoom/reset
+PASS Responsive layouts at 390, 800 and 1300 CSS pixels
+PASS Rapid station changes preserve current selection
+PASS Bookmarked station/date, failure clears stale data, retry recovers
+
+ALL CHECKS PASSED

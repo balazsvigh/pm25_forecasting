@@ -1,5 +1,18 @@
 # European PM2.5 forecasting research
 
+## Course submission — 2026-12-04
+
+Vigh Balázs, **Alkalmazott mesterséges intelligencia a gyakorlatban**:
+[Hungarian submission document](submission/2026-12-04/dokumentacio.html),
+[PDF](submission/2026-12-04/Vigh_Balazs_PM25_Atlas.pdf) and
+[portable-demo instructions](submission/2026-12-04/UTMUTATO.txt).
+The submission includes a historical demo, selected unchanged evidence and a
+Git bundle. `submission/2026-12-04/package_submission.py` builds the ZIP from a
+clean committed revision. Large research data/weights and credentials are excluded.
+Current checks and access/schedule states are recorded in
+[ellenorzes.json](submission/2026-12-04/ellenorzes.json); October operational
+measurements remain explicitly dated historical evidence.
+
 Forecast24 hourly PM2.5 values each day at08:00UTC, using preceding observations,
 forecast weather and optional station/calendar context. Read [AGENTS.md](AGENTS.md)
 for the task definition, constraints, verified results and scientific limitations.
@@ -51,8 +64,9 @@ with PM2.5 colours and recent/total support. Missing/stale/error data is grey.
 The catalogue covers all **298 trained stations**; current EEA PM2.5 files were
 found for228. A separate Experimental forecast tab runs the frozen TCN with
 live inputs and archives input/output snapshots in hosted R2. Forecasts are
-withheld when inputs fail readiness checks. A cloud task is enabled daily at
-08:00UTC; actual collection delays remain explicit. Live weather differs from
+withheld when inputs fail readiness checks. On2026-12-04 native Sites metadata
+reports both the daily forecast and hourly observation tasks paused; their
+configuration was preserved. Actual collection delays remain explicit. Live weather differs from
 training, so prospective skill is not established. See the
 [operational contract](operational/README.md) and [live data notes](website/LIVE_DATA.md).
 

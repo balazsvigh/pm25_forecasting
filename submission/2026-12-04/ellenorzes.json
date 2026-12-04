@@ -1,0 +1,57 @@
+{
+  "checked_on": "2026-12-04",
+  "timezone": "Europe/Budapest",
+  "author": "Vigh Balázs",
+  "course": "Alkalmazott mesterséges intelligencia a gyakorlatban",
+  "project_id": "PM25-ATLAS",
+  "official_task_number": "Not supplied in the assignment text",
+  "base_research_commit": "ca0831d",
+  "new_training": false,
+  "new_historical_downloads": false,
+  "site": {
+    "url": "https://pm25-atlas-live.almondslug8.chatgpt.site",
+    "status": "active",
+    "access_mode": "custom",
+    "access_note": "Custom access; public evaluator access is not assumed",
+    "schedules": [
+      {
+        "id": "Automation_744072ab7d7881919ae3433811ce464a",
+        "title": "Daily experimental PM2.5 station forecasts",
+        "is_enabled": false,
+        "timezone": "Etc/UTC"
+      },
+      {
+        "id": "Automation_af287360d6308191a8b874c6f5dba393",
+        "title": "Refresh PM2.5 station measurements",
+        "is_enabled": false,
+        "timezone": "Etc/UTC"
+      }
+    ],
+    "actions": "Metadata read only; sharing and schedule states preserved",
+    "runtime_health_verified_today": false
+  },
+  "validation": {
+    "python_packaging_tests": 3,
+    "python_packaging_result": "passed",
+    "historical_browser_groups": 33,
+    "historical_browser_result": "passed",
+    "browser": "Installed Microsoft Edge, headless local HTTP",
+    "browser_log": "bongeszos_ellenorzes.txt",
+    "historical_fixture": {
+      "stations": 8,
+      "forecasts": 24,
+      "unchanged": true
+    },
+    "screenshot": "kepek/historikus_bemutato.png",
+    "screenshot_kind": "Real local historical demo; no live readings or simulated data",
+    "pdf_pages": 5,
+    "pdf_unicode_and_page_boundaries": "verified"
+  },
+  "evidence_date_note": "The operational audit remains dated 2026-10-23; its measurements and partial scores are not represented as current data.",
+  "repository": {
+    "remote": "none configured",
+    "handoff": "Git bundle containing committed source and actual history",
+    "large_artifacts": "Ignored arrays, weights, environments and credentials excluded"
+  },
+  "scope": "Submission documentation and portable historical demonstration; no website source, model or scientific output changes."
+}

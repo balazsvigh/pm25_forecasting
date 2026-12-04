@@ -443,3 +443,4 @@ htmlcov/
 !/results/probability_calibration_prepared_20261016/verification.txt
 # Frozen private serving artifact: reproducible from trusted local checkpoint.
 /website/hosted/runtime/
+/submission/2026-12-04/csomag/
