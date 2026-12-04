@@ -34,7 +34,8 @@ export async function forecastGrid(bucket,version,id,now=Date.now()){
 export async function finishCohort(bucket,version,id,expected){
   if(!validCohort(id)||!Number.isInteger(expected)||expected<1||expected>298)throw new Error('Invalid cohort completion');
   const key=`${root(version)}catalog/${id.split('~')[1].slice(0,10)}/${id}.json`,old=await readJSON(bucket,key),list=await listMetadata(bucket,`${root(version)}rows/${id}/`);
-  if(old?.finalized&&list.objects.length>=old.expected_stations)return old;
-  if(!old||list.truncated||list.objects.length!==expected)throw new Error('Cohort row coverage does not match expected stations');
-  return updateJSON(bucket,key,value=>({...value,finalized:true,expected_stations:expected}),{metadata:value=>({cohort:JSON.stringify(value)})});
+  if(!old||list.truncated||list.objects.length<expected)throw new Error('Cohort row coverage does not match expected stations');
+  const actual=list.objects.length;
+  if(old.finalized&&actual===old.expected_stations)return old;
+  return updateJSON(bucket,key,value=>({...value,finalized:true,expected_stations:actual}),{metadata:value=>({cohort:JSON.stringify(value)})});
 }

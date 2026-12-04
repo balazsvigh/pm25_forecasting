@@ -228,3 +228,19 @@ completed:194recent,1stale,103unavailable,0request errors. This is coverage/
 execution verification, not prospective skill validation. Both schedules stay
 paused. Public reads and forged-identity/mutation-denial checks are recorded
 in public_demo_audit_20261204.json.
+
+## Deterministic runner
+
+Use `python3 operational/scheduled_update.py --task measurements` for collection
+and `--task preissue` during07:00–07:55UTC for a prepared08UTC issue released at08.
+PM25_UPDATE_KEY in the process environment is sufficient; no Site service token
+or agent is required. `--task smoke --station DEBB044` exercises a single rolling
+forecast without retraining. Unique execution logs capture failures and timeouts;
+missing feeds/withheld cases remain distinct from request errors.
+
+The repository includes ordinary GitHub Actions cron and a minimal source exporter.
+They are prepared/tested, not an activated cloud schedule until an authorized
+GitHub repository/secret and enabled Actions have been verified. See SCHEDULER.md.
+The legacy agent schedules remain paused. CLI partial reports survive failures,
+closed capture windows stop new requests and map-cohort finalization handles
+partial retries without retaining stale station counts.

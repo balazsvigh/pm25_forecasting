@@ -1,0 +1,87 @@
+# Agent-free scheduled PM2.5 updates
+
+The runner is an ordinary Python process. It makes HTTP requests, supplies fresh
+weather, asks the hosted frozen TCN to infer, and verifies saved outputs. It has
+no LLM/API dependency and does not train or republish the website.
+
+## Schedule and temporal contract
+
+- Measurements: hourly at minute15 UTC, except07UTC when the forecast job runs.
+- Forecast preparation:07:15UTC. Collect inputs and prepare the08UTC reference;
+  outputs remain hidden until08UTC and cover09UTC through08UTC next day.
+- No new preissue requests after07:55UTC. The hosted backend independently
+  refuses source receipts or completed processing at/after08UTC. A delayed or
+  failed job stays explicit; it never becomes a backdated daily forecast.
+- Preserve the two paused legacy agent tasks. They are not dependencies.
+
+The preissue policy uses only information captured before08UTC. The final history
+hour can therefore be missing; original masks/readiness gates remain in force.
+Live weather remains source-shifted. Successful scheduled execution is not proof
+of forecast skill or exact scheduler delivery time.
+
+## Hosting requirement and activation state
+
+The current Sites tool surface exposes agent tasks, not ordinary cron triggers.
+The local session is not an always-on server. This repository therefore contains
+a standard GitHub Actions workflow at `.github/workflows/pm25-update.yml`.
+**A workflow file on this local disk is not an enabled cloud schedule.** Activation
+requires a connected GitHub account, a repository default branch containing the
+runner/workflow, enabled Actions and the updater secret. Until those are verified,
+the agent-free schedule is prepared and tested but not activated.
+
+GitHub documents that scheduled jobs may be delayed or dropped during load and
+that public-repository schedules can be disabled after60days without activity:
+https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule
+The strict input cutoff is enforced even when that happens. Monitor failed runs
+and expired forecasts; no scheduler's registration should be reported as proof
+of successful execution. Check the account's Actions allowance before enabling
+continuous jobs, especially in a private repository.
+
+## Minimal runner repository
+
+Avoid publishing research arrays, checkpoints or the full research history merely
+to host a timer. Export the small reviewed runner source:
+
+```bash
+python3 operational/export_scheduler.py --output /tmp/pm25-scheduler-source
+```
+
+The export contains the workflow, two standard-library scripts, isolated tests,
+this guide and a provenance manifest. It contains no credentials or model weights;
+inference remains on the existing Site.
+
+Push the export to a chosen repository's default branch. Configure repository
+Actions secret **PM25_UPDATE_KEY** using the same native secret as the Site, via
+the owner's authorized secret-management process. Do not commit or log it. No
+PM25_SITE_SERVICE_TOKEN, OpenAI key or short-lived authoring credential is needed.
+See https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets
+
+Dispatch `smoke` with station `DEBB044` first and inspect the uploaded reports and
+the saved Site run. This deliberately uses rolling mode for a manual test; it is
+not a retrospective08UTC forecast. Then verify scheduled `measurements` and the
+first real `preissue` execution. Schedules use UTC, including across daylight saving.
+
+## Run on any ordinary Linux runner
+
+Supply PM25_UPDATE_KEY through its secret environment, then:
+
+```bash
+python3 operational/scheduled_update.py --task measurements
+python3 operational/scheduled_update.py --task preissue  # only07:00–07:55UTC
+python3 operational/scheduled_update.py --task smoke --station DEBB044
+```
+
+An existing always-on cron/systemd runner can invoke `--task auto` hourly; at07UTC
+it prepares forecasts, otherwise it collects measurements. Installing a timer on
+a laptop/container does not guarantee updates while that machine is off, and no
+local background daemon is presented as an always-on cloud scheduler.
+
+The runner limits concurrency to3, guards against process overlap, saves unique
+reports and fails on timeout, no useful outputs, closed windows or request errors.
+Unavailable feeds and withheld forecasts remain distinct from request failures.
+The child updater retains partial reports on processing exceptions. Retries reuse
+immutable station/reference runs and update actual map-index coverage.
+
+Reports live under ignored `operational/runner_logs/` or a supplied --output-dir;
+GitHub retains execution artifacts for3days. Do not put secret environment files
+or credentials in artifacts. A plan/configuration is not execution evidence.

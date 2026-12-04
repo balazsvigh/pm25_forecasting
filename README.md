@@ -95,3 +95,14 @@ The final W2 hand-in includes `python3 bemutato.py --live` (Node22+, internet)
 for local live observations/weather/frozen inference and a Python-only historical
 fallback. Public hosted reads need no login; mutations require the owner or a
 server-configured update key. See `operational/public_demo_audit_20261204.json`.
+
+## Agent-free scheduled updates
+
+`operational/scheduled_update.py` is the deterministic entrypoint for hourly
+measurement collection and pre08UTC forecast preparation. It invokes only the
+frozen network/data pipeline, has no LLM dependency and needs only the configured
+PM25_UPDATE_KEY. The GitHub Actions workflow is prepared at
+`.github/workflows/pm25-update.yml`; cloud activation still requires a connected
+runner repository and its Actions secret. No agent schedule was resumed.
+See [scheduler setup and execution contract](operational/SCHEDULER.md) and
+[real deterministic smoke evidence](operational/deterministic_runner_audit_20261204.json).

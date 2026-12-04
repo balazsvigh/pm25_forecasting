@@ -1,0 +1,52 @@
+name: PM2.5 deterministic updates
+
+on:
+  schedule:
+    # UTC. Keep hourly collection out of the pre-issue preparation slot.
+    - cron: '15 0-6,8-23 * * *'
+    - cron: '15 7 * * *'
+  workflow_dispatch:
+    inputs:
+      task:
+        description: Update task (preissue fails outside its real UTC window)
+        type: choice
+        options: [measurements, preissue, smoke]
+        default: measurements
+      station:
+        description: Required station for smoke; leave empty for network-wide tasks
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pm25-network-updater
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Fetch data and run the frozen model when due
+        env:
+          PM25_UPDATE_KEY: ${{ secrets.PM25_UPDATE_KEY }}
+          PM25_TASK: ${{ github.event_name == 'schedule' && (github.event.schedule == '15 7 * * *' && 'preissue' || 'measurements') || inputs.task }}
+          PM25_STATION: ${{ inputs.station }}
+        run: |
+          args=(--task "$PM25_TASK" --output-dir operational/runner_logs)
+          if [ -n "$PM25_STATION" ]; then args+=(--station "$PM25_STATION"); fi
+          python operational/scheduled_update.py "${args[@]}"
+      - name: Keep execution reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pm25-run-${{ github.run_id }}-${{ github.run_attempt }}
+          path: operational/runner_logs/
+          if-no-files-found: warn
+          retention-days: 3

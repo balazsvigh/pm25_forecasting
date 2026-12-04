@@ -1,0 +1,111 @@
+{
+  "checked_at_utc": "2026-12-04T16:16:57.865087+00:00",
+  "agent_used": false,
+  "runner": {
+    "runner": "deterministic_python",
+    "agent_used": false,
+    "started_at_utc": "2026-12-04T16:16:45.356840+00:00",
+    "plan": {
+      "task": "smoke",
+      "arguments": [
+        "--collect",
+        "--run",
+        "--mode",
+        "rolling"
+      ],
+      "timeout_seconds": 600
+    },
+    "stations": [
+      "DEBB044"
+    ],
+    "state": "completed",
+    "update_report": "20261204T161645Z-4d988f3c-updates.json",
+    "return_code": 0,
+    "jobs": [
+      {
+        "job_id": "45eb60b6-9383-4e5f-9e33-530dd2409c0a",
+        "kind": "observations",
+        "state": "completed",
+        "started_at_utc": "2026-12-04T16:16:46.882Z",
+        "heartbeat_at_utc": "2026-12-04T16:16:48.949Z",
+        "finished_at_utc": "2026-12-04T16:16:48.949Z",
+        "counts": {
+          "total": 1,
+          "attempted": 1,
+          "recent": 1
+        },
+        "error": null
+      },
+      {
+        "job_id": "b7124a78-2206-4fcd-91f7-2e47f2e7a8ce",
+        "kind": "forecasts",
+        "state": "completed",
+        "started_at_utc": "2026-12-04T16:16:49.843Z",
+        "heartbeat_at_utc": "2026-12-04T16:16:56.226Z",
+        "finished_at_utc": "2026-12-04T16:16:56.226Z",
+        "counts": {
+          "total": 1,
+          "attempted": 1,
+          "weather_uploaded": 1,
+          "issued": 1
+        },
+        "error": null
+      }
+    ],
+    "forecast_counts": {
+      "issued": 1
+    },
+    "finished_at_utc": "2026-12-04T16:16:57.865087+00:00"
+  },
+  "child_counts": {
+    "issued": 1
+  },
+  "observation": {
+    "station_id": "DEBB044",
+    "status": "recent",
+    "measurement_end_utc": "2026-12-04T16:00:00.000Z",
+    "checked_at_utc": "2026-12-04T16:16:47.885Z",
+    "readback_verified": true
+  },
+  "forecast": {
+    "station_id": "DEBB044",
+    "status": "issued",
+    "reused": false,
+    "readback_verified": true,
+    "readiness": {
+      "ready": true,
+      "reasons": [],
+      "pm25_history_hours": 48,
+      "pm25_age_at_reference_hours": 0,
+      "weather_history_complete_hours": 48,
+      "forecast_weather_complete_hours": 24,
+      "optional_pollutant_hours": [
+        48,
+        47,
+        0
+      ],
+      "pm25_pm10_qc_removed": 0
+    },
+    "run_key": "forecasts/tcn-static-unweighted-dev-20261010-epoch18-439ae817eeea/DEBB044/rolling/2026-12-04T16:00:00.000Z.json",
+    "cohort": "rolling_experimental~2026-12-04T16:00:00.000Z"
+  },
+  "validation": {
+    "scheduler_unit_cases": 10,
+    "python_packaging_cases": 3,
+    "node_test_files": 9,
+    "strict_preissue_and_release_cases": "passed",
+    "service_token_required": false
+  },
+  "activation": {
+    "workflow_prepared": true,
+    "github_connection_confirmed": false,
+    "remote_repository": null,
+    "cloud_schedule_enabled": false,
+    "legacy_agent_tasks": "paused"
+  },
+  "limitations": [
+    "Live rolling smoke is a manual deterministic execution; it does not prove unattended activation.",
+    "Real preissue execution and 08UTC release still require a future scheduled run.",
+    "No late/as-of backdating is permitted."
+  ]
+}

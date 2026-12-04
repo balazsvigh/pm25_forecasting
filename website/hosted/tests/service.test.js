@@ -47,6 +47,12 @@ test('Pre-08 preparation enforces capture window and hides prepared data until r
  const b=bucket(),f={...forecast(),mode:'daily_08_preissue_experimental',nominal_reference_time_utc:new Date(issue).toISOString(),generated_at_utc:new Date(before).toISOString(),release_time_utc:new Date(issue).toISOString(),hours:forecast().hours.map((h,i)=>({...h,target_time_utc:new Date(issue+(i+1)*3600000).toISOString()}))};
  await indexForecast(b,f);const id=f.mode+'~'+f.nominal_reference_time_utc;assert.equal((await forecastCatalog(b,modelVersion,before)).cohorts.length,0);assert.equal((await forecastGrid(b,modelVersion,id,before)).status,'not_released');await b.put('pending/DEBB044.json',JSON.stringify(f));assert.equal((await readForecast(b,station,before)).status,'not_released');assert.equal((await readForecast(b,station,issue)).status,'issued');
 });
+test('Retry finalization updates coverage when an already indexed cohort grows',async()=>{
+ const b=bucket(),f=forecast(),id=f.mode+'~'+f.nominal_reference_time_utc;
+ await indexForecast(b,f);assert.equal((await finishCohort(b,modelVersion,id,1)).expected_stations,1);
+ await indexForecast(b,forecast('PL0008A'));assert.equal((await finishCohort(b,modelVersion,id,1)).expected_stations,2);
+ await assert.rejects(()=>finishCohort(b,modelVersion,id,3),/coverage/);
+});
 test('Accuracy deduplicates revised evaluations and pairs support, including zero while excluding future truth',async()=>{
  const b=bucket(),f=forecast(),run={forecast:f,input_snapshot:{raw_history:[[12,null,null,null],[null,null,null,null]]}},aq={hours:[{end_utc:f.hours[0].target_time_utc,values:[0,null,null,null]},{end_utc:f.hours[23].target_time_utc,values:[90,null,null,null]}]};
  const scored=scoreForecast(run,aq,now);assert.equal(scored.observed_target_hours,1);assert.equal(scored.pairs[23].observed_pm25,null);await storeEvaluation(b,run,scored);await storeEvaluation(b,run,scored);

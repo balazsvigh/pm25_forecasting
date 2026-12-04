@@ -44,13 +44,13 @@ export default {
       }
       if(url.pathname==='/api/accuracy')return json(await accuracyDashboard(env.BUCKET,modelVersion,{partial:url.searchParams.get('partial')==='1'}));
       if(url.pathname==='/api/automation')return json({schema_version:'1.0.0',model_version:modelVersion,stations:trainedStations.length,
-        title:'PM2.5 network updater and experimental forecasts',window_utc:'08:00–08:45',instructions:[
+        title:'Deterministic PM2.5 updates',agent_required:false,runner:'/api/scheduled-runner.py',capture_window_utc:'07:00–07:55',release_time_utc:'08:00',instructions:[
           'Public reads require no sign-in. Writes require the Sites-authenticated owner or the separately configured X-PM25-Update-Key; a service bearer alone does not grant writes. Never print or persist credentials.',
-          'Both schedules are paused; preserve that state. An authorized updater requires PM25_UPDATE_KEY in process memory. For independent measurements run the published client with --collect only, no --run and no weather downloads. It records durable observations and job heartbeats for all298 configured stations, including explicit absent feeds.',
+          'The legacy agent schedules are paused and not needed. An external ordinary timer runs scheduled_update.py: measurements hourly, preissue at07:15UTC. PM25_UPDATE_KEY is the only required runner secret; no Site service token or agent is needed. It records durable observations and job heartbeats for all298 configured stations, including explicit absent feeds.',
           'The original daily forecast task is paused; preserve that state unless explicitly resumed by its owner. Pre-issue mode is available07:00–07:55UTC, freezes actual captured inputs and holds forecasts until08UTC; no guarantee of scheduler timeliness.',
           'GET /api/stations, then GET /api/coverage?country=XX once per country. A file discovery is not proof of recent data.',
           'Fetch live weather from the updater execution environment (the hosted provider may return429). Use /api/runner.py, which batches coordinates and uploads fresh weather through POST /api/weather?station=ID before forecasting.',
-          'POST /api/forecast?station=ID&mode=daily for each station with a discovered PM2.5 feed. Use at most 3 concurrent requests, 90-second timeouts and one retry after transient failures. Stop new issues after 08:45 UTC.',
+          'Prepare with mode=preissue only07:00–07:55UTC. All source receipts and processing must finish before08UTC. Outputs are held until08UTC. Fail a late job; never backdate it. Maximum3 concurrent requests,90-second request timeouts and one transient retry.',
           'Read back each result with GET /api/forecast?station=ID. Keep issued, reused, withheld and errors distinct. Never force missing inputs, backdate or replace the model.',
           'POST /api/evaluate?station=ID&days=2 for stations with feeds, at most 3 concurrent requests; no_run is expected until forecasts mature. Evaluation preserves input/run records and missing target hours.',
           'Report attempted/issued/withheld/error counts, country feed coverage and observation support. These are source-shifted experiments, not validated operational forecasts. No retraining, downloads of historical datasets, republishing or audience changes.'

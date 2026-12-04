@@ -32,7 +32,7 @@ export function jobHealth(record,kind,now=Date.now(),schedule){
   if(record.state==='failed')return {state:'failed',record};
   const maxAge=kind==='observations'?90*60000:30*3600000;
   if(now-Date.parse(record.finished_at_utc)>maxAge)return {state:'overdue',record};
-  return {state:(record.counts.error||record.counts.weather_error)?'completed_with_errors':'completed',record};
+  return {state:(record.counts.error||record.counts.weather_error||record.counts.window_closed)?'completed_with_errors':'completed',record};
 }
 export async function serviceStatus(bucket,schedules,now=Date.now()){
   const jobs={};

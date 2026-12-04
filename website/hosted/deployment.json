@@ -1,12 +1,12 @@
 {
   "project_id": "appgprj_6ada067e4370819182618fcd33408cbf",
-  "deployment_id": "appgdep_6b129f1f10ac81918caf32039e87e8a3",
-  "version_id": "appgprj_6ada067e4370819182618fcd33408cbf~appgver_c2cd5b422ce08191a4cc360f4727575a",
-  "source_commit": "ac142b9b7356f9c38d53f1e8fbd14a53dbbe850a",
+  "deployment_id": "appgdep_6b12e8f1995c819194eea8821063363f",
+  "version_id": "appgprj_6ada067e4370819182618fcd33408cbf~appgver_73a5c28993388191a1abaaafd8e04c3e",
+  "source_commit": "32dc200e304ac568d95c3c9608d6093987fc066b",
   "status": "succeeded",
   "url": "https://pm25-atlas-live.vigh2003.chatgpt.site",
   "access": "public reads; owner/updater writes",
-  "updated_at": "2026-12-04T11:08:30.528377+00:00",
+  "updated_at": "2026-12-04T16:23:28.974085+00:00",
   "runtime": "self-contained Worker ESM; frozen CPU TCN; R2 input/forecast archive",
   "initial_rollout_data": "298 trained stations; 228 feeds discovered; 224 forecasts issued, 4 withheld; 228 durable readbacks on22Oct",
   "current_network_audit": "2026-12-04:298 checks/readbacks;194recent,1stale,103unavailable,0request errors",
@@ -28,5 +28,7 @@
   "map_version": "clustered-street-map-20261023",
   "current_forecast_probe": "Cottbus24h issued2026-12-04T10:31UTC, immutable inputs/outputs read back",
   "public_access_probe": "Anonymous reads allowed; anonymous and forged-identity mutations denied; native runtime secrets excluded from bundles",
-  "interface_version": "public-interface-cleanup-20261204"
+  "interface_version": "public-interface-cleanup-20261204",
+  "deterministic_runner": "implemented and live-tested; external scheduler activation pending GitHub connection",
+  "deterministic_smoke": "2026-12-04T16:16UTC: one observation and one rolling24h forecast; immutable readback verified"
 }

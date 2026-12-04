@@ -1939,3 +1939,54 @@ tests pass. Preview --public-preview exists only for local QA; served check
 pages are excluded from production. Deployed source/deployment IDs in
 website/hosted/deployment.json. Earlier course ZIP/PDF preserved as the prior
 submission snapshot; this bounded task updates the live website and source.
+
+
+## 42. Deterministic scheduled runner prepared and live-tested —2026-12-04
+
+User requested automatic hourly observations and daily frozen-network inference
+without an agent. Implemented operational/scheduled_update.py, hardened
+run_hosted.py and .github/workflows/pm25-update.yml. No LLM, prompts, retraining
+or authoring-session credential needed at runtime; only native PM25_UPDATE_KEY
+provided through a runner's managed secret environment. CLI now supports
+noninteractive key-only authorization and retains partial reports on processing
+failures; existing reports are refused before writes. All API origins remain
+allowlisted and redirects refused.
+
+Cron plan: hourly minute15UTC except07; daily07:15UTC prepares08-reference
+forecasts before cutoff, held until08UTC. Client stops new preissue requests
+after07:55; backend independently refuses source/processing crossing08. Delayed
+preissue jobs fail, never backdate or silently change to another issue policy.
+Global process lock, CI concurrency/40min limit, unique reports, timeout/failure/
+coverage classification and3-day CI report retention included. This remains
+source-shifted inference and not a validated operational skill claim.
+
+Critical activation boundary: current Sites tools expose only agent-based tasks,
+not ordinary cron controls, and this local session is not an always-on server.
+GitHub plugin discovered and offered through Plugin Management; latest confirmed
+state remains not installed/connected. Thus no GitHub repository, secret or
+active scheduled run was created. Workflow is ready, NOT enabled unattended
+collection. Keep the two legacy agent tasks paused; do not describe them as the
+new scheduler or create duplicates. User must add/connect GitHub (or supply an
+authorized always-on runner) to complete cloud activation. No local cron daemon
+installed in this ephemeral session. No public/private GitHub repo invented.
+
+Live deterministic smoke at2026-12-04T16:16UTC completed collection plus one
+current Cottbus rolling forecast and immutable input/output readback using the
+ordinary Python runner with key-only access. Evidence:
+operational/deterministic_runner_audit_20261204.json. This is actual deterministic
+execution, not proof of a scheduled07:15 run. No raw/tensor/checkpoint overwrite.
+
+10 scheduler cases +3 package cases pass, including UTC cutoff/DST-offset
+conversion, refusal of late runs, no prompt/missing secret, overlap prevention,
+timeout/failure reports, output preservation and service-token independence.
+9 Node files pass, including pre08 cutoff/release tests and a new growing-cohort
+retry case. YAML parsed and UTC cron/concurrency/read-only repo permissions
+checked. Cohort finalization now records actual indexed coverage when retries
+add stations. Worker health treats window_closed counts as incomplete execution.
+
+Self-contained minimal runner exporter includes only workflow,2 stdlib scripts,
+tests,guide and source hashes; excludes research data,weights,credentials and
+research Git history. Export only after clean committed state, verify exported
+tests, preserve existing outputs. Site publishes updated updater source and
+external-cron instructions; public UI/audience/write protection unchanged.
+Native final deployment identifiers in website/hosted/deployment.json.

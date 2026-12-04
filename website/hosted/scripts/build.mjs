@@ -10,6 +10,7 @@ const assets={};
 async function walk(path) { for (const item of await readdir(path,{withFileTypes:true})) { const file=resolve(path,item.name); if (item.isDirectory()) await walk(file); else if (!item.name.startsWith('.')) { const ext=item.name.slice(item.name.lastIndexOf('.')); if (!types[ext]) throw new Error('Unexpected public file '+file); assets['/'+relative(publicDir,file).replaceAll('\\','/')]={type:types[ext],body:await readFile(file,'utf8')}; } } }
 await walk(publicDir);
 assets['/api/runner.py']={type:'text/plain; charset=utf-8',body:await readFile(resolve(root,'../../operational/run_hosted.py'),'utf8')};
+assets['/api/scheduled-runner.py']={type:'text/plain; charset=utf-8',body:await readFile(resolve(root,'../../operational/scheduled_update.py'),'utf8')};
 assets['/config.json']={type:'application/json; charset=utf-8',body:JSON.stringify({live_api:true})};
 await writeFile(resolve(root,'assets.json'),JSON.stringify(assets));
 await mkdir(resolve(root,'dist/server'),{recursive:true}); await mkdir(resolve(root,'dist/.openai'),{recursive:true});
