@@ -1,20 +1,6 @@
 # European PM2.5 forecasting research
 
-## Course submission — 2026-12-04
-
-Vigh Balázs, **Alkalmazott mesterséges intelligencia a gyakorlatban**:
-**W2. Levegőminőség-előrejelző** (PM2.5 Atlas).
-[Hungarian submission document](submission/2026-12-04/dokumentacio.html),
-[PDF](submission/2026-12-04/Vigh_Balazs_PM25_Atlas.pdf) and
-[portable-demo instructions](submission/2026-12-04/UTMUTATO.txt).
-The submission includes a historical demo, selected unchanged evidence and a
-Git bundle. `submission/2026-12-04/package_submission.py` builds the ZIP from a
-clean committed revision. Large research arrays, original PyTorch checkpoints and credentials are excluded; the portable live demo includes a frozen inference export.
-Current checks and access/schedule states are recorded in
-[ellenorzes.json](submission/2026-12-04/ellenorzes.json); October operational
-measurements remain explicitly dated historical evidence.
-
-Forecast24 hourly PM2.5 values each day at08:00UTC, using preceding observations,
+Forecast 24 hourly PM2.5 values each day at 08:00 UTC, using preceding observations,
 forecast weather and optional station/calendar context. Read [AGENTS.md](AGENTS.md)
 for the task definition, constraints, verified results and scientific limitations.
 
@@ -48,13 +34,13 @@ when moving machines or rebuilding data instead of assuming they are portable.
 
 Use the project's compatible virtual environment and consult the relevant
 requirements files and script help. GPU runs require the compatible MX350/PyTorch
-setup described inAGENTS.md. Read a launcher's defaults before running it; full
+setup described in AGENTS.md. Read a launcher's defaults before running it; full
 training and downloads are separate actions, never prerequisites for browsing.
 
 This repository was initialized locally on2026-10-16. Commits follow the recorded
 research milestones, using surviving current file snapshots. They do not recreate
 unavailable historical revisions or backdate author/commit timestamps. See
-[GIT_HISTORY.md](GIT_HISTORY.md). The configured GitHub remote is [balazsvigh/pm25_forecasting](https://github.com/balazsvigh/pm25_forecasting). Sites uses a separate sanitized source checkout. Remote configuration alone does not confirm a successful push.
+[GIT_HISTORY.md](GIT_HISTORY.md). The configured GitHub remote is [balazsvigh/pm25_forecasting](https://github.com/balazsvigh/pm25_forecasting). Sites uses a separate sanitized source checkout. The public branch and a successful cloud smoke run were verified on 2026-12-04.
 
 ## Live station network, experimental forecasts and prepared calibration
 
@@ -91,10 +77,9 @@ probabilities explicit and historical results separate from live forecasts.
 
 See [functional priorities](FUNCTIONAL_ROADMAP.md) for network-wide measurement refresh, forecast-hour playback, monitoring and prospective validation.
 
-The final W2 hand-in includes `python3 bemutato.py --live` (Node22+, internet)
-for local live observations/weather/frozen inference and a Python-only historical
-fallback. Public hosted reads need no login; mutations require the owner or a
-server-configured update key. See `operational/public_demo_audit_20261204.json`.
+Public hosted reads need no login; mutations require the owner or a
+server-configured update key. See
+[public access checks](operational/public_demo_audit_20261204.json).
 
 ## Agent-free scheduled updates
 

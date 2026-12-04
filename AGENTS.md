@@ -1809,8 +1809,8 @@ All source clocks/missing hours/protocols preserved in compact evidence.
 User requested today's final course submission following a Hungarian assignment
 requiring task identity/title, author/contributions,2–3 implementation paragraphs,
 solution evidence/prompts/repo/screenshots and especially lessons learned. User
-confirmed author **Vigh Balázs** and course **Alkalmazott mesterséges intelligencia
-a gyakorlatban**. No official task number supplied; PM25-ATLAS is explicitly a
+confirmed the private hand-in identity and course metadata, retained only in
+the ignored submission directory. No official task number supplied; PM25-ATLAS is explicitly a
 self-assigned project identifier, not an invented official assignment number.
 
 `submission/2026-12-04/` contains the5-page Hungarian PDF, editable HTML, real
@@ -2057,3 +2057,18 @@ Hourly collection at minute15 except07UTC; preissue07:15UTC, release08UTC.
 Legacy agent automations remain paused. Site service-status schedule metadata
 still represents paused legacy schedules; do not mistake it for GitHub state.
 CLI remains unauthenticated here; plugin exposes no GitHub write tools.
+
+
+## 46. Private hand-in and neutral public description —2026-12-04
+
+User requires a neutral repository description with no personal/course details.
+Hand-in PDFs, editable sources and screenshots belong under ignored submission/.
+Do not add them to Git or force-add ignored PDFs. Technical report must be English,
+cover limitations accurately, omit implementation-language lists and contribution/
+AI-assisted labels, and include meaningful real prompt excerpts. Separate one-page
+Hungarian personal reflection emphasizes building a website and a neural forecast
+without prior experience, with AI help, plus data quality and verification lessons.
+Private original engineering memory is preserved under submission/2026-12-04/
+private_final/. Existing public history contained the earlier hand-in; deleting a
+tracked file alone does not erase it. Prepare and verify a filtered history before
+requesting authorization for any remote history replacement. No secrets in PDFs.
