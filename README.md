@@ -102,13 +102,14 @@ server-configured update key. See `operational/public_demo_audit_20261204.json`.
 measurement collection and pre08UTC forecast preparation. It invokes only the
 frozen network/data pipeline, has no LLM dependency and needs only the configured
 PM25_UPDATE_KEY. The GitHub Actions workflow is prepared at
-`.github/workflows/pm25-update.yml`; cloud activation still requires a connected
-runner repository and its Actions secret. No agent schedule was resumed.
+`.github/workflows/pm25-update.yml`. The public GitHub workflow is enabled, and
+a manual cloud smoke run succeeded on2026-12-04; fresh Cottbus observations and
+a new forecast were read back from the Site. No agent schedule was resumed.
 See [scheduler setup and execution contract](operational/SCHEDULER.md) and
 [real deterministic smoke evidence](operational/deterministic_runner_audit_20261204.json).
 
 The scheduler is restricted to free public Actions compute: this public project
 repository, a standard Linux runner, no artifact uploads/caches and a fail-closed
 public-repository job guard. Bulk datasets, checkpoints and credentials remain
-excluded by Git ignore rules. GitHub authentication, the first push and actual
-activation are pending; see operational/SCHEDULER.md.
+excluded by Git ignore rules. The first unattended hourly and preissue runs
+still need verification; see [activation evidence](operational/github_actions_activation_20261204.json).

@@ -2039,3 +2039,21 @@ A configured remote is not a successful push or activated timer. Next steps:
 authenticate, push main, securely configure PM25_UPDATE_KEY, verify Actions
 and a manually dispatched smoke run. Preserve free public standard runners,
 no artifacts/caches, existing paused agent schedules and data/model outputs.
+
+
+## 45. GitHub cloud smoke verified —2026-12-04
+
+Owner pushed main and added PM25_UPDATE_KEY through GitHub settings. Public
+REST confirms main=e5b6c74bc55a4ab5e0a0a5944424114726a7107a and workflow441164601
+active. Manual workflow_dispatch run47385565660 succeeded, completed17:19:12UTC.
+Website public readback confirms DEBB044 recent observation ending17UTC, checked
+17:18:46UTC, and a new rolling_experimental forecast generated17:19:00UTC for
+18UTC4Dec through17UTC5Dec. Observation counts1/1recent; forecasts1/1issued,
+weather uploaded1. No training or historical download occurred.
+
+Evidence: operational/github_actions_activation_20261204.json. First unattended
+cron execution and next real preissue preparation/release are not yet verified.
+Hourly collection at minute15 except07UTC; preissue07:15UTC, release08UTC.
+Legacy agent automations remain paused. Site service-status schedule metadata
+still represents paused legacy schedules; do not mistake it for GitHub state.
+CLI remains unauthenticated here; plugin exposes no GitHub write tools.

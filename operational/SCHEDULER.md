@@ -27,7 +27,13 @@ a standard GitHub Actions workflow at `.github/workflows/pm25-update.yml`.
 **A workflow file on this local disk is not an enabled cloud schedule.** Activation
 requires a connected GitHub account, a repository default branch containing the
 runner/workflow, enabled Actions and the updater secret. Until those are verified,
-the agent-free schedule is prepared and tested but not activated.
+the agent-free schedule must not be reported as operational.
+
+On2026-12-04 the owner pushed main and configured the updater secret. GitHub
+reports the public workflow active; manual run47385565660 succeeded. Site
+readback confirmed one recent Cottbus observation and one new rolling forecast.
+The first unattended hourly and preissue runs remain unverified. See
+[activation evidence](github_actions_activation_20261204.json).
 
 ## Free-only GitHub configuration
 

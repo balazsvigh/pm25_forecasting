@@ -1,0 +1,51 @@
+{
+  "verified_at_utc": "2026-12-04T17:19:39.921Z",
+  "repository": "https://github.com/balazsvigh/pm25_forecasting",
+  "visibility": "public",
+  "remote_head": "e5b6c74bc55a4ab5e0a0a5944424114726a7107a",
+  "workflow": {
+    "id": 441164601,
+    "state": "active",
+    "measurements_cron_utc": "15 0-6,8-23 * * *",
+    "preissue_cron_utc": "15 7 * * *",
+    "runner": "ubuntu-latest",
+    "artifacts_or_caches": false
+  },
+  "manual_run": {
+    "id": 47385565660,
+    "url": "https://github.com/balazsvigh/pm25_forecasting/actions/runs/47385565660",
+    "event": "workflow_dispatch",
+    "conclusion": "success",
+    "completed_at_utc": "2026-12-04T17:19:12Z",
+    "station_id": "DEBB044"
+  },
+  "website_readback": {
+    "observation_status": "recent",
+    "measurement_end_utc": "2026-12-04T17:00:00.000Z",
+    "observation_checked_at_utc": "2026-12-04T17:18:46.602Z",
+    "forecast_status": "issued",
+    "forecast_mode": "rolling_experimental",
+    "forecast_generated_at_utc": "2026-12-04T17:19:00.513Z",
+    "target_start_utc": "2026-12-04T18:00:00.000Z",
+    "target_end_utc": "2026-12-05T17:00:00.000Z",
+    "observation_counts": {
+      "total": 1,
+      "attempted": 1,
+      "recent": 1
+    },
+    "forecast_counts": {
+      "total": 1,
+      "attempted": 1,
+      "weather_uploaded": 1,
+      "issued": 1
+    }
+  },
+  "scheduled_execution_verified": false,
+  "preissue_execution_verified": false,
+  "legacy_agent_tasks": "paused",
+  "limitations": [
+    "Manual GitHub execution verified; first unattended cron execution still needs verification.",
+    "Rolling smoke is not an exact 08UTC forecast or a forecast-skill validation.",
+    "Website service-status schedule metadata still describes the paused legacy schedules; external GitHub workflow state was checked separately."
+  ]
+}
