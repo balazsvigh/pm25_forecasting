@@ -29,13 +29,31 @@ requires a connected GitHub account, a repository default branch containing the
 runner/workflow, enabled Actions and the updater secret. Until those are verified,
 the agent-free schedule is prepared and tested but not activated.
 
+## Free-only GitHub configuration
+
+User authorization is conditional on no additional GitHub Actions charge. Use a
+**public repository containing only this minimal runner**, with the standard
+`ubuntu-latest` runner. The job-level guard accepts only the literal boolean
+`repository.private == false` (serialized via toJSON); private, unknown and
+malformed visibility flags skip the job before a runner is allocated. Do not
+remove this guard, switch to larger/custom runners or create a private runner
+repository as a fallback.
+
+There are no artifact uploads, Actions caches, packages, LFS or paid actions.
+Execution counts appear in the normal run log and job summary; temporary files
+disappear with the runner. Standard public-runner compute is free under the
+current GitHub rules. Logs and job summaries do not consume artifact storage:
+https://docs.github.com/en/billing/concepts/product-billing/github-actions
+This covers this workflow's GitHub usage, not unrelated account spending or
+changes to existing website/data-provider plans and limits.
+
 GitHub documents that scheduled jobs may be delayed or dropped during load and
 that public-repository schedules can be disabled after60days without activity:
 https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule
 The strict input cutoff is enforced even when that happens. Monitor failed runs
 and expired forecasts; no scheduler's registration should be reported as proof
-of successful execution. Check the account's Actions allowance before enabling
-continuous jobs, especially in a private repository.
+of successful execution. Activation must verify public visibility, the standard
+runner and a successful manually dispatched smoke run before relying on cron.
 
 ## Minimal runner repository
 
@@ -50,13 +68,13 @@ The export contains the workflow, two standard-library scripts, isolated tests,
 this guide and a provenance manifest. It contains no credentials or model weights;
 inference remains on the existing Site.
 
-Push the export to a chosen repository's default branch. Configure repository
+Push the export to a public runner repository's default branch. Configure repository
 Actions secret **PM25_UPDATE_KEY** using the same native secret as the Site, via
 the owner's authorized secret-management process. Do not commit or log it. No
 PM25_SITE_SERVICE_TOKEN, OpenAI key or short-lived authoring credential is needed.
 See https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets
 
-Dispatch `smoke` with station `DEBB044` first and inspect the uploaded reports and
+Dispatch `smoke` with station `DEBB044` first and inspect the run log/job summary and
 the saved Site run. This deliberately uses rolling mode for a manual test; it is
 not a retrospective08UTC forecast. Then verify scheduled `measurements` and the
 first real `preissue` execution. Schedules use UTC, including across daylight saving.
@@ -82,6 +100,7 @@ Unavailable feeds and withheld forecasts remain distinct from request failures.
 The child updater retains partial reports on processing exceptions. Retries reuse
 immutable station/reference runs and update actual map-index coverage.
 
-Reports live under ignored `operational/runner_logs/` or a supplied --output-dir;
-GitHub retains execution artifacts for3days. Do not put secret environment files
-or credentials in artifacts. A plan/configuration is not execution evidence.
+Local reports live under ignored `operational/runner_logs/` or a supplied
+--output-dir. GitHub publishes only the ordinary log/job summary, with no
+artifact storage. Do not put credentials in logs or source. Forecast inputs and
+outputs remain archived by the existing Site. A plan is not execution evidence.

@@ -31,7 +31,9 @@ def main():
     revision=subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip()
     manifest={'research_revision':revision,'files_sha256':hashes,
               'contains_credentials':False,'contains_model_weights':False,
-              'agent_required':False,'cloud_schedule_activated':False}
+              'agent_required':False,'cloud_schedule_activated':False,
+              'required_repository_visibility':'public','runner_label':'ubuntu-latest',
+              'artifact_uploads':False,'actions_caches':False}
     (out/'SOURCE.json').write_text(json.dumps(manifest,indent=2)+'\n')
     print(out)
 

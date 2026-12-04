@@ -1990,3 +1990,32 @@ research Git history. Export only after clean committed state, verify exported
 tests, preserve existing outputs. Site publishes updated updater source and
 external-cron instructions; public UI/audience/write protection unchanged.
 Native final deployment identifiers in website/hosted/deployment.json.
+
+
+## 43. Free-only GitHub Actions policy —2026-12-04
+
+User authorized GitHub Actions conditional on it being completely free. Current
+official GitHub billing documentation confirms standard public hosted runners
+are free; artifact/cache storage can be billed separately. Configured the small
+runner repo to be PUBLIC only, ubuntu-latest standard runner, with no artifact
+upload/cache/package/LFS features. This supersedes section42's3-day artifact
+retention plan. Normal logs/job summaries carry execution counts instead.
+
+Added a job-level gate before runner allocation:
+`${{ toJSON(github.event.repository.private) == 'false' }}`. Only literal boolean
+false passes; private/unknown/string flags skip rather than consume private-repo
+compute. No fallback to private/larger/custom runners is authorized. Publish
+only the minimal runner export, not research source/history/data/weights. The
+existing Site/provider limits remain separate from this GitHub cost policy.
+
+Latest GitHub discovery still confirms not installed/connected. Thus no remote
+repo, Actions secret, enabled timer or scheduled cloud execution exists yet.
+Do not say automatic updates are active. User must add/connect GitHub before
+account-level provisioning can continue. Existing offered connection was not
+duplicated. No paid plan/payment method or new hosting service configured.
+
+Parsed workflow and checked public-only gate, standard runner, absence of
+artifact/cache uploads, minimal repo permissions and unchanged UTC cron;13
+Python cases pass. Export manifest records the free-only policy and pending
+activation. Official billing reference:
+https://docs.github.com/en/billing/concepts/product-billing/github-actions

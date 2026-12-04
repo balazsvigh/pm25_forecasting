@@ -26,6 +26,9 @@ concurrency:
 
 jobs:
   update:
+    # Fail closed before allocating a runner: only a literal public-repo flag.
+    # toJSON(null/true/"false") cannot satisfy this condition.
+    if: ${{ toJSON(github.event.repository.private) == 'false' }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -42,11 +45,24 @@ jobs:
           args=(--task "$PM25_TASK" --output-dir operational/runner_logs)
           if [ -n "$PM25_STATION" ]; then args+=(--station "$PM25_STATION"); fi
           python operational/scheduled_update.py "${args[@]}"
-      - name: Keep execution reports
+      - name: Show execution summary without artifact storage
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: pm25-run-${{ github.run_id }}-${{ github.run_attempt }}
-          path: operational/runner_logs/
-          if-no-files-found: warn
-          retention-days: 3
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          root = Path('operational/runner_logs')
+          reports = sorted(root.glob('*-scheduler.json')) + sorted(root.glob('*-rejected.json'))
+          lines = ['## PM2.5 execution', 'Standard public Linux runner; no artifact uploads or caches.']
+          for path in reports:
+              record = json.loads(path.read_text())
+              lines.append('State: ' + record['state'])
+              if record.get('reason'): lines.append('Reason: ' + record['reason'])
+              for job in record.get('jobs', []):
+                  lines.append(job['kind'] + ': ' + json.dumps(job.get('counts', {}), sort_keys=True))
+          if not reports: lines.append('No execution report was produced; inspect the preceding step.')
+          summary = '\n\n'.join(lines) + '\n'
+          print(summary)
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as output:
+              output.write(summary)
+          PY
