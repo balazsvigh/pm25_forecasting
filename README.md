@@ -9,6 +9,8 @@ onset timing, false alarms and real-time input availability remain research
 questions; average MAE alone is insufficient. The paired weighted-loss candidate
 failed its predefined screening criteria. No operational deployment is claimed.
 
+![PM2.5 Atlas station map and hourly forecast](<Képernyőkép 2026-12-04 231143.png>)
+
 ## Repository contents
 
 Acquisition/preparation scripts, model trainers, offline audits, diagnostics,

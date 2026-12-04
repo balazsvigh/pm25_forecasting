@@ -2072,3 +2072,12 @@ Private original engineering memory is preserved under submission/2026-12-04/
 private_final/. Existing public history contained the earlier hand-in; deleting a
 tracked file alone does not erase it. Prepare and verify a filtered history before
 requesting authorization for any remote history replacement. No secrets in PDFs.
+
+
+### Public interface screenshot explicitly approved —2026-12-04
+
+User explicitly requested committing the root image
+`Képernyőkép 2026-12-04 231143.png` and using it in the private technical PDF.
+This one public interface image is an exception to section46's hand-in screenshot
+exclusion. The README may embed it. Private PDFs and their editable sources remain
+ignored under submission/. The source image must not be modified or regenerated.
