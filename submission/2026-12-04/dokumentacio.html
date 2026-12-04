@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PM2.5 Atlas – Vigh Balázs – beadási dokumentáció</title>
+<title>W2. Levegőminőség-előrejelző – Vigh Balázs</title>
 <style>
 @page{size:A4;margin:16mm 17mm}*{box-sizing:border-box}body{margin:0;background:#e8eeeb;color:#213b38;font-family:"Segoe UI",Arial,sans-serif;font-size:10.5pt;line-height:1.42}.page{background:white;max-width:210mm;min-height:265mm;margin:20px auto;padding:16mm 17mm;page-break-after:always}.page:last-child{page-break-after:auto}h1{font-size:29pt;line-height:1.13;color:#12695f;margin:18px 0 12px}h2{font-size:19pt;line-height:1.2;color:#12695f;margin:0 0 16px}h3{font-size:11.5pt;margin:16px 0 5px}p{margin:8px 0}a{color:#12695f}small,.small{font-size:9pt;color:#526862}.eyebrow{letter-spacing:.08em;text-transform:uppercase;font-size:9pt;color:#526862}.meta{border-top:2px solid #12695f;border-bottom:1px solid #cbd9d3;padding:10px 0;margin:20px 0}.meta p{margin:3px 0}.note{background:#edf5f1;border-left:3px solid #12695f;padding:10px 13px;margin:12px 0}.flow{display:flex;gap:6px;margin:14px 0}.flow div{flex:1;background:#edf5f1;padding:9px;font-size:9.5pt;text-align:center}ul,ol{padding-left:20px;margin:8px 0}li{margin:5px 0}table{width:100%;border-collapse:collapse;font-size:10pt;margin:12px 0}th,td{text-align:left;vertical-align:top;padding:7px;border-bottom:1px solid #d5dfd9}th{background:#edf5f1}code{font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:9pt;overflow-wrap:anywhere}pre{white-space:pre-wrap;background:#f2f5f3;padding:10px;font-size:9pt}blockquote{margin:8px 0;padding:8px 12px;border-left:3px solid #b9cec4;font-size:9.5pt;background:#f7f9f8}.screenshot{display:block;width:100%;height:auto;border:1px solid #d5dfd9}.caption{font-size:9pt;color:#526862}.learning h3{margin-top:12px}.learning p{margin:4px 0 10px}.footer{border-top:1px solid #d5dfd9;margin-top:16px;padding-top:7px;font-size:8.5pt;color:#526862} .compact{font-size:10pt;line-height:1.32}.compact td,.compact th{padding:5px}.compact li{margin:4px 0}.compact pre{padding:8px}.compact h3{margin-top:12px}@media print{body{background:white}.page{padding:0;margin:0;max-width:none;min-height:0}.screenshot{max-height:195mm;width:auto;max-width:100%;margin:auto}a{text-decoration:none}h2,h3{break-after:avoid}table,blockquote,.note{break-inside:avoid}.footer{margin-top:12px}} @media(max-width:700px){.page{margin:0;padding:20px;min-height:0}.flow{flex-wrap:wrap}.flow div{min-width:40%}h1{font-size:25pt}}
 </style>
@@ -11,21 +11,21 @@
 <body>
 <section class="page">
 <p class="eyebrow">Alkalmazott mesterséges intelligencia a gyakorlatban</p>
-<h1>PM2.5 Atlas</h1>
-<p style="font-size:15pt">Európai légszennyezettség-előrejelzés és interaktív webalkalmazás</p>
+<h1>W2. Levegőminőség-előrejelző</h1>
+<p style="font-size:15pt">PM2.5 Atlas – európai légszennyezettség-előrejelzés és interaktív webalkalmazás</p>
 <div class="meta">
 <p><strong>Készítő:</strong> Vigh Balázs · egyéni projekt, AI-asszisztált fejlesztéssel</p>
 <p><strong>Beadás dátuma:</strong> 2026. december 4.</p>
-<p><strong>Projektazonosító:</strong> PM25-ATLAS</p>
-<p class="small">Saját projektazonosító. A megadott kiírás külön hivatalos feladatsorszámot nem tartalmazott.</p>
+<p><strong>Feladatazonosító:</strong> W2 · <strong>Alkalmazás:</strong> PM2.5 Atlas</p>
 </div>
+<div class="note"><strong>A feladatkiírás:</strong> „Az alkalmazás nyílt levegőminőségi mérőállomások, meteorológiai szolgáltatások és történeti szennyezettségi adatok felhasználásával épül. A weboldal térképen mutatja az aktuális állapotot, és mesterséges intelligenciával előrejelzi a következő órák levegőminőségét.”</div>
 <h2>A megoldás körülményei</h2>
 <p>A projekt célja egy olyan rendszer elkészítése volt, amely európai mérőállomások PM2.5-koncentrációját a következő 24 órára előrejelzi, és az eredményeket érthető térképes felületen mutatja be. A napi referencia-időpont 08:00 UTC, a célidőszak 09:00-tól a következő nap 08:00-ig tart. A modell 48 órányi légszennyezettségi és meteorológiai előzményt, időjárás-előrejelzést és állomásjellemzőket használ. Az adatforrások az Európai Környezetvédelmi Ügynökség (EEA) és az Open-Meteo.</p>
 <p>A fejlesztés kutatási és alkalmazásfejlesztési szakaszból állt. Először az adatok elérhetőségét, hiányait és az összehasonlítható modellértékelést kellett rendezni; ezután készült el a webes felület és az élő adatokat fogadó háttérrendszer. A munkát egy korlátozott memóriájú WSL/Linux környezet és egy NVIDIA MX350 GPU adottságaihoz kellett igazítani. A ChatGPT/Codex kódot, teszteket és elemző eszközöket készített; a célokat, a funkciókkal kapcsolatos döntéseket és a visszajelzéseket én adtam, a korábbi tanítások eredményeit futási naplók rögzítik.</p>
 <p>Elkészült az adatelőkészítés, a TCN-alapú előrejelzés, a kontrollált modell-összehasonlítás, valamint a kereshető, nagyítható térképes webalkalmazás. A felület kezeli a hiányzó adatokat, elkülöníti a méréseket és az előrejelzéseket, és megjeleníti a szolgáltatás állapotát. A projekt működő kutatási prototípus: az éles időjárási adatforrás eltér a tanításnál használttól, a folyamatos automatikus működés és a hosszú távú élő pontosság további ellenőrzést igényel. A beadáshoz új tanítás és történeti adatletöltés nélkül reprodukálható bemutató készült.</p>
 <div class="flow"><div>EEA + időjárás<br>adatellenőrzés, maszkok</div><div>Rögzített TCN<br>24 órás előrejelzés</div><div>Térkép és grafikon<br>átlátható állapotok</div></div>
 <p class="small"><strong>Technológiák:</strong> Python, PyTorch, NumPy; HTML, CSS, JavaScript; Cloudflare Worker és R2 tárhely a Sites szolgáltatáson keresztül; Git.</p>
-<div class="footer">Vigh Balázs · PM25-ATLAS · A dokumentum a meglevő kódra, eredményekre és külön megjelölt dátumú ellenőrzésekre épül.</div>
+<div class="footer">Vigh Balázs · W2 · PM2.5 Atlas · A dokumentum a meglevő kódra, eredményekre és külön megjelölt dátumú ellenőrzésekre épül.</div>
 </section>
 
 <section class="page">

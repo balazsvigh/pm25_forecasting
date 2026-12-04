@@ -1,4 +1,5 @@
-Vigh Balázs – PM2.5 Atlas
+Vigh Balázs – W2. Levegőminőség-előrejelző
+Alkalmazás: PM2.5 Atlas
 Alkalmazott mesterséges intelligencia a gyakorlatban
 Beadás: 2026. december 4.
 

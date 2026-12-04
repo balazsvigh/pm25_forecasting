@@ -3,6 +3,7 @@
 ## Course submission — 2026-12-04
 
 Vigh Balázs, **Alkalmazott mesterséges intelligencia a gyakorlatban**:
+**W2. Levegőminőség-előrejelző** (PM2.5 Atlas).
 [Hungarian submission document](submission/2026-12-04/dokumentacio.html),
 [PDF](submission/2026-12-04/Vigh_Balazs_PM25_Atlas.pdf) and
 [portable-demo instructions](submission/2026-12-04/UTMUTATO.txt).

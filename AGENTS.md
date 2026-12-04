@@ -1839,3 +1839,16 @@ repo still has no remote; portable bundle provides a cloneable repo, no public
 GitHub URL invented. Full training reproduction requires separate ignored data
 and weights; static demonstration needs only Python3 and a browser. Stop owned
 preview servers on teardown. Follow standing preference to commit final work.
+
+
+### Submission assignment identity corrected —2026-12-04
+
+User subsequently supplied the exact official assignment: **W2. Levegőminőség-
+előrejelző**, open AQ stations + meteorological services + historical pollution,
+map current conditions and use AI to forecast the next hours. This supersedes
+section39's missing-task-number state. The HTML/PDF, hand-in instructions and
+check metadata now contain W2 and its exact Hungarian brief; PM2.5 Atlas remains
+the application name. Existing PM2.5 scope and live-prototype limitations remain
+explicit. Rebuild a fresh W2-named ZIP under ignored csomag_W2/; preserve the
+earlier package as an older snapshot. No model, source data or hosted access/
+schedule changes are authorized by this clarification or performed.

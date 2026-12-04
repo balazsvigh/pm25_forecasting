@@ -444,3 +444,5 @@ htmlcov/
 # Frozen private serving artifact: reproducible from trusted local checkpoint.
 /website/hosted/runtime/
 /submission/2026-12-04/csomag/
+
+/submission/2026-12-04/csomag_W2/

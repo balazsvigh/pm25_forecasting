@@ -25,7 +25,7 @@ def git(*args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output', type=Path, default=HERE / 'csomag')
+    parser.add_argument('--output', type=Path, default=HERE / 'csomag_W2')
     args = parser.parse_args()
     out = args.output.resolve()
     if out == ROOT or out == HERE or ROOT.is_relative_to(out):
@@ -56,6 +56,7 @@ def main():
     subprocess.run(['git', '-C', str(ROOT), 'bundle', 'verify', str(out / 'pm25_forecasting.bundle')], check=True, capture_output=True)
     manifest = {'submission_date': '2026-12-04', 'author': 'Vigh Balázs',
                 'course': 'Alkalmazott mesterséges intelligencia a gyakorlatban',
+                'task_id': 'W2', 'task_title': 'Levegőminőség-előrejelző',
                 'git_head': git('rev-parse', 'HEAD'), 'history': 'Git bundle --all',
                 'demo': 'Historical only; 8 stations, 24 saved forecasts; no live API',
                 'excluded': ['credentials', 'training arrays', 'checkpoints', 'virtual environments'],
@@ -63,7 +64,7 @@ def main():
     (out / 'csomag_jegyzek.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     files = sorted(path for path in out.rglob('*') if path.is_file())
     (out / 'SHA256SUMS.txt').write_text(''.join(f'{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.relative_to(out).as_posix()}\n' for path in files), encoding='utf-8')
-    archive = out.parent / 'PM25_Atlas_Vigh_Balazs_2026-12-04.zip'
+    archive = out.parent / 'W2_Levegominoseg_Elorejelzo_Vigh_Balazs.zip'
     if archive.exists():
         parser.error('Archive already exists; preserve it or choose another output parent')
     with zipfile.ZipFile(archive, 'x', compression=zipfile.ZIP_DEFLATED) as z:
